@@ -1,0 +1,60 @@
+{
+  "id": "vn.thinh.ngayamduong",
+  "name": "Ngày Âm Dương",
+  "version": "1.0",
+  "author": "YV5B0, bản Việt: Thịnh",
+  "section": "Status Bar",
+  "description": "Dưới đồng hồ hiện thứ, ngày dương rồi ngày âm lịch Việt Nam, ví dụ: CN, 9/11 - 20/9. Thay cho 2nd và 2nd Clock Fix. Dựa trên Heure et Date FR của YV5B0 (GPLv3).",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Tắt 2nd và 2nd Clock Fix trước khi dùng, sau đó đóng hẳn jinsb, mở lại và Inject."
+    },
+    {
+      "key": "kieu",
+      "title": "Kiểu ngày",
+      "kind": "choice",
+      "default": "CN, 9/11 - 20/9",
+      "options": [
+        "CN, 9/11 - 20/9",
+        "CN, 09/11 - 20/09",
+        "CN, 9/11 (20/9 ÂL)",
+        "CN, 9/11/2025 - 20/9",
+        "CN, 9/11"
+      ]
+    },
+    {
+      "key": "thu",
+      "title": "Cách ghi thứ",
+      "kind": "choice",
+      "default": "T6",
+      "options": [
+        "T6",
+        "Thứ 6",
+        "Không hiện"
+      ]
+    },
+    {
+      "key": "coGio",
+      "title": "Cỡ giờ",
+      "kind": "slider",
+      "default": 19,
+      "min": 8,
+      "max": 24,
+      "step": 0.5
+    },
+    {
+      "key": "coNgay",
+      "title": "Cỡ ngày",
+      "kind": "slider",
+      "default": 10.5,
+      "min": 5,
+      "max": 16,
+      "step": 0.5
+    },
+    {
+      "kind": "note",
+      "title": "Tháng nhuận có chữ N, ví dụ 15/6N."
+    }
+  ]
+}
