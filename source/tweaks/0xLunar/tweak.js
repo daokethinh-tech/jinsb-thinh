@@ -1,4 +1,4 @@
-// 0xLunar 1.2.1 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
+// 0xLunar 1.2.2 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
 // Sửa từ Heure et Date FR 1.0.1 của YV5B0 (GPLv3), 01/01/2027: tiếng Việt, âm lịch Việt Nam, theo phông máy.
 // Âm lịch tính theo thuật toán của Hồ Ngọc Đức, múi giờ Việt Nam (UTC+7).
 let bat = true;
@@ -117,6 +117,7 @@ const theoDoi = cls("NSHashTable").weakObjectsHashTable();     // các đồng h
 const LOP = 730410;
 const lopCua = nhan => nhan.viewWithTag_(LOP);
 const trongSuot = () => cls("UIColor").clearColor();
+let docTho = false;                                           // tweak tự hỏi màu thật của đồng hồ, kể cả trong suốt
 let thaMau = false;                                           // đang trả màu về cho đồng hồ: hook setTextColor: cho qua
 function xepLop(nhan, lop) {
   const [x, y] = lech(), b = nhan.bounds(), k = lop.sizeThatFits_([400, 200]), w = Math.ceil(k[0]), h = Math.ceil(k[1]);
@@ -199,7 +200,7 @@ hook(NHAN, "applyStyleAttributes:", (nhan, orig) => {
   if (!bat || !laHaiDong(nhan.text())) { orig(); return; }
   tuMinh(orig);
   const lop = lopCua(nhan);
-  if (lop) { const c = nhan.textColor(); if (c && !c.isEqual_(trongSuot())) lop.setTextColor_(c); }       // màu mới của iOS (nền sáng, nền tối)
+  if (lop) { docTho = true; let c; try { c = nhan.textColor(); } finally { docTho = false; } if (c && !c.isEqual_(trongSuot())) lop.setTextColor_(c); }       // màu mới của iOS (nền sáng, nền tối)
   datNgay(nhan);
 });
 // Màu iOS đặt cho đồng hồ thuộc về nhãn con, đồng hồ thật vẫn trong suốt
@@ -212,6 +213,11 @@ hook(NHAN, "setFont:", (nhan, orig) => {
   orig();
 });
 
+// Ai hỏi màu đồng hồ thì nhận màu đang thấy, không phải màu trong suốt: DuoBar tô pin, Wi-Fi, sóng theo màu này
+hook(NHAN, "textColor", (nhan, orig) => {
+  const [x, y] = lech(), lop = bat && !docTho && (x || y) ? lopCua(nhan) : null;
+  return (lop && lop.textColor()) || orig();
+});
 // iOS đổi cỡ khung đồng hồ: canh lại nhãn con
 hook(NHAN, "layoutSubviews", (nhan, orig) => {
   orig();
@@ -251,5 +257,5 @@ onPrefs(() => {
 onSwitch(on => { bat = on; lamMoi(); });
 every(5, () => { if (bat && phut !== phutNay()) try { tatCa(); } catch (e) { bao("lỗi: " + e); } });
 lamMoi();
-log("0xLunar 1.2.1:", noiDung().join(" | "));
+log("0xLunar 1.2.2:", noiDung().join(" | "));
 after(2, () => { try { kiemTra(); } catch (e) { bao("kiểm tra: " + e); } });

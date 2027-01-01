@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.ngayamduong",
   "name": "0xLunar",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": "Thinh Dao, YV5B0",
   "section": "Status Bar",
   "description": "Dưới đồng hồ hiện thứ, ngày dương rồi ngày âm lịch Việt Nam, ví dụ: CN, 9/11 - 20/9. Thay cho 2nd và 2nd Clock Fix. Dựa trên Heure et Date FR của YV5B0 (GPLv3).",
