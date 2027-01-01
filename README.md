@@ -1,4 +1,4 @@
-# Thịnh · jinsb
+# Thinh Dao
 
 Tweak cho jinsb (iOS 27), cài đặt tiếng Việt. Trong jinsb, mở **Sources**, bấm **+** và dán:
 
