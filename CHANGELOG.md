@@ -18,9 +18,12 @@
 
 **1.2** (1/1/2027)
 
-- Thêm tiếng Anh (English), mặc định theo ngôn ngữ máy
+- Thêm tiếng Anh, mặc định theo ngôn ngữ máy
 - Chạm ra ngoài bảng để đóng
-- Nhấn giữ một mục, bấm PiP để nội dung đó nổi trên app khác. Kéo đi được, có 3 cỡ
+- PiP: nhấn giữ một mục, bấm PiP để nội dung nổi trên app khác. Kéo đi được, có 3 cỡ
+- EN: English panel, follows the system language
+- EN: Tap outside to close
+- EN: PiP: hold an item, then tap PiP to float it over other apps. Draggable, 3 sizes
 
 **1.1** (1/1/2027)
 
