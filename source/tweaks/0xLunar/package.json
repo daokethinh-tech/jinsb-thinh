@@ -74,5 +74,13 @@
       "kind": "note",
       "title": "Tháng nhuận có chữ N, ví dụ 15/6N."
     }
+  ],
+  "changes": [
+    {"v": "1.2.3", "ngay": "1/1/2027", "moi": []},
+    {"v": "1.2.2", "ngay": "1/1/2027", "moi": ["Sửa lỗi DuoBar mất % pin, Wi-Fi và sóng khi ở trong app"]},
+    {"v": "1.2.1", "ngay": "1/1/2027", "moi": []},
+    {"v": "1.2", "ngay": "1/1/2027", "moi": ["Dời được đồng hồ trái phải, lên xuống"]},
+    {"v": "1.1", "ngay": "1/1/2027", "moi": ["Cỡ giờ và cỡ ngày chỉnh to hơn được"]},
+    {"v": "1.0", "ngay": "1/1/2027", "moi": ["Bản đầu tiên"]}
   ]
 }

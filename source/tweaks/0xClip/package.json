@@ -23,5 +23,10 @@
     { "kind": "note", "title": "Chỉ nên bật một tweak clipboard, để một cú vuốt không mở hai bảng." },
     { "kind": "note", "title": "Nội dung copy được lưu ngay trên máy, không mã hóa. Trình quản lý mật khẩu có đánh dấu riêng thì được bỏ qua, còn mật khẩu hay OTP copy từ app thường vẫn bị lưu." },
     { "kind": "note", "title": "Bật “Mọi app khác” thì app đang mở đọc được thứ bạn vừa copy mà không hỏi." }
+  ],
+  "changes": [
+    {"v": "1.1", "ngay": "1/1/2027", "moi": ["Danh sách dễ đọc hơn: chữ to, hiện 3 dòng, link hiện tên trang trước", "Nhấn giữ một mục để xem đầy đủ, sửa, copy hoặc dán", "Thêm cài đặt cỡ chữ và số dòng"]},
+    {"v": "1.0.1", "ngay": "1/1/2027", "moi": []},
+    {"v": "1.0", "ngay": "1/1/2027", "moi": ["Bản đầu tiên"]}
   ]
 }

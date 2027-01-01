@@ -13,3 +13,7 @@ https://raw.githubusercontent.com/daokethinh-tech/jinsb-thinh/main/repo.json
 | 0xClip | Lịch sử clipboard riêng: chữ, link, ảnh; lọc, ghim, yêu thích, xóa tất cả, dán không bị hỏi. Cần jinsb 2.4.0 trở lên | viết mới, học cách đọc clipboard của ClipLog (34306) |
 
 Bản gốc: https://github.com/DamiienL/YV5B0Repo và https://github.com/Jond-ie/jinsb-repo. Giấy phép GPLv3, xem `LICENSE`. Mã nguồn ở `source/tweaks`.
+
+Mỗi bản có gì mới: [CHANGELOG.md](CHANGELOG.md).
+
+Ra bản mới: tăng `version`, thêm một mục vào đầu `changes` trong `package.json` của tweak, rồi chạy `python3 congcu/dang.py`. Thiếu ghi chú thì công cụ dừng lại.

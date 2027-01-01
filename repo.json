@@ -7,10 +7,10 @@
    "name": "0xBadge",
    "version": "1.1.1",
    "author": "Thinh Dao, YV5B0, Jond_ie",
-   "description": "Badge thông báo theo màu từng app.\n\n- Giữ nguyên số, chỉ đổi màu nền\n- Có sẵn màu cho hơn 300 app, còn lại lấy từ icon\n- Tự nhập được mã hex cho vài app\n- Folder theo màu app bên trong\n\nXung đột: dotto+ và các tweak badge khác (tắt trước khi bật)\nBase: Badges Couleur FR của YV5B0, dotto+ của Jond_ie (GPLv3)",
+   "description": "Badge thông báo theo màu từng app.\n\n- Giữ nguyên số, chỉ đổi màu nền\n- Có sẵn màu cho hơn 300 app, còn lại lấy từ icon\n- Tự nhập được mã hex cho vài app\n- Folder theo màu app bên trong\n\nXung đột: dotto+ và các tweak badge khác (tắt trước khi bật)\nBase: Badges Couleur FR của YV5B0, dotto+ của Jond_ie (GPLv3)\n\nMới ở bản 1.1 (1/1/2027)\n- App nào cũng có màu, app lạ lấy màu từ icon",
    "section": "Home Screen",
-   "file": "packages/vn.thinh.huyhieumau-1.1.1.json",
-   "sha256": "a8312ff5670a8ab5020880cc3abb89bbcbb84e8f0e9182356cdc1f4502dcb07f",
+   "file": "packages/vn.thinh.huyhieumau-1.1.1-e6ec23aa.json",
+   "sha256": "e6ec23aa911d59616a5871105c188a3231a3aeca6872d05e906840e86ffa6574",
    "icon": "icons/vn.thinh.huyhieumau.png"
   },
   {
@@ -18,10 +18,10 @@
    "name": "0xClip",
    "version": "1.1",
    "author": "Thinh Dao",
-   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ hoặc sửa\n- Vuốt từ bàn phím lên để mở, chạm để dán\n- Tự trả lời popup “Cho phép dán”\n\nYêu cầu: jinsb 2.4.0+",
+   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ hoặc sửa\n- Vuốt từ bàn phím lên để mở, chạm để dán\n- Tự trả lời popup “Cho phép dán”\n\nYêu cầu: jinsb 2.4.0+\n\nMới ở bản 1.1 (1/1/2027)\n- Danh sách dễ đọc hơn: chữ to, hiện 3 dòng, link hiện tên trang trước\n- Nhấn giữ một mục để xem đầy đủ, sửa, copy hoặc dán\n- Thêm cài đặt cỡ chữ và số dòng",
    "section": "System",
-   "file": "packages/vn.thinh.0xclip-1.1.json",
-   "sha256": "059a8ce63b9557ed29a527db490ebcaf7d99b06cbf519094b0f03f042d140d70",
+   "file": "packages/vn.thinh.0xclip-1.1-0d501d90.json",
+   "sha256": "0d501d90627babfc036626d72fd86e78fab45db64cc90fa64e7c84b1c7861d39",
    "icon": "icons/vn.thinh.0xclip.png"
   },
   {
@@ -29,10 +29,10 @@
    "name": "0xLunar",
    "version": "1.2.3",
    "author": "Thinh Dao, YV5B0",
-   "description": "Âm lịch trên status bar, ngay dưới đồng hồ.\n\n- Format: CN, 9/11 - 20/9. Có 5 kiểu để đổi\n- Chỉnh được cỡ giờ, cỡ ngày và vị trí\n- Font theo máy đang dùng\n- Tính offline, có tháng nhuận\n\nXung đột: 2nd, 2nd Clock Fix (tắt trước khi bật)\nBase: Heure et Date FR của YV5B0 (GPLv3)",
+   "description": "Âm lịch trên status bar, ngay dưới đồng hồ.\n\n- Format: CN, 9/11 - 20/9. Có 5 kiểu để đổi\n- Chỉnh được cỡ giờ, cỡ ngày và vị trí\n- Font theo máy đang dùng\n- Tính offline, có tháng nhuận\n\nXung đột: 2nd, 2nd Clock Fix (tắt trước khi bật)\nBase: Heure et Date FR của YV5B0 (GPLv3)\n\nMới ở bản 1.2.2 (1/1/2027)\n- Sửa lỗi DuoBar mất % pin, Wi-Fi và sóng khi ở trong app",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.ngayamduong-1.2.3.json",
-   "sha256": "92d45db6954c9c81a8dadeb31be9c3daa6d333953851e34ebb65b527bc790573",
+   "file": "packages/vn.thinh.ngayamduong-1.2.3-9ffcc9db.json",
+   "sha256": "9ffcc9db8576a6395439f3086865cb6ca7fdae289b7bad576b196cd82d21c377",
    "icon": "icons/vn.thinh.ngayamduong.png"
   }
  ],

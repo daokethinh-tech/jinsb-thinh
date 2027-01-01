@@ -62,5 +62,10 @@
       "kind": "note",
       "title": "Icon chỉ có đen, trắng, xám thì huy hiệu giữ màu đỏ."
     }
+  ],
+  "changes": [
+    {"v": "1.1.1", "ngay": "1/1/2027", "moi": []},
+    {"v": "1.1", "ngay": "1/1/2027", "moi": ["App nào cũng có màu, app lạ lấy màu từ icon"]},
+    {"v": "1.0", "ngay": "1/1/2027", "moi": ["Bản đầu tiên"]}
   ]
 }
