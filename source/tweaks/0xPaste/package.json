@@ -1,0 +1,16 @@
+{
+  "id": "vn.thinh.0xpaste",
+  "name": "0xPaste",
+  "version": "1.0",
+  "author": "Thinh Dao",
+  "section": "System",
+  "description": "Hết bị hỏi “Cho phép dán” khi dùng ClipLog: tự bấm Cho phép và giấu hộp hỏi, cả lúc copy lẫn lúc dán. App khác đọc clipboard thì iOS vẫn hỏi như thường.",
+  "prefs": [
+    { "key": "copy", "title": "Lúc copy: cho ClipLog lưu, không hỏi", "kind": "switch", "default": true },
+    { "key": "dan", "title": "Lúc dán từ ClipLog: không hỏi", "kind": "switch", "default": true },
+    { "key": "giau", "title": "Giấu hộp hỏi", "kind": "switch", "default": true },
+    { "key": "moiApp", "title": "Mọi app khác: cũng không hỏi", "kind": "switch", "default": false },
+    { "kind": "note", "title": "Bật “Mọi app khác” thì app nào đang mở cũng đọc được thứ bạn vừa copy mà không hỏi, kể cả mật khẩu và mã OTP. Nên để tắt." },
+    { "kind": "note", "title": "Chỉ bấm đúng nút “Cho phép dán”. Hộp hỏi vị trí, camera, ảnh không bị đụng tới." }
+  ]
+}
