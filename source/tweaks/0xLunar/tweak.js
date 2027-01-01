@@ -1,4 +1,4 @@
-// 0xLunar 1.2.2 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
+// 0xLunar 1.2.3 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
 // Sửa từ Heure et Date FR 1.0.1 của YV5B0 (GPLv3), 01/01/2027: tiếng Việt, âm lịch Việt Nam, theo phông máy.
 // Âm lịch tính theo thuật toán của Hồ Ngọc Đức, múi giờ Việt Nam (UTC+7).
 let bat = true;
@@ -257,5 +257,5 @@ onPrefs(() => {
 onSwitch(on => { bat = on; lamMoi(); });
 every(5, () => { if (bat && phut !== phutNay()) try { tatCa(); } catch (e) { bao("lỗi: " + e); } });
 lamMoi();
-log("0xLunar 1.2.2:", noiDung().join(" | "));
+log("0xLunar 1.2.3:", noiDung().join(" | "));
 after(2, () => { try { kiemTra(); } catch (e) { bao("kiểm tra: " + e); } });

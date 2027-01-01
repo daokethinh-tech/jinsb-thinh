@@ -1,10 +1,10 @@
 {
   "id": "vn.thinh.ngayamduong",
   "name": "0xLunar",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "author": "Thinh Dao, YV5B0",
   "section": "Status Bar",
-  "description": "Dưới đồng hồ hiện thứ, ngày dương rồi ngày âm lịch Việt Nam, ví dụ: CN, 9/11 - 20/9. Thay cho 2nd và 2nd Clock Fix. Dựa trên Heure et Date FR của YV5B0 (GPLv3).",
+  "description": "Liếc lên góc màn hình là biết hôm nay âm lịch ngày mấy, đỡ quên rằm, mùng một hay ngày giỗ.\n\nNgay dưới đồng hồ hiện đủ thứ, ngày dương và ngày âm, ví dụ: CN, 9/11 - 20/9. Màn hình chính hay trong app đều thấy, qua ngày mới tự đổi.\n\n• Âm lịch Việt Nam, có cả tháng nhuận, tính ngay trên máy nên không cần mạng\n• 5 kiểu ghi ngày, ghi thứ dạng T6 hoặc Thứ 6, hoặc ẩn thứ đi\n• Chỉnh riêng cỡ giờ và cỡ ngày\n• Dời lên xuống, trái phải cho vừa mắt\n• Tự theo phông chữ và màu thanh trạng thái của máy\n\nĐang dùng 2nd hoặc 2nd Clock Fix thì tắt trước khi bật. Phát triển từ Heure et Date FR của YV5B0 (GPLv3).",
   "prefs": [
     {
       "kind": "note",
