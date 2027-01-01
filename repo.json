@@ -14,6 +14,17 @@
    "icon": "icons/vn.thinh.huyhieumau.png"
   },
   {
+   "id": "vn.thinh.0xclip",
+   "name": "0xClip",
+   "version": "1.0",
+   "author": "Thinh Dao",
+   "description": "Lịch sử clipboard riêng, không cần ClipLog. Lưu chữ, link và ảnh; lọc theo loại, ghim lên đầu, yêu thích, xóa tất cả. Chạm vào mục là dán luôn, không hỏi “Cho phép dán”. Nhớ tắt ClipLog để khỏi lưu hai lần.",
+   "section": "System",
+   "file": "packages/vn.thinh.0xclip-1.0.json",
+   "sha256": "b81c3647106da9e5308cc6958245a79a45372778d34b5ab27a38d0d376616077",
+   "icon": "icons/vn.thinh.0xclip.png"
+  },
+  {
    "id": "vn.thinh.ngayamduong",
    "name": "0xLunar",
    "version": "1.2.2",

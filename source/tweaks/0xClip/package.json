@@ -1,0 +1,24 @@
+{
+  "id": "vn.thinh.0xclip",
+  "name": "0xClip",
+  "version": "1.0",
+  "author": "Thinh Dao",
+  "section": "System",
+  "description": "Lịch sử clipboard riêng, không cần ClipLog. Lưu chữ, link và ảnh; lọc theo loại, ghim lên đầu, yêu thích, xóa tất cả. Chạm vào mục là dán luôn, không hỏi “Cho phép dán”. Nhớ tắt ClipLog để khỏi lưu hai lần.",
+  "prefs": [
+    { "key": "mo", "title": "Cách mở", "kind": "choice", "options": ["Vuốt lên từ bàn phím", "Vuốt lên ở mép phải", "Vuốt lên ở mép trái"], "default": "Vuốt lên từ bàn phím" },
+    { "key": "nut", "title": "Mở bằng nút tác vụ (chọn ClipLog trong RealActionButton)", "kind": "switch", "default": true },
+    { "key": "chu", "title": "Lưu chữ", "kind": "switch", "default": true },
+    { "key": "link", "title": "Lưu link", "kind": "switch", "default": true },
+    { "key": "anh", "title": "Lưu ảnh", "kind": "switch", "default": true },
+    { "key": "soMuc", "title": "Số mục giữ lại (không tính mục ghim và yêu thích)", "kind": "slider", "min": 20, "max": 500, "step": 10, "default": 200 },
+    { "key": "dan", "title": "Chạm vào mục là dán luôn", "kind": "switch", "default": true },
+    { "key": "hoi", "title": "Không hỏi “Cho phép dán” khi lưu và dán", "kind": "switch", "default": true },
+    { "key": "moiApp", "title": "Mọi app khác: cũng không hỏi", "kind": "switch", "default": false },
+    { "key": "dong", "title": "Chữ hiện trên mỗi mục", "kind": "choice", "options": ["1 dòng", "2 dòng"], "default": "1 dòng" },
+    { "key": "nen", "title": "Màu nền", "kind": "choice", "options": ["Theo máy", "Luôn tối", "Luôn sáng"], "default": "Theo máy" },
+    { "kind": "note", "title": "Vuốt dài từ bàn phím lên để mở. Vuốt một mục sang trái để xóa. Nút xóa chỉ xóa mục trong thẻ đang xem và luôn chừa mục đã ghim." },
+    { "kind": "note", "title": "Nội dung copy được lưu ngay trên máy, không mã hóa. Trình quản lý mật khẩu có đánh dấu riêng thì được bỏ qua, còn mật khẩu hay OTP copy từ app thường vẫn bị lưu." },
+    { "kind": "note", "title": "Bật “Mọi app khác” thì app đang mở đọc được thứ bạn vừa copy mà không hỏi." }
+  ]
+}
