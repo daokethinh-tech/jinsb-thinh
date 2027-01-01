@@ -1,20 +1,66 @@
 {
   "id": "vn.thinh.huyhieumau",
   "name": "Huy Hiệu Màu",
-  "version": "1.0",
-  "author": "YV5B0, bản Việt: Thịnh",
+  "version": "1.1",
+  "author": "YV5B0, Jond_ie, bản Việt: Thịnh",
   "section": "Home Screen",
-  "description": "Huy hiệu thông báo vẫn có số, nhưng mang màu riêng của từng app. Có sẵn hơn 300 app, thêm Zalo, Lark, 1Office, DPOS, MB Bank. Dựa trên Badges Couleur FR 1.2 của YV5B0 (GPLv3).",
+  "description": "Huy hiệu thông báo vẫn có số, nhưng mang màu riêng của từng app. Hơn 300 app có sẵn màu, mọi app còn lại tự lấy màu từ icon. Dựa trên Badges Couleur FR của YV5B0 và dotto+ của Jond_ie (GPLv3).",
   "prefs": [
-    { "kind": "note", "title": "Tắt dotto+ và các tweak huy hiệu khác trước khi dùng. Màu là mã 6 ký tự, ví dụ 0068FF." },
-    { "key": "zalo", "title": "Zalo", "kind": "text", "default": "0068FF" },
-    { "key": "lark", "title": "Lark", "kind": "text", "default": "00A98F" },
-    { "key": "office", "title": "1Office", "kind": "text", "default": "F26522" },
-    { "key": "dpos", "title": "DPOS", "kind": "text", "default": "B5179E" },
-    { "key": "mbbank", "title": "MB Bank", "kind": "text", "default": "1B2FD0" },
-    { "key": "autres", "title": "App khác (để trống = đỏ)", "kind": "text", "default": "" },
-    { "key": "lisible", "title": "Làm tối màu quá sáng cho dễ đọc số", "kind": "switch", "default": true },
-    { "key": "dossiers", "title": "Tô màu cả thư mục", "kind": "switch", "default": false },
-    { "key": "couleurDossiers", "title": "Màu thư mục", "kind": "text", "default": "5E6AD2" }
+    {
+      "kind": "note",
+      "title": "Tắt dotto+ và các tweak huy hiệu khác trước khi dùng. Màu là mã 6 ký tự, ví dụ 0068FF."
+    },
+    {
+      "key": "zalo",
+      "title": "Zalo",
+      "kind": "text",
+      "default": "0068FF"
+    },
+    {
+      "key": "lark",
+      "title": "Lark",
+      "kind": "text",
+      "default": "00A98F"
+    },
+    {
+      "key": "office",
+      "title": "1Office",
+      "kind": "text",
+      "default": "F26522"
+    },
+    {
+      "key": "dpos",
+      "title": "DPOS",
+      "kind": "text",
+      "default": "B5179E"
+    },
+    {
+      "key": "mbbank",
+      "title": "MB Bank",
+      "kind": "text",
+      "default": "1B2FD0"
+    },
+    {
+      "key": "tuDong",
+      "title": "Mọi app khác: lấy màu từ icon",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "lisible",
+      "title": "Làm tối màu quá sáng cho dễ đọc số",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "thuMuc",
+      "title": "Thư mục theo màu app bên trong",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "Icon chỉ có đen, trắng, xám thì huy hiệu giữ màu đỏ."
+    }
   ]
 }

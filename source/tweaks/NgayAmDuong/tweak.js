@@ -1,4 +1,4 @@
-// Ngày Âm Dương 1.0 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
+// Ngày Âm Dương 1.1 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
 // Sửa từ Heure et Date FR 1.0.1 của YV5B0 (GPLv3), 01/01/2027: tiếng Việt, âm lịch Việt Nam, theo phông máy.
 // Âm lịch tính theo thuật toán của Hồ Ngọc Đức, múi giờ Việt Nam (UTC+7).
 let bat = true;
@@ -68,7 +68,9 @@ const hai = n => String(n).padStart(2, "0");
 let tuGhi = false, phut = -1, nhoNgay = "", nhoAm = null;
 const phutNay = () => floor(Date.now() / 60000);
 const laGio = t => typeof t === "string" && /^\d{1,2}[:.]\d{2}(\s?(AM|PM|SA|CH))?$/i.test(t.trim());
-const laHaiDong = t => typeof t === "string" && /^\d{1,2}:\d{2}\n/.test(t);
+const laHaiDong = t => typeof t === "string" && /^\d{1,2}:\d{2}[\n\u2028]/.test(t);
+// Xuống dòng bằng U+2028 thay vì "\n": 2nd và 2nd Clock Fix nhận ra chữ của mình qua "\n" rồi ép cỡ chữ của chúng
+const XUONG = "\u2028";
 
 function dongNgay(d) {
   const j = d.getDate(), m = d.getMonth() + 1, y = d.getFullYear(), w = d.getDay(), khoa = j + "/" + m + "/" + y;
@@ -105,17 +107,29 @@ function tuMinh(viec) {
   tuGhi = true;
   try { return viec(); } finally { tuGhi = truoc; }
 }
+const coGio = () => trong(pref("coGio"), 8, 36, 19), coNgay = () => trong(pref("coNgay"), 5, 24, 10.5);
+const lech = () => [Number(pref("ngang")) || 0, Number(pref("doc")) || 0];
+const theoDoi = cls("NSHashTable").weakObjectsHashTable();     // các đồng hồ đã ghi; không giữ chúng sống
+// Dời bằng transform: iOS xếp chỗ như cũ, chữ chỉ được vẽ lệch đi
+function doi(nhan, xy) {
+  const [x, y] = xy || lech(), t = nhan.transform();
+  if (t && Math.abs(t[4] - x) < 0.1 && Math.abs(t[5] - y) < 0.1) return;
+  nhan.setTransform_([1, 0, 0, 1, x, y]);
+}
 function datNgay(nhan) {
   const [gio, ngay] = noiDung();
-  const chu = cls("NSMutableAttributedString").alloc().initWithString_(gio + "\n" + ngay);
+  const chu = cls("NSMutableAttributedString").alloc().initWithString_(gio + XUONG + ngay);
   const to = (kieuChu, dau, dai) => chu.call("addAttribute:value:range:", "NSFont", kieuChu, [dau, dai]);
-  to(phong(trong(pref("coGio"), 8, 24, 19), 0.3), 0, gio.length);
-  to(phong(trong(pref("coNgay"), 5, 16, 10.5), 0), gio.length + 1, ngay.length);
+  to(phong(coGio(), 0.3), 0, gio.length);
+  to(phong(coNgay(), 0), gio.length + 1, ngay.length);
   tuMinh(() => {
     nhan.setNumberOfLines_(2);
     nhan.setTextAlignment_(1);
+    nhan.setAdjustsFontSizeToFitWidth_(false);                // không để iOS tự thu nhỏ lại
     nhan.setAttributedText_(chu);
   });
+  theoDoi.addObject_(nhan);
+  doi(nhan);
 }
 function traLai(nhan) {
   tuMinh(() => {
@@ -123,6 +137,7 @@ function traLai(nhan) {
     nhan.setFont_(phong(17, 0.3));
     nhan.setText_(noiDung()[0]);
   });
+  doi(nhan, [0, 0]);
 }
 function tatCa() {
   phut = phutNay();
@@ -134,7 +149,7 @@ function tatCa() {
 }
 hook(NHAN, "setText:", (nhan, orig, t) => {
   if (!tuGhi && bat && (laGio(t) || laHaiDong(t))) { datNgay(nhan); return; }
-  if (!tuGhi && nhan.numberOfLines() === 2 && !laHaiDong(t)) tuMinh(() => nhan.setNumberOfLines_(1));
+  if (!tuGhi && nhan.numberOfLines() === 2 && !laHaiDong(t)) { tuMinh(() => nhan.setNumberOfLines_(1)); doi(nhan, [0, 0]); }       // iOS dùng lại nhãn cho việc khác
   orig();
 });
 hook(NHAN, "setAttributedText:", (nhan, orig, t) => {
@@ -152,12 +167,45 @@ hook(NHAN, "setFont:", (nhan, orig) => {
   orig();
 });
 
+// Mỗi lần iOS xếp lại thanh trạng thái, giữ nguyên độ dời
+hook(NHAN, "layoutSubviews", (nhan, orig) => {
+  orig();
+  if (!bat) return;
+  const xy = lech();
+  if ((xy[0] || xy[1]) && laHaiDong(nhan.text())) doi(nhan, xy);
+});
+
+// Sau khi đổi cài đặt: bảo iOS tính lại chỗ, rồi ghi vào log cỡ chữ và khung thật
+function kiemTra() {
+  for (const nhan of theoDoi.allObjects()) {
+    if (!nhan.window() || !laHaiDong(nhan.text())) continue;
+    const chu = nhan.attributedText(), co = i => chu.call("attribute:atIndex:effectiveRange:", "NSFont", i, 0).pointSize();
+    const khung = nhan.bounds(), can = nhan.sizeThatFits_([400, 200]), t = nhan.transform();
+    log("Ngày Âm Dương: muốn", coGio() + "/" + coNgay(), "- thật", co(0) + "/" + co(6), "- khung", khung.slice(2).map(Math.round).join("x"), "cần", can.map(Math.round).join("x"), "- dời", t[4] + "," + t[5]);
+    return;
+  }
+  log("Ngày Âm Dương: không thấy đồng hồ nào đang hiện");
+}
+function xepLai() {
+  for (const nhan of theoDoi.allObjects()) {
+    nhan.invalidateIntrinsicContentSize();
+    const cha = nhan.superview();
+    if (cha) cha.setNeedsLayout();
+  }
+}
 function lamMoi() {
   for (const k of Object.keys(daBao)) delete daBao[k];
   try { tatCa(); } catch (e) { bao("lỗi: " + e); }
 }
-onPrefs(lamMoi);
+let hen = 0;
+onPrefs(() => {
+  lamMoi();
+  try { xepLai(); } catch (e) { bao("xếp lại: " + e); }
+  const lan = ++hen;                                          // kéo thanh trượt báo liên tục: chỉ ghi log một lần khi đã dừng
+  after(0.7, () => { if (lan === hen) try { kiemTra(); } catch (e) { bao("kiểm tra: " + e); } });
+});
 onSwitch(on => { bat = on; lamMoi(); });
 every(5, () => { if (bat && phut !== phutNay()) try { tatCa(); } catch (e) { bao("lỗi: " + e); } });
 lamMoi();
-log("Ngày Âm Dương 1.0:", noiDung().join(" | "));
+log("Ngày Âm Dương 1.1:", noiDung().join(" | "));
+after(2, () => { try { kiemTra(); } catch (e) { bao("kiểm tra: " + e); } });

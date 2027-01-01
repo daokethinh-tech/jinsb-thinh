@@ -5,22 +5,22 @@
   {
    "id": "vn.thinh.huyhieumau",
    "name": "Huy Hiệu Màu",
-   "version": "1.0",
-   "author": "YV5B0, bản Việt: Thịnh",
-   "description": "Huy hiệu thông báo vẫn có số, nhưng mang màu riêng của từng app. Có sẵn hơn 300 app, thêm Zalo, Lark, 1Office, DPOS, MB Bank. Dựa trên Badges Couleur FR 1.2 của YV5B0 (GPLv3).",
+   "version": "1.1",
+   "author": "YV5B0, Jond_ie, bản Việt: Thịnh",
+   "description": "Huy hiệu thông báo vẫn có số, nhưng mang màu riêng của từng app. Hơn 300 app có sẵn màu, mọi app còn lại tự lấy màu từ icon. Dựa trên Badges Couleur FR của YV5B0 và dotto+ của Jond_ie (GPLv3).",
    "section": "Home Screen",
-   "file": "packages/vn.thinh.huyhieumau-1.0.json",
-   "sha256": "e4a7fd69e397a0c932be866d37b4daedd82a177f73a524b0a244c394ff0af1f9"
+   "file": "packages/vn.thinh.huyhieumau-1.1.json",
+   "sha256": "ce2d215f5d8228ad01ebabd7c7deec752300c5e27c718cc09b81e7632175fa51"
   },
   {
    "id": "vn.thinh.ngayamduong",
    "name": "Ngày Âm Dương",
-   "version": "1.0",
+   "version": "1.1",
    "author": "YV5B0, bản Việt: Thịnh",
    "description": "Dưới đồng hồ hiện thứ, ngày dương rồi ngày âm lịch Việt Nam, ví dụ: CN, 9/11 - 20/9. Thay cho 2nd và 2nd Clock Fix. Dựa trên Heure et Date FR của YV5B0 (GPLv3).",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.ngayamduong-1.0.json",
-   "sha256": "4dab84e11ace9448e5776ad143d819b9d780585e89fc3b486825bea93467c707"
+   "file": "packages/vn.thinh.ngayamduong-1.1.json",
+   "sha256": "6eb4fafce46d7d733171e2365be6104f506e0eb8e98dd7e286374695b8606e22"
   }
  ],
  "icon": "icon.png"
