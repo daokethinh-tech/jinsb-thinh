@@ -16,12 +16,12 @@
   {
    "id": "vn.thinh.0xclip",
    "name": "0xClip",
-   "version": "1.0.1",
+   "version": "1.1",
    "author": "Thinh Dao",
-   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Vuốt từ bàn phím lên để mở, chạm để dán\n- Tự trả lời popup “Cho phép dán”\n\nYêu cầu: jinsb 2.4.0+",
+   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ hoặc sửa\n- Vuốt từ bàn phím lên để mở, chạm để dán\n- Tự trả lời popup “Cho phép dán”\n\nYêu cầu: jinsb 2.4.0+",
    "section": "System",
-   "file": "packages/vn.thinh.0xclip-1.0.1.json",
-   "sha256": "2871fae9aa923a122beeb28c44b22148b43ba1ef32c615c80701e3bedbf4c04d",
+   "file": "packages/vn.thinh.0xclip-1.1.json",
+   "sha256": "059a8ce63b9557ed29a527db490ebcaf7d99b06cbf519094b0f03f042d140d70",
    "icon": "icons/vn.thinh.0xclip.png"
   },
   {
