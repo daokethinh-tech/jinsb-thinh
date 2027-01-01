@@ -1,8 +1,8 @@
 {
   "id": "vn.thinh.huyhieumau",
-  "name": "Huy Hiệu Màu",
-  "version": "1.1",
-  "author": "YV5B0, Jond_ie, bản Việt: Thịnh",
+  "name": "0xBadge",
+  "version": "1.1.1",
+  "author": "Thinh Dao, YV5B0, Jond_ie",
   "section": "Home Screen",
   "description": "Huy hiệu thông báo vẫn có số, nhưng mang màu riêng của từng app. Hơn 300 app có sẵn màu, mọi app còn lại tự lấy màu từ icon. Dựa trên Badges Couleur FR của YV5B0 và dotto+ của Jond_ie (GPLv3).",
   "prefs": [

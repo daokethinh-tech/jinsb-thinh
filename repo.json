@@ -4,23 +4,25 @@
  "packages": [
   {
    "id": "vn.thinh.huyhieumau",
-   "name": "Huy Hiệu Màu",
-   "version": "1.1",
-   "author": "YV5B0, Jond_ie, bản Việt: Thịnh",
+   "name": "0xBadge",
+   "version": "1.1.1",
+   "author": "Thinh Dao, YV5B0, Jond_ie",
    "description": "Huy hiệu thông báo vẫn có số, nhưng mang màu riêng của từng app. Hơn 300 app có sẵn màu, mọi app còn lại tự lấy màu từ icon. Dựa trên Badges Couleur FR của YV5B0 và dotto+ của Jond_ie (GPLv3).",
    "section": "Home Screen",
-   "file": "packages/vn.thinh.huyhieumau-1.1.json",
-   "sha256": "ce2d215f5d8228ad01ebabd7c7deec752300c5e27c718cc09b81e7632175fa51"
+   "file": "packages/vn.thinh.huyhieumau-1.1.1.json",
+   "sha256": "fe4831b03ff665257afd9c886ecd233043e6ddd27b092904fad4a6cc200238a9",
+   "icon": "icons/vn.thinh.huyhieumau.png"
   },
   {
    "id": "vn.thinh.ngayamduong",
-   "name": "Ngày Âm Dương",
-   "version": "1.2",
-   "author": "YV5B0, bản Việt: Thịnh",
+   "name": "0xLunar",
+   "version": "1.2.1",
+   "author": "Thinh Dao, YV5B0",
    "description": "Dưới đồng hồ hiện thứ, ngày dương rồi ngày âm lịch Việt Nam, ví dụ: CN, 9/11 - 20/9. Thay cho 2nd và 2nd Clock Fix. Dựa trên Heure et Date FR của YV5B0 (GPLv3).",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.ngayamduong-1.2.json",
-   "sha256": "9b101331842275a6f8fd76af270002de9b18ca224dadc97a738c255e8f18b020"
+   "file": "packages/vn.thinh.ngayamduong-1.2.1.json",
+   "sha256": "c90e92c3c8070530670402b75a5327e2fd2a2a0b974a90c593899984653a8b6e",
+   "icon": "icons/vn.thinh.ngayamduong.png"
   }
  ],
  "icon": "robot.png"

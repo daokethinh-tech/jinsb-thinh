@@ -1,9 +1,9 @@
-// Ngày Âm Dương 1.2 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
+// 0xLunar 1.2.1 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
 // Sửa từ Heure et Date FR 1.0.1 của YV5B0 (GPLv3), 01/01/2027: tiếng Việt, âm lịch Việt Nam, theo phông máy.
 // Âm lịch tính theo thuật toán của Hồ Ngọc Đức, múi giờ Việt Nam (UTC+7).
 let bat = true;
 const daBao = {};
-function bao(tin) { if (!daBao[tin]) { daBao[tin] = true; log("Ngày Âm Dương:", tin); } }
+function bao(tin) { if (!daBao[tin]) { daBao[tin] = true; log("0xLunar:", tin); } }
 const trong = (v, min, max, macDinh) => Math.min(max, Math.max(min, Number(v) || macDinh));
 
 // ======== âm lịch ========
@@ -225,10 +225,10 @@ function kiemTra() {
     if (!nhan.window() || !laHaiDong(nhan.text())) continue;
     const chu = nhan.attributedText(), co = i => chu.call("attribute:atIndex:effectiveRange:", "NSFont", i, 0).pointSize();
     const khung = nhan.bounds(), can = nhan.sizeThatFits_([400, 200]), lop = lopCua(nhan);
-    log("Ngày Âm Dương: muốn", coGio() + "/" + coNgay(), "- thật", co(0) + "/" + co(6), "- khung", khung.slice(2).map(Math.round).join("x"), "cần", can.map(Math.round).join("x"), "- dời", lech().join(","), lop ? "lớp " + lop.frame().map(Math.round).join(" ") + " màu " + String(lop.textColor()) : "không có lớp");
+    log("0xLunar: muốn", coGio() + "/" + coNgay(), "- thật", co(0) + "/" + co(6), "- khung", khung.slice(2).map(Math.round).join("x"), "cần", can.map(Math.round).join("x"), "- dời", lech().join(","), lop ? "lớp " + lop.frame().map(Math.round).join(" ") + " màu " + String(lop.textColor()) : "không có lớp");
     return;
   }
-  log("Ngày Âm Dương: không thấy đồng hồ nào đang hiện");
+  log("0xLunar: không thấy đồng hồ nào đang hiện");
 }
 function xepLai() {
   for (const nhan of theoDoi.allObjects()) {
@@ -251,5 +251,5 @@ onPrefs(() => {
 onSwitch(on => { bat = on; lamMoi(); });
 every(5, () => { if (bat && phut !== phutNay()) try { tatCa(); } catch (e) { bao("lỗi: " + e); } });
 lamMoi();
-log("Ngày Âm Dương 1.2:", noiDung().join(" | "));
+log("0xLunar 1.2.1:", noiDung().join(" | "));
 after(2, () => { try { kiemTra(); } catch (e) { bao("kiểm tra: " + e); } });
