@@ -34,17 +34,6 @@
    "file": "packages/vn.thinh.ngayamduong-1.2.2.json",
    "sha256": "d6d2801f9fdd952688b85a70e88f3b01f176cd8ddeb4a9e30f108ca65bbf5e94",
    "icon": "icons/vn.thinh.ngayamduong.png"
-  },
-  {
-   "id": "vn.thinh.0xpaste",
-   "name": "0xPaste",
-   "version": "1.0",
-   "author": "Thinh Dao",
-   "description": "Hết bị hỏi “Cho phép dán” khi dùng ClipLog: tự bấm Cho phép và giấu hộp hỏi, cả lúc copy lẫn lúc dán. App khác đọc clipboard thì iOS vẫn hỏi như thường.",
-   "section": "System",
-   "file": "packages/vn.thinh.0xpaste-1.0.json",
-   "sha256": "dcf393cf1545e523a11dbafcdd4ff280105f2081c43c77305d5f9c6f39148384",
-   "icon": "icons/vn.thinh.0xpaste.png"
   }
  ],
  "icon": "robot.png"
