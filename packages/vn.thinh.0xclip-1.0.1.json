@@ -3,7 +3,7 @@
  "name": "0xClip",
  "version": "1.0.1",
  "author": "Thinh Dao",
- "description": "Lưu lại chữ, link và ảnh bạn đã copy để lấy dùng lại.\n\nVuốt từ bàn phím lên để mở, chạm vào mục nào thì dán mục đó. Mục hay dùng có thể ghim lên đầu hoặc đánh dấu yêu thích. Không cần nữa thì xóa từng mục hoặc xóa hết.\n\nCần jinsb 2.4.0 trở lên.",
+ "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Vuốt từ bàn phím lên để mở, chạm để dán\n- Tự trả lời popup “Cho phép dán”\n\nYêu cầu: jinsb 2.4.0+",
  "section": "System",
  "prefs": [
   {

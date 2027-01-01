@@ -7,10 +7,10 @@
    "name": "0xBadge",
    "version": "1.1.1",
    "author": "Thinh Dao, YV5B0, Jond_ie",
-   "description": "Đổi số thông báo màu đỏ sang màu của từng app, ví dụ Zalo màu xanh. Số vẫn giữ nguyên.\n\nNhiều app có sẵn màu, app khác thì lấy màu từ icon. Vài app có thể tự nhập mã màu trong cài đặt.\n\nNếu đang bật dotto+ hoặc tweak huy hiệu khác thì tắt trước. Làm tiếp từ Badges Couleur FR của YV5B0 và dotto+ của Jond_ie (GPLv3).",
+   "description": "Badge thông báo theo màu từng app.\n\n- Giữ nguyên số, chỉ đổi màu nền\n- Có sẵn màu cho hơn 300 app, còn lại lấy từ icon\n- Tự nhập được mã hex cho vài app\n- Folder theo màu app bên trong\n\nXung đột: dotto+ và các tweak badge khác (tắt trước khi bật)\nBase: Badges Couleur FR của YV5B0, dotto+ của Jond_ie (GPLv3)",
    "section": "Home Screen",
    "file": "packages/vn.thinh.huyhieumau-1.1.1.json",
-   "sha256": "b92d91818a5be201e050d3453c1186566d1bf2a06d56a2df338808c2befe8245",
+   "sha256": "a8312ff5670a8ab5020880cc3abb89bbcbb84e8f0e9182356cdc1f4502dcb07f",
    "icon": "icons/vn.thinh.huyhieumau.png"
   },
   {
@@ -18,10 +18,10 @@
    "name": "0xClip",
    "version": "1.0.1",
    "author": "Thinh Dao",
-   "description": "Lưu lại chữ, link và ảnh bạn đã copy để lấy dùng lại.\n\nVuốt từ bàn phím lên để mở, chạm vào mục nào thì dán mục đó. Mục hay dùng có thể ghim lên đầu hoặc đánh dấu yêu thích. Không cần nữa thì xóa từng mục hoặc xóa hết.\n\nCần jinsb 2.4.0 trở lên.",
+   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Vuốt từ bàn phím lên để mở, chạm để dán\n- Tự trả lời popup “Cho phép dán”\n\nYêu cầu: jinsb 2.4.0+",
    "section": "System",
    "file": "packages/vn.thinh.0xclip-1.0.1.json",
-   "sha256": "74f056d45b4099069b2b8a4badf18b1250d4d6c5fe11841fae7a1a8a1a3677d3",
+   "sha256": "2871fae9aa923a122beeb28c44b22148b43ba1ef32c615c80701e3bedbf4c04d",
    "icon": "icons/vn.thinh.0xclip.png"
   },
   {
@@ -29,10 +29,10 @@
    "name": "0xLunar",
    "version": "1.2.3",
    "author": "Thinh Dao, YV5B0",
-   "description": "Hiện thêm thứ, ngày dương và ngày âm lịch ngay dưới đồng hồ, ví dụ: CN, 9/11 - 20/9.\n\nCó vài kiểu ghi ngày để chọn. Cỡ chữ và vị trí chỉnh được trong cài đặt. Chữ theo phông máy đang dùng.\n\nNếu đang bật 2nd hoặc 2nd Clock Fix thì tắt trước. Làm tiếp từ Heure et Date FR của YV5B0 (GPLv3).",
+   "description": "Âm lịch trên status bar, ngay dưới đồng hồ.\n\n- Format: CN, 9/11 - 20/9. Có 5 kiểu để đổi\n- Chỉnh được cỡ giờ, cỡ ngày và vị trí\n- Font theo máy đang dùng\n- Tính offline, có tháng nhuận\n\nXung đột: 2nd, 2nd Clock Fix (tắt trước khi bật)\nBase: Heure et Date FR của YV5B0 (GPLv3)",
    "section": "Status Bar",
    "file": "packages/vn.thinh.ngayamduong-1.2.3.json",
-   "sha256": "abc1eb49e9cbca5c9e29bef76832f951506bfc4bf7c91bb2fc7d454a43fd3e8a",
+   "sha256": "92d45db6954c9c81a8dadeb31be9c3daa6d333953851e34ebb65b527bc790573",
    "icon": "icons/vn.thinh.ngayamduong.png"
   }
  ],

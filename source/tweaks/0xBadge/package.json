@@ -4,7 +4,7 @@
   "version": "1.1.1",
   "author": "Thinh Dao, YV5B0, Jond_ie",
   "section": "Home Screen",
-  "description": "Đổi số thông báo màu đỏ sang màu của từng app, ví dụ Zalo màu xanh. Số vẫn giữ nguyên.\n\nNhiều app có sẵn màu, app khác thì lấy màu từ icon. Vài app có thể tự nhập mã màu trong cài đặt.\n\nNếu đang bật dotto+ hoặc tweak huy hiệu khác thì tắt trước. Làm tiếp từ Badges Couleur FR của YV5B0 và dotto+ của Jond_ie (GPLv3).",
+  "description": "Badge thông báo theo màu từng app.\n\n- Giữ nguyên số, chỉ đổi màu nền\n- Có sẵn màu cho hơn 300 app, còn lại lấy từ icon\n- Tự nhập được mã hex cho vài app\n- Folder theo màu app bên trong\n\nXung đột: dotto+ và các tweak badge khác (tắt trước khi bật)\nBase: Badges Couleur FR của YV5B0, dotto+ của Jond_ie (GPLv3)",
   "prefs": [
     {
       "kind": "note",

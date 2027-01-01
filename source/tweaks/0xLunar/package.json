@@ -4,7 +4,7 @@
   "version": "1.2.3",
   "author": "Thinh Dao, YV5B0",
   "section": "Status Bar",
-  "description": "Hiện thêm thứ, ngày dương và ngày âm lịch ngay dưới đồng hồ, ví dụ: CN, 9/11 - 20/9.\n\nCó vài kiểu ghi ngày để chọn. Cỡ chữ và vị trí chỉnh được trong cài đặt. Chữ theo phông máy đang dùng.\n\nNếu đang bật 2nd hoặc 2nd Clock Fix thì tắt trước. Làm tiếp từ Heure et Date FR của YV5B0 (GPLv3).",
+  "description": "Âm lịch trên status bar, ngay dưới đồng hồ.\n\n- Format: CN, 9/11 - 20/9. Có 5 kiểu để đổi\n- Chỉnh được cỡ giờ, cỡ ngày và vị trí\n- Font theo máy đang dùng\n- Tính offline, có tháng nhuận\n\nXung đột: 2nd, 2nd Clock Fix (tắt trước khi bật)\nBase: Heure et Date FR của YV5B0 (GPLv3)",
   "prefs": [
     {
       "kind": "note",
