@@ -1,4 +1,4 @@
-// Ngày Âm Dương 1.1 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
+// Ngày Âm Dương 1.2 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
 // Sửa từ Heure et Date FR 1.0.1 của YV5B0 (GPLv3), 01/01/2027: tiếng Việt, âm lịch Việt Nam, theo phông máy.
 // Âm lịch tính theo thuật toán của Hồ Ngọc Đức, múi giờ Việt Nam (UTC+7).
 let bat = true;
@@ -110,26 +110,64 @@ function tuMinh(viec) {
 const coGio = () => trong(pref("coGio"), 8, 36, 19), coNgay = () => trong(pref("coNgay"), 5, 24, 10.5);
 const lech = () => [Number(pref("ngang")) || 0, Number(pref("doc")) || 0];
 const theoDoi = cls("NSHashTable").weakObjectsHashTable();     // các đồng hồ đã ghi; không giữ chúng sống
-// Dời bằng transform: iOS xếp chỗ như cũ, chữ chỉ được vẽ lệch đi
-function doi(nhan, xy) {
-  const [x, y] = xy || lech(), t = nhan.transform();
-  if (t && Math.abs(t[4] - x) < 0.1 && Math.abs(t[5] - y) < 0.1) return;
-  nhan.setTransform_([1, 0, 0, 1, x, y]);
+
+// ======== dời chỗ ========
+// Mỗi lần cập nhật, iOS đặt lại khung và transform của đồng hồ, nên không dời chính nó được. Khi có độ dời, chữ của đồng hồ
+// trong suốt (vẫn giữ chỗ cho chuông, sóng...) và một nhãn con, iOS không biết tới, vẽ cùng nội dung ở chỗ đã dời.
+const LOP = 730410;
+const lopCua = nhan => nhan.viewWithTag_(LOP);
+const trongSuot = () => cls("UIColor").clearColor();
+let thaMau = false;                                           // đang trả màu về cho đồng hồ: hook setTextColor: cho qua
+function xepLop(nhan, lop) {
+  const [x, y] = lech(), b = nhan.bounds(), k = lop.sizeThatFits_([400, 200]), w = Math.ceil(k[0]), h = Math.ceil(k[1]);
+  const moi = [(b[2] - w) / 2 + x, (b[3] - h) / 2 + y, w, h], cu = lop.frame();
+  if (moi.some((v, i) => Math.abs(v - cu[i]) > 0.1)) lop.setFrame_(moi);
 }
-function datNgay(nhan) {
-  const [gio, ngay] = noiDung();
+// Bỏ nhãn con, trả màu của nó về cho đồng hồ
+function boLop(nhan) {
+  const lop = lopCua(nhan);
+  if (!lop) return;
+  const mau = lop.textColor();
+  lop.removeFromSuperview();
+  thaMau = true;
+  try { nhan.setTextColor_(mau || cls("UIColor").whiteColor()); } finally { thaMau = false; }
+}
+function taoChu(gio, ngay, mau) {
   const chu = cls("NSMutableAttributedString").alloc().initWithString_(gio + XUONG + ngay);
   const to = (kieuChu, dau, dai) => chu.call("addAttribute:value:range:", "NSFont", kieuChu, [dau, dai]);
   to(phong(coGio(), 0.3), 0, gio.length);
   to(phong(coNgay(), 0), gio.length + 1, ngay.length);
+  if (mau) chu.call("addAttribute:value:range:", "NSColor", mau, [0, gio.length + 1 + ngay.length]);
+  return chu;
+}
+function veLop(nhan, gio, ngay) {
+  let lop = lopCua(nhan);
+  const mau = (lop || nhan).textColor() || cls("UIColor").whiteColor();                     // đọc trước khi chữ của đồng hồ thành trong suốt
+  if (!lop) {
+    lop = cls("UILabel").alloc().init();
+    lop.setTag_(LOP);
+    lop.setNumberOfLines_(2);
+    lop.setTextAlignment_(1);
+    lop.setUserInteractionEnabled_(false);
+    nhan.setClipsToBounds_(false);
+    nhan.addSubview_(lop);
+  }
+  lop.setAttributedText_(taoChu(gio, ngay, null));
+  lop.setTextColor_(mau);
+  xepLop(nhan, lop);
+}
+function datNgay(nhan) {
+  const [gio, ngay] = noiDung(), [x, y] = lech();
+  let doi = x !== 0 || y !== 0;
+  if (doi) try { veLop(nhan, gio, ngay); } catch (e) { doi = false; bao("dời: " + e); }       // không vẽ được lớp thì giữ chữ gốc, đồng hồ không bao giờ mất
   tuMinh(() => {
     nhan.setNumberOfLines_(2);
     nhan.setTextAlignment_(1);
     nhan.setAdjustsFontSizeToFitWidth_(false);                // không để iOS tự thu nhỏ lại
-    nhan.setAttributedText_(chu);
+    nhan.setAttributedText_(taoChu(gio, ngay, doi ? trongSuot() : null));
   });
   theoDoi.addObject_(nhan);
-  doi(nhan);
+  if (!doi) boLop(nhan);
 }
 function traLai(nhan) {
   tuMinh(() => {
@@ -137,7 +175,7 @@ function traLai(nhan) {
     nhan.setFont_(phong(17, 0.3));
     nhan.setText_(noiDung()[0]);
   });
-  doi(nhan, [0, 0]);
+  boLop(nhan);
 }
 function tatCa() {
   phut = phutNay();
@@ -149,30 +187,36 @@ function tatCa() {
 }
 hook(NHAN, "setText:", (nhan, orig, t) => {
   if (!tuGhi && bat && (laGio(t) || laHaiDong(t))) { datNgay(nhan); return; }
-  if (!tuGhi && nhan.numberOfLines() === 2 && !laHaiDong(t)) { tuMinh(() => nhan.setNumberOfLines_(1)); doi(nhan, [0, 0]); }       // iOS dùng lại nhãn cho việc khác
+  if (!tuGhi && nhan.numberOfLines() === 2 && !laHaiDong(t)) { tuMinh(() => nhan.setNumberOfLines_(1)); boLop(nhan); }       // iOS dùng lại nhãn cho việc khác
   orig();
 });
 hook(NHAN, "setAttributedText:", (nhan, orig, t) => {
-  if (!tuGhi && bat && t) { const s = t.string(); if (laGio(s) || laHaiDong(s)) { datNgay(nhan); return; } }
+  if (!tuGhi && bat && t) { const s = t.string(); if (laGio(s) || laHaiDong(s)) { datNgay(nhan); return; } boLop(nhan); }
   orig();
 });
 // Khi đổi app, iOS đặt lại phông to: giữ màu của iOS, rồi đặt lại cỡ chữ
 hook(NHAN, "applyStyleAttributes:", (nhan, orig) => {
   if (!bat || !laHaiDong(nhan.text())) { orig(); return; }
   tuMinh(orig);
+  const lop = lopCua(nhan);
+  if (lop) { const c = nhan.textColor(); if (c && !c.isEqual_(trongSuot())) lop.setTextColor_(c); }       // màu mới của iOS (nền sáng, nền tối)
   datNgay(nhan);
+});
+// Màu iOS đặt cho đồng hồ thuộc về nhãn con, đồng hồ thật vẫn trong suốt
+hook(NHAN, "setTextColor:", (nhan, orig, mau) => {
+  const lop = bat && !thaMau && mau ? lopCua(nhan) : null;
+  if (lop) lop.setTextColor_(mau); else orig();
 });
 hook(NHAN, "setFont:", (nhan, orig) => {
   if (!tuGhi && bat && laHaiDong(nhan.text())) return;
   orig();
 });
 
-// Mỗi lần iOS xếp lại thanh trạng thái, giữ nguyên độ dời
+// iOS đổi cỡ khung đồng hồ: canh lại nhãn con
 hook(NHAN, "layoutSubviews", (nhan, orig) => {
   orig();
-  if (!bat) return;
-  const xy = lech();
-  if ((xy[0] || xy[1]) && laHaiDong(nhan.text())) doi(nhan, xy);
+  const lop = bat ? lopCua(nhan) : null;
+  if (lop) xepLop(nhan, lop);
 });
 
 // Sau khi đổi cài đặt: bảo iOS tính lại chỗ, rồi ghi vào log cỡ chữ và khung thật
@@ -180,8 +224,8 @@ function kiemTra() {
   for (const nhan of theoDoi.allObjects()) {
     if (!nhan.window() || !laHaiDong(nhan.text())) continue;
     const chu = nhan.attributedText(), co = i => chu.call("attribute:atIndex:effectiveRange:", "NSFont", i, 0).pointSize();
-    const khung = nhan.bounds(), can = nhan.sizeThatFits_([400, 200]), t = nhan.transform();
-    log("Ngày Âm Dương: muốn", coGio() + "/" + coNgay(), "- thật", co(0) + "/" + co(6), "- khung", khung.slice(2).map(Math.round).join("x"), "cần", can.map(Math.round).join("x"), "- dời", t[4] + "," + t[5]);
+    const khung = nhan.bounds(), can = nhan.sizeThatFits_([400, 200]), lop = lopCua(nhan);
+    log("Ngày Âm Dương: muốn", coGio() + "/" + coNgay(), "- thật", co(0) + "/" + co(6), "- khung", khung.slice(2).map(Math.round).join("x"), "cần", can.map(Math.round).join("x"), "- dời", lech().join(","), lop ? "lớp " + lop.frame().map(Math.round).join(" ") + " màu " + String(lop.textColor()) : "không có lớp");
     return;
   }
   log("Ngày Âm Dương: không thấy đồng hồ nào đang hiện");
@@ -207,5 +251,5 @@ onPrefs(() => {
 onSwitch(on => { bat = on; lamMoi(); });
 every(5, () => { if (bat && phut !== phutNay()) try { tatCa(); } catch (e) { bao("lỗi: " + e); } });
 lamMoi();
-log("Ngày Âm Dương 1.1:", noiDung().join(" | "));
+log("Ngày Âm Dương 1.2:", noiDung().join(" | "));
 after(2, () => { try { kiemTra(); } catch (e) { bao("kiểm tra: " + e); } });

@@ -15,12 +15,12 @@
   {
    "id": "vn.thinh.ngayamduong",
    "name": "Ngày Âm Dương",
-   "version": "1.1",
+   "version": "1.2",
    "author": "YV5B0, bản Việt: Thịnh",
    "description": "Dưới đồng hồ hiện thứ, ngày dương rồi ngày âm lịch Việt Nam, ví dụ: CN, 9/11 - 20/9. Thay cho 2nd và 2nd Clock Fix. Dựa trên Heure et Date FR của YV5B0 (GPLv3).",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.ngayamduong-1.1.json",
-   "sha256": "6eb4fafce46d7d733171e2365be6104f506e0eb8e98dd7e286374695b8606e22"
+   "file": "packages/vn.thinh.ngayamduong-1.2.json",
+   "sha256": "9b101331842275a6f8fd76af270002de9b18ca224dadc97a738c255e8f18b020"
   }
  ],
  "icon": "icon.png"
