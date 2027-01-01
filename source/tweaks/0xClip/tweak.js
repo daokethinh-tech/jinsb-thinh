@@ -1,9 +1,22 @@
-// 0xClip 1.1 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, ghim, yêu thích, xóa tất cả. GPLv3.
+// 0xClip 1.2 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, ghim, yêu thích, xóa tất cả. GPLv3.
 // Sống trong SpringBoard nên đọc được thứ vừa copy ở mọi app. Cách đọc clipboard, bắt cú vuốt trên bàn phím và gửi Command-V
 // là học theo ClipLog của 34306 (https://github.com/34306/jinsb).
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xClip cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
 const thu = (viec, fn, hong = null) => { try { return fn(); } catch (e) { log("0xClip: " + viec + ": " + e); return hong; } };
 const may = () => cls("UIApplication").sharedApplication(), tep = cls("NSFileManager").defaultManager(), bang = () => cls("UIPasteboard").generalPasteboard();
+
+// ---------------- ngôn ngữ ----------------
+const CHU = {
+  vi: { tat: "Tất cả", chu: "Chữ", link: "Link", anh: "Ảnh", sao: "Yêu thích", xtat: "Xóa tất cả", xchu: "Xóa hết chữ", xlink: "Xóa hết link", xanh: "Xóa hết ảnh", xsao: "Xóa yêu thích",
+    ttat: "Chưa copy gì", tchu: "Chưa có chữ nào", tlink: "Chưa có link nào", tanh: "Chưa có ảnh nào", tsao: "Chạm ngôi sao để thêm vào đây", ghim: "Đã ghim", gan: "Gần đây", hoi: n => "Xóa " + n + " mục?", da: "Đã xóa", khong: "Không có gì để xóa",
+    tu: " từ ", homqua: "hôm qua ", kytu: n => n + " ký tự", xoa: "Xóa", sua: "Sửa", copy: "Copy", dan: "Dán", luu: "Lưu", huy: "Hủy", dong: "Đóng", loi: "Máy chưa cho gõ ở đây. Gửi log để sửa.", nutGhim: "Ghim", lui: "Danh sách", to: "Đổi cỡ" },
+  en: { tat: "All", chu: "Text", link: "Links", anh: "Images", sao: "Favorites", xtat: "Delete all", xchu: "Delete text", xlink: "Delete links", xanh: "Delete images", xsao: "Delete favorites",
+    ttat: "Nothing copied yet", tchu: "No text yet", tlink: "No links yet", tanh: "No images yet", tsao: "Tap a star to add it here", ghim: "Pinned", gan: "Recent", hoi: n => "Delete " + n + (n === 1 ? " item?" : " items?"), da: "Deleted", khong: "Nothing to delete",
+    tu: " from ", homqua: "yesterday ", kytu: n => n + (n === 1 ? " character" : " characters"), xoa: "Delete", sua: "Edit", copy: "Copy", dan: "Paste", luu: "Save", huy: "Cancel", dong: "Close", loi: "Typing is not possible here yet. Please send the log.", nutGhim: "Pin", lui: "List", to: "Resize" },
+};
+const MOT = { vi: { chu: "Chữ", link: "Link", anh: "Ảnh" }, en: { chu: "Text", link: "Link", anh: "Image" } }, THANG = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+let tieng = "vi", N = CHU.vi;
+function chonTieng() { const k = String(pref("tieng") || ""), t = /^Tiếng Việt/.test(k) ? "vi" : /^English/.test(k) ? "en" : thu("ngôn ngữ", () => /^vi\b/i.test(String(cls("NSLocale").preferredLanguages()[0])) ? "vi" : "en", "vi"); tieng = t; N = CHU[t]; }
 
 // ---------------- kho: một danh sách, mới nhất đứng đầu ----------------
 // Mỗi mục: { id, loai: "chu" | "link" | "anh", text  hoặc  file, kieu, nang, luc, tu, sao, ghim }; ghim = lúc ghim, 0 là không ghim
@@ -115,7 +128,7 @@ const co = (to, dam = 0) => cls("UIFont").systemFontOfSize_weight_(to, dam), hin
 const hinh = (ten, to) => { const k = ten + to; if (!hinhs.has(k)) hinhs.set(k, cls("UIImage").systemImageNamed_withConfiguration_(ten, cls("UIImageSymbolConfiguration").configurationWithPointSize_weight_(to, 5))); return hinhs.get(k); };
 let M = null, boMau = "";
 function chonMau() {
-  const kieu = String(pref("nen")), toi = kieu === "Luôn tối" || kieu !== "Luôn sáng" && Number(cls("UIScreen").mainScreen().traitCollection().userInterfaceStyle()) !== 1, ten = toi ? "toi" : "sang";
+  const kieu = String(pref("nen")), toi = /^Luôn tối/.test(kieu) || !/^Luôn sáng/.test(kieu) && Number(cls("UIScreen").mainScreen().traitCollection().userInterfaceStyle()) !== 1, ten = toi ? "toi" : "sang";
   if (ten === boMau) return false;
   boMau = ten; M = { vang: mau(toi ? "FFC93C" : "F0A800"), cam: mau("FF7A2F"), trang: mau("FFFFFF"), trong: cls("UIColor").clearColor() }; for (const k of Object.keys(BO[ten])) M[k] = mau(BO[ten][k]);
   return true;
@@ -123,10 +136,10 @@ function chonMau() {
 const hai = n => String(n).padStart(2, "0");
 function gio(ms) {
   const d = new Date(ms), nay = new Date(), g = hai(d.getHours()) + ":" + hai(d.getMinutes()), ngay = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), cach = Math.round((ngay(nay) - ngay(d)) / 86400000);
-  return cach <= 0 ? g : cach === 1 ? "hôm qua " + g : d.getDate() + "/" + (d.getMonth() + 1) + (d.getFullYear() === nay.getFullYear() ? " " : "/" + d.getFullYear() + " ") + g;
+  return cach <= 0 ? g : cach === 1 ? N.homqua + g : (tieng === "en" ? d.getDate() + " " + THANG[d.getMonth()] : d.getDate() + "/" + (d.getMonth() + 1)) + (d.getFullYear() === nay.getFullYear() ? " " : (tieng === "en" ? " " : "/") + d.getFullYear() + " ") + g;
 }
-const nang = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
-const LOAI = { chu: ["Chữ", "text.alignleft"], link: ["Link", "link"], anh: ["Ảnh", "photo"] };
+const nang = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace(".", tieng === "en" ? "." : ",") + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+const LOAI = { chu: "text.alignleft", link: "link", anh: "photo" }, loaiCua = e => LOAI[e.loai] ? e.loai : "chu", nguonCua = e => MOT[tieng][loaiCua(e)] + (e.tu ? N.tu + e.tu : "") + ", " + gio(e.luc);
 const nho = cls("NSCache").alloc().init(); nho.setCountLimit_(30);
 function anhNho(e) {
   const co = nho.objectForKey_(e.file); if (co) return co;
@@ -136,33 +149,31 @@ function anhNho(e) {
 }
 
 // ---------------- bảng danh sách ----------------
-const THE = [["tat", "Tất cả", null, "Xóa tất cả", () => true], ["chu", "Chữ", "text.alignleft", "Xóa hết chữ", e => e.loai === "chu"], ["link", "Link", "link", "Xóa hết link", e => e.loai === "link" || e.loai === "chu" && coLink(e.text)],
-  ["anh", "Ảnh", "photo", "Xóa hết ảnh", e => e.loai === "anh"], ["sao", "Yêu thích", "star", "Xóa yêu thích", e => e.sao]];
-const TRONG = ["Chưa copy gì", "Chưa có chữ nào", "Chưa có link nào", "Chưa có ảnh nào", "Chạm ngôi sao để thêm vào đây"];
-let cua = null, tam = null, bangDs = null, trong = null, nutXoa = null, nutDong = null, thanh = null, tieuDe = null, nutThe = [], cuon = null;
+const THE = [["tat", null, () => true], ["chu", "text.alignleft", e => e.loai === "chu"], ["link", "link", e => e.loai === "link" || e.loai === "chu" && coLink(e.text)], ["anh", "photo", e => e.loai === "anh"], ["sao", "star", e => e.sao]];
+let cua = null, phong = null, tam = null, bangDs = null, trong = null, nutXoa = null, nutDong = null, thanh = null, tieuDe = null, nutThe = [], cuon = null;
 let dangMo = false, the = 0, khuc = [], man = [0, 0], xoay = 1, dungCanh = null, lanXoa = 0, choXoa = false;
-const gonLai = () => String(pref("kieu")) === "Gọn", coNd = () => Math.min(26, Math.max(13, Number(pref("coChu")) || 17)), soDong = () => Math.min(10, Math.max(1, Number(pref("soDong")) || 3));
+const gonLai = () => /^Gọn/.test(String(pref("kieu"))), coNd = () => Math.min(26, Math.max(13, Number(pref("coChu")) || 17)), soDong = () => Math.min(10, Math.max(1, Number(pref("soDong")) || 3));
 const layMuc = at => { const k = khuc[at.section()]; return k ? k[1][at.row()] : null; };
 
 function ve() {                                               // tính lại và vẽ lại danh sách
-  const hop = ds.filter(THE[the][4]), ghim = hop.filter(e => e.ghim).sort((a, b) => b.ghim - a.ghim), con = hop.filter(e => !e.ghim);
-  khuc = [["Đã ghim", ghim], [THE[the][0] === "sao" ? "Yêu thích" : "Gần đây", con]].filter(k => k[1].length);
-  bangDs.setSeparatorInset_([0, gonLai() ? 70 : 14, 0, gonLai() ? 12 : 14]); bangDs.reloadData(); trong.setText_(TRONG[the]); trong.setHidden_(hop.length > 0);
+  const hop = ds.filter(THE[the][2]), ghim = hop.filter(e => e.ghim).sort((a, b) => b.ghim - a.ghim), con = hop.filter(e => !e.ghim);
+  khuc = [[N.ghim, ghim], [THE[the][0] === "sao" ? N.sao : N.gan, con]].filter(k => k[1].length);
+  bangDs.setSeparatorInset_([0, gonLai() ? 70 : 14, 0, gonLai() ? 12 : 14]); bangDs.reloadData(); trong.setText_(N["t" + THE[the][0]]); trong.setHidden_(hop.length > 0);
 }
 function datNutXoa(chu, hoi) {
   nutXoa.setTitle_forState_(" " + chu, 0); nutXoa.setTitleColor_forState_(hoi ? M.trang : M.do, 0); nutXoa.setTintColor_(hoi ? M.trang : M.do); nutXoa.setBackgroundColor_(hoi ? mau("E5383B") : M.doNen);
   const r = Math.ceil(nutXoa.intrinsicContentSize()[0]) + 24, W = tam.bounds()[2]; nutXoa.setFrame_([W - 56 - r, 18, r, 32]);
 }
-function thoiXoa() { lanXoa++; choXoa = false; datNutXoa(THE[the][3], false); }
+function thoiXoa() { lanXoa++; choXoa = false; datNutXoa(N["x" + THE[the][0]], false); }
 function bamXoa() {                                           // chạm hai lần mới xóa; mục ghim luôn được chừa, mục yêu thích chỉ xóa trong thẻ Yêu thích
-  const di = ds.filter(e => THE[the][4](e) && !e.ghim && (THE[the][0] === "sao" || !e.sao)), lan = ++lanXoa, hoi = !choXoa && di.length > 0;
+  const di = ds.filter(e => THE[the][2](e) && !e.ghim && (THE[the][0] === "sao" || !e.sao)), lan = ++lanXoa, hoi = !choXoa && di.length > 0;
   if (choXoa && di.length) { const bo = new Set(di); ds = ds.filter(e => !bo.has(e)); di.forEach(vut); luu(); log("0xClip: đã xóa", di.length, "mục"); ve(); }
-  choXoa = hoi; datNutXoa(hoi ? "Xóa " + di.length + " mục?" : di.length ? "Đã xóa" : "Không có gì để xóa", hoi);
+  choXoa = hoi; datNutXoa(hoi ? N.hoi(di.length) : di.length ? N.da : N.khong, hoi);
   after(hoi ? 3 : 1.5, () => { if (lan === lanXoa) thoiXoa(); });
 }
 function datThe() {
   let x = 14; nutThe.forEach((b, i) => {
-    const chon = i === the, c = chon ? M.chonChu : M.nutChu; b.setBackgroundColor_(chon ? M.chon : M.nut); b.setTitleColor_forState_(c, 0); b.setTintColor_(c);
+    const chon = i === the, c = chon ? M.chonChu : M.nutChu; b.setTitle_forState_((THE[i][1] ? " " : "") + N[THE[i][0]], 0); b.setBackgroundColor_(chon ? M.chon : M.nut); b.setTitleColor_forState_(c, 0); b.setTintColor_(c);
     const r = Math.ceil(b.intrinsicContentSize()[0]) + 24; b.setFrame_([x, 4, r, 32]); x += r + 7;
   });
   cuon.setContentSize_([x + 7, 40]);
@@ -197,18 +208,18 @@ const caoMuc = e => gonLai() ? 66 : e.file ? 150 : 12 + caoNd(e) + 42;
 function oMoi(ma, rong) {                                     // một ô: hình, nội dung, nguồn, sao, ghim
   const o = cls("UITableViewCell").alloc().initWithStyle_reuseIdentifier_(0, ma), v = o.contentView(); o.setFrame_([0, 0, rong, 66]); v.setFrame_([0, 0, rong, 66]);
   const a = cls("UIImageView").alloc().init(), t = cls("UILabel").alloc().init(), s = cls("UILabel").alloc().init(); a.layer().setCornerRadius_(11); a.setClipsToBounds_(true); t.setAutoresizingMask_(2); s.setAutoresizingMask_(2);
-  const sao = nutMoi(null, 0, "ox_sao:"), ghim = nutMoi(null, 0, "ox_ghim:"); sao.setAutoresizingMask_(1); ghim.setAutoresizingMask_(1); sao.setAccessibilityLabel_("Yêu thích"); ghim.setAccessibilityLabel_("Ghim");
+  const sao = nutMoi(null, 0, "ox_sao:"), ghim = nutMoi(null, 0, "ox_ghim:"); sao.setAutoresizingMask_(1); ghim.setAutoresizingMask_(1); sao.setAccessibilityLabel_(N.sao); ghim.setAccessibilityLabel_(N.nutGhim);
   for (const x of [a, t, s, sao, ghim]) v.addSubview_(x); return o;
 }
 function dienO(o, e) {
-  const [a, t, s, sao, ghim] = o.contentView().subviews(), L = LOAI[e.loai] || LOAI.chu, R = rongDs(), gon = gonLai(), H = caoMuc(e); o.setBackgroundColor_(M.the);
+  const [a, t, s, sao, ghim] = o.contentView().subviews(), R = rongDs(), gon = gonLai(), H = caoMuc(e); o.setBackgroundColor_(M.the);
   const nhoi = e.file ? thu("ảnh nhỏ", () => anhNho(e)) : null, coHinh = gon || !!e.file;
-  a.setHidden_(!coHinh); if (coHinh) { a.setFrame_(gon ? [12, 10, 46, 46] : [14, 12, 132, 98]); a.setContentMode_(nhoi ? 2 : 4); a.setImage_(nhoi || hinh(L[1], 18)); a.setTintColor_(M.nutChu); a.setBackgroundColor_(M.o); }
+  a.setHidden_(!coHinh); if (coHinh) { a.setFrame_(gon ? [12, 10, 46, 46] : [14, 12, 132, 98]); a.setContentMode_(nhoi ? 2 : 4); a.setImage_(nhoi || hinh(LOAI[loaiCua(e)], 18)); a.setTintColor_(M.nutChu); a.setBackgroundColor_(M.o); }
   if (gon || e.file) {
-    t.setNumberOfLines_(1); t.setFont_(co(gon ? Math.min(18, coNd()) : coNd())); t.setTextColor_(e.loai === "link" ? M.link : M.chu); t.setText_(e.file ? "Ảnh " + nang(e.nang) : e.text.slice(0, 400).replace(/\s+/g, " ").trim());
+    t.setNumberOfLines_(1); t.setFont_(co(gon ? Math.min(18, coNd()) : coNd())); t.setTextColor_(e.loai === "link" ? M.link : M.chu); t.setText_(e.file ? MOT[tieng].anh + " " + nang(e.nang) : e.text.slice(0, 400).replace(/\s+/g, " ").trim());
     t.setFrame_(gon ? [70, 11, R - 158, 23] : [160, 14, R - 174, 26]);
   } else { ghiNd(t, e); t.setFrame_([14, 12, R - 28, caoNd(e)]); }
-  s.setText_(L[0] + (e.tu ? " từ " + e.tu : "") + ", " + gio(e.luc)); s.setFont_(co(gon ? 12.5 : 13.5)); s.setTextColor_(M.phu); s.setFrame_(gon ? [70, 36, R - 158, 18] : [14, H - 32, R - 122, 20]);
+  s.setText_(nguonCua(e)); s.setFont_(co(gon ? 12.5 : 13.5)); s.setTextColor_(M.phu); s.setFrame_(gon ? [70, 36, R - 158, 18] : [14, H - 32, R - 122, 20]);
   sao.setFrame_(gon ? [R - 86, 0, 42, 66] : [R - 96, H - 42, 46, 40]); ghim.setFrame_(gon ? [R - 44, 0, 42, 66] : [R - 50, H - 42, 46, 40]);
   sao.setTag_(e.id); sao.setImage_forState_(hinh(e.sao ? "star.fill" : "star", 17), 0); sao.setTintColor_(e.sao ? M.vang : M.mo);
   ghim.setTag_(e.id); ghim.setImage_forState_(hinh(e.ghim ? "pin.fill" : "pin", 17), 0); ghim.setTintColor_(e.ghim ? M.cam : M.mo);
@@ -225,25 +236,25 @@ function chon(e) {
 
 // ---------------- xem đầy đủ và sửa ----------------
 // Nhấn giữ một mục. Sửa cần bàn phím ở chính cửa sổ này: nó thành cửa sổ chính trong lúc gõ, xong thì trả lại.
-let xemV = null, xemE = null, xemChu = null, xemAnh = null, xemDe = null, nutLui = null, nutSua = null, nutCopy = null, nutDan = null, dangSua = false, lanSua = 0, daGo = false, cuaCu = null;
+let xemV = null, xemE = null, xemChu = null, xemAnh = null, xemDe = null, nutLui = null, nutSua = null, nutCopy = null, nutPip = null, nutDan = null, dangSua = false, lanSua = 0, daGo = false, cuaCu = null;
 function dungXem() {
   const [, , W, H] = tam.bounds(), h = H - 14; xemV = cls("UIView").alloc().initWithFrame_([0, 14, W, h]); xemV.setAutoresizingMask_(18); xemV.setHidden_(true);
-  nutLui = nutChu("chevron.left", "Danh sách", "ox_lui:"); nutSua = nutChu(null, "Sửa", "ox_sua:"); nutCopy = nutChu(null, "Copy", "ox_copy:"); nutDan = nutChu(null, "Dán", "ox_dan:"); for (const b of [nutSua, nutCopy, nutDan]) b.setAutoresizingMask_(1);
+  nutLui = nutChu("chevron.left", "", "ox_lui:"); nutSua = nutChu(null, N.sua, "ox_sua:"); nutCopy = nutChu(null, N.copy, "ox_copy:"); nutPip = nutChu(null, "PiP", "ox_pip:"); nutDan = nutChu(null, N.dan, "ox_dan:"); for (const b of [nutSua, nutCopy, nutPip, nutDan]) b.setAutoresizingMask_(1);
   xemDe = cls("UILabel").alloc().initWithFrame_([20, 46, W - 40, 20]); xemDe.setFont_(co(13.5)); xemDe.setAutoresizingMask_(2);
   xemChu = cls("UITextView").alloc().initWithFrame_([14, 70, W - 28, h - 70]); xemChu.setAutoresizingMask_(18); xemChu.setBackgroundColor_(M.trong); xemChu.setEditable_(false); xemChu.setAlwaysBounceVertical_(true);
   xemAnh = cls("UIImageView").alloc().initWithFrame_([14, 74, W - 28, h - 100]); xemAnh.setAutoresizingMask_(18); xemAnh.setContentMode_(1);
-  for (const v of [nutLui, nutSua, nutCopy, nutDan, xemDe, xemChu, xemAnh]) xemV.addSubview_(v); tam.addSubview_(xemV);
+  for (const v of [nutLui, nutSua, nutCopy, nutPip, nutDan, xemDe, xemChu, xemAnh]) xemV.addSubview_(v); tam.addSubview_(xemV);
 }
 function datXem() {                                           // chữ trên nút và chỗ của nút theo việc đang làm
   const W = tam.bounds()[2], nut = (b, chu, nen, mauChu) => { b.setTitle_forState_(chu, 0); b.setTitleColor_forState_(mauChu, 0); b.setTintColor_(mauChu); b.setBackgroundColor_(nen); return Math.ceil(b.intrinsicContentSize()[0]) + 26; };
-  xemV.setBackgroundColor_(M.nen); xemDe.setTextColor_(M.phu); xemChu.setTextColor_(M.chu); nutLui.setFrame_([14, 4, nut(nutLui, dangSua ? " Hủy" : " Danh sách", M.nut, M.nutChu), 32]);
-  nutCopy.setHidden_(dangSua); nutDan.setHidden_(dangSua); nutSua.setHidden_(!!xemE.file); let x = W - 14;
-  for (const [b, chu, nen, mauChu] of dangSua ? [[nutSua, "Lưu", M.chon, M.chonChu]] : [[nutDan, "Dán", M.chon, M.chonChu], [nutCopy, "Copy", M.nut, M.nutChu], [nutSua, "Sửa", M.nut, M.nutChu]]) { const r = nut(b, chu, nen, mauChu); x -= r; b.setFrame_([x, 4, r, 32]); x -= 7; }
+  xemV.setBackgroundColor_(M.nen); xemDe.setTextColor_(M.phu); xemChu.setTextColor_(M.chu); nutLui.setFrame_([14, 4, nut(nutLui, dangSua ? " " + N.huy : " " + N.lui, M.nut, M.nutChu), 32]);
+  nutCopy.setHidden_(dangSua); nutPip.setHidden_(dangSua); nutDan.setHidden_(dangSua); nutSua.setHidden_(!!xemE.file); let x = W - 14; if (!dangSua && W < 400) { nutLui.setTitle_forState_("", 0); nutLui.setFrame_([14, 4, 40, 32]); }       // màn hình hẹp: nút lùi chỉ còn mũi tên
+  for (const [b, chu, nen, mauChu] of dangSua ? [[nutSua, N.luu, M.chon, M.chonChu]] : [[nutDan, N.dan, M.chon, M.chonChu], [nutPip, "PiP", M.nut, M.nutChu], [nutCopy, N.copy, M.nut, M.nutChu], [nutSua, N.sua, M.nut, M.nutChu]]) { const r = nut(b, chu, nen, mauChu); x -= r; b.setFrame_([x, 4, r, 32]); x -= 7; }
 }
 function moXem(e) {
-  if (!xemV) dungXem(); xemE = e; const L = LOAI[e.loai] || LOAI.chu; thoiXoa();
+  if (!xemV) dungXem(); xemE = e; thoiXoa();
   xemChu.setHidden_(!!e.file); xemAnh.setHidden_(!e.file); xemChu.setFont_(co(coNd() + 1)); xemChu.setText_(e.file ? "" : e.text); xemAnh.setImage_(e.file ? thu("ảnh", () => cls("UIImage").imageWithContentsOfFile_(duong(e))) : null); xemChu.setContentOffset_animated_([0, 0], false);
-  xemDe.setText_(L[0] + (e.tu ? " từ " + e.tu : "") + ", " + gio(e.luc) + (e.file ? ", " + nang(e.nang) : ", " + e.text.length + " ký tự")); datXem(); xemV.setHidden_(false);
+  xemDe.setText_(nguonCua(e) + ", " + (e.file ? nang(e.nang) : N.kytu(e.text.length))); datXem(); xemV.setHidden_(false);
 }
 function dongXem() { if (!xemV || !xemE) return; xemE = null; xemV.setHidden_(true); xemAnh.setImage_(null); }
 function batSua() {
@@ -253,7 +264,7 @@ function batSua() {
     if (!dangSua || lan !== lanSua) return; const co = thu("bàn phím", () => cls("UIKeyboard").isOnScreen()); if (co && xemChu.isFirstResponder()) return;
     log("0xClip: bàn phím khi sửa: nhận " + nhan + ", đang giữ " + xemChu.isFirstResponder() + ", hiện " + co + ", cửa sổ chính " + cua.isKeyWindow());
     thu("bàn phím", () => log("0xClip: " + String(cls("SBKeyboardFocusTarget")._shortMethodDescription()).split("\n").filter(d => /^\s*\+ \(/.test(d)).map(d => d.trim().split(";")[0]).join(" | ").slice(0, 900)));
-    if (!xemChu.isFirstResponder()) { thoiSua(false); xemDe.setText_("Máy chưa cho gõ ở đây. Gửi log để sửa."); }
+    if (!xemChu.isFirstResponder()) { thoiSua(false); xemDe.setText_(N.loi); }
   });
 }
 function thoiSua(giu) {
@@ -261,10 +272,54 @@ function thoiSua(giu) {
   cua.setFrame_(cho(true)); datTam(); if (!e) return;
   if (giu && s.trim() && s !== e.text) {
     const trung = ds.find(k => k !== e && !k.file && k.text === s); if (trung) { e.sao = e.sao || trung.sao; e.ghim = e.ghim || trung.ghim; ds = ds.filter(k => k !== trung); }
-    e.text = s; e.loai = laLink(s) ? "link" : "chu"; luu(); rung(); ve();
+    e.text = s; e.loai = laLink(s) ? "link" : "chu"; luu(); rung(); ve(); if (noiE === e) veNoi();
   }
   moXem(e);
 }
+
+// ---------------- PiP: một mục nổi trên mọi app ----------------
+// Cửa sổ nhỏ chỉ rộng bằng chính nó, nên ngoài nó ra app vẫn dùng như thường. Chỗ đứng (noiCho) tính theo giao diện đang xoay.
+const CO_NOI = [[180, 118], [240, 176], [320, 280]];
+let noi = null, noiV = null, noiChu = null, noiAnh = null, noiNut = [], noiThanh = null, noiE = null, noiCho = null, coNoi = 1, noiKeo = null, noiMan = "", dungNoi = null;
+const kichNoi = () => { const [w, h] = CO_NOI[coNoi]; return [Math.min(w, man[0] - 24), Math.min(h, man[1] - 90)]; }, kep = (x, a, b) => Math.max(a, Math.min(b, x));
+function dungNoiV(canh) {
+  const V = cls("UIView"); noi = cls("UIWindow").alloc().initWithWindowScene_(canh); noi.setWindowLevel_(1099); noi.setBackgroundColor_(M.trong);
+  noiV = V.alloc().initWithFrame_([0, 0, 240, 176]); noiV.setClipsToBounds_(true); noiV.layer().setCornerRadius_(18); noiV.layer().setBorderWidth_(0.5); noi.addSubview_(noiV);
+  noiChu = cls("UITextView").alloc().initWithFrame_([6, 32, 228, 142]); noiChu.setAutoresizingMask_(18); noiChu.setBackgroundColor_(M.trong); noiChu.setEditable_(false); noiChu.setSelectable_(false);
+  noiAnh = cls("UIImageView").alloc().initWithFrame_([0, 34, 240, 142]); noiAnh.setAutoresizingMask_(18); noiAnh.setContentMode_(1);
+  noiThanh = V.alloc().initWithFrame_([104, 7, 32, 4]); noiThanh.layer().setCornerRadius_(2); noiThanh.setAutoresizingMask_(5);
+  noiNut = [["doc.on.clipboard", "ox_noidan:", [4, 0, 38, 34], 4, N.dan], ["arrow.up.left.and.arrow.down.right", "ox_noito:", [162, 0, 38, 34], 1, N.to], ["xmark", "ox_noidong:", [200, 0, 38, 34], 1, N.dong]].map(([ten, viec, f, giu, doc]) => { const b = nutMoi(ten, 12, viec); b.setFrame_(f); b.setAutoresizingMask_(giu); b.setAccessibilityLabel_(doc); return b; });
+  for (const v of [noiChu, noiAnh, noiThanh, ...noiNut]) noiV.addSubview_(v);
+  const keo = cls("UIPanGestureRecognizer").alloc().initWithTarget_action_(tam, "ox_keo:"); noiV.addGestureRecognizer_(keo);
+}
+function veNoi() {                                            // nội dung và màu
+  const e = noiE; noiV.setBackgroundColor_(M.the); thu("viền", () => noiV.layer().setBorderColor_(M.thanh.CGColor())); noiThanh.setBackgroundColor_(M.thanh); for (const b of noiNut) b.setTintColor_(M.nutChu);
+  noiChu.setHidden_(!!e.file); noiAnh.setHidden_(!e.file); noiAnh.setImage_(e.file ? thu("ảnh", () => cls("UIImage").imageWithContentsOfFile_(duong(e))) : null);
+  if (!e.file) { noiChu.setFont_(co(Math.max(13, coNd() - 2))); noiChu.setTextColor_(e.loai === "link" ? M.link : M.chu); noiChu.setText_(e.text); noiChu.setContentOffset_animated_([0, 0], false); }
+}
+function datNoi(muot) {                                       // khung theo cỡ, chỗ đứng và chiều xoay; không bao giờ ra ngoài màn hình
+  const [w, h] = kichNoi(), ng = ngang(), leX = ng ? 54 : 8; noiCho = [kep(noiCho[0], leX, man[0] - w - leX), kep(noiCho[1], ng ? 8 : 58, man[1] - h - (ng ? 24 : 36))];
+  const V = cls("UIView"); if (muot) { V.beginAnimations_context_(null, null); V.setAnimationDuration_(0.22); V.setAnimationCurve_(2); }
+  noi.setFrame_(khung([...noiCho, w, h])); quay(noiV, w, h); if (muot) V.commitAnimations();
+  if (!noiE.file) noiChu.setScrollEnabled_(noiChu.sizeThatFits_([w - 12, 100000])[1] > h - 34);       // vừa khung thì kéo ở đâu cũng là dời cửa sổ
+}
+function keoNoi(g) {
+  const b = Number(g.state()), p = g.locationInView_(noi), f = noi.frame(), x = f[0] + p[0], y = f[1] + p[1]; if (!noiE) return;
+  if (b === 1) noiKeo = [x, y, ...noiCho];
+  else if (b === 2 && noiKeo) {
+    const c = Math.round(Math.cos(GOC[xoay])), s = Math.round(Math.sin(GOC[xoay])), dx = x - noiKeo[0], dy = y - noiKeo[1]; noiCho = [noiKeo[2] + c * dx + s * dy, noiKeo[3] - s * dx + c * dy];
+    noi.setFrame_(khung([...noiCho, ...kichNoi()]));
+  } else if (b > 2 && noiKeo) { noiKeo = null; const w = kichNoi()[0]; noiCho[0] = noiCho[0] + w / 2 < man[0] / 2 ? 0 : man[0]; datNoi(true); }       // thả tay: nép vào cạnh gần hơn
+}
+function moNoi(e) {
+  const c = canhNay(); if (!c || !tam) return; if (!noi) dungNoiV(c); else if (!c.isEqual_(noi.windowScene())) noi.setWindowScene_(c);
+  docMan(c); if (chonMau()) toMau(); noiE = e; noiKeo = null; if (!noiCho) noiCho = [man[0], 110]; noiMan = [...man, xoay].join(); veNoi(); datNoi(false); noi.setAlpha_(1); noi.setHidden_(false); if (dungNoi) dungNoi();
+  dungNoi = every(1, () => {                                  // xoay máy thì đặt lại, khóa máy thì giấu đi, mở khóa thì hiện lại
+    if (!noiE) return; const k = khoa(); noi.setHidden_(k); if (k || noiKeo) return;
+    if (!dangMo) { const c = canhNay(); if (c) docMan(c); } const m = [...man, xoay].join(); if (m !== noiMan) { noiMan = m; datNoi(true); }
+  });
+}
+function dongNoi() { if (!noiE) return; noiE = null; noiKeo = null; if (dungNoi) dungNoi(); dungNoi = null; noi.setHidden_(true); noiAnh.setImage_(null); }
 
 const hanh = fn => ["v24@0:8@16", (self, orig, x) => { thu("bấm", () => fn(x)); }];
 const Bang = newClass("OxClipPanel", "UIView", {
@@ -280,10 +335,12 @@ const Bang = newClass("OxClipPanel", "UIView", {
   }],
   "tableView:heightForRowAtIndexPath:": ["d32@0:8@16@24", (self, orig, t, at) => { const e = layMuc(at); return e ? thu("chiều cao", () => caoMuc(e), 66) : 66; }],
   "ox_giu:": hanh(g => { if (Number(g.state()) !== 1) return; const at = bangDs.indexPathForRowAtPoint_(g.locationInView_(bangDs)), e = at ? layMuc(at) : null; if (e) { rung(); moXem(e); } }),
-  "ox_lui:": hanh(() => { if (dangSua) thoiSua(false); else dongXem(); }), "ox_sua:": hanh(() => { if (dangSua) thoiSua(true); else batSua(); }), "ox_copy:": hanh(() => { const e = xemE; if (e && thu("copy", () => { dua(e); return true; })) { rung(); dong(); } }), "ox_dan:": hanh(() => { if (xemE) chon(xemE); }),
+  "ox_lui:": hanh(() => { if (dangSua) thoiSua(false); else dongXem(); }), "ox_sua:": hanh(() => { if (dangSua) thoiSua(true); else batSua(); }), "ox_copy:": hanh(() => { const e = xemE; if (e && thu("copy", () => { dua(e); return true; })) { rung(); dong(); } }), "ox_dan:": hanh(() => { if (xemE) chon(xemE); }), "ox_pip:": hanh(() => { const e = xemE; if (!e) return; rung(); dong(); moNoi(e); }),
+  "ox_ngoai:": hanh(() => { if (!dangSua) dong(); }),       // chạm ra ngoài bảng; đang sửa thì không, kẻo mất chữ đang gõ
+  "ox_noidong:": hanh(() => dongNoi()), "ox_noito:": hanh(() => { coNoi = (coNoi + 1) % CO_NOI.length; datNoi(true); }), "ox_noidan:": hanh(() => { const e = noiE; if (e && thu("dán", () => { dua(e); return true; })) { rung(); after(e.file ? 0.45 : 0.18, dan); } }), "ox_keo:": hanh(g => keoNoi(g)),
   "tableView:didSelectRowAtIndexPath:": ["v32@0:8@16@24", (self, orig, t, at) => { t.deselectRowAtIndexPath_animated_(at, true); const e = layMuc(at); if (e) chon(e); }],
   "tableView:canEditRowAtIndexPath:": ["B32@0:8@16@24", () => true],
-  "tableView:titleForDeleteConfirmationButtonForRowAtIndexPath:": ["@32@0:8@16@24", () => "Xóa"],
+  "tableView:titleForDeleteConfirmationButtonForRowAtIndexPath:": ["@32@0:8@16@24", () => N.xoa],
   "tableView:commitEditingStyle:forRowAtIndexPath:": ["v40@0:8@16q24@32", (self, orig, t, kieu, at) => { const e = layMuc(at); if (kieu !== 1 || !e) return; ds = ds.filter(k => k !== e); vut(e); luu(); ve(); }],
   // Mọi cú vuốt dài trên máy đều hỏi ở đây trước: chỉ nhận cú bắt đầu trên bàn phím và đi lên.
   "gestureRecognizerShouldBegin:": ["B24@0:8@16", (self, orig, g) => String(g.name() || "") !== "0xclip" || thu("vuốt bàn phím", () => tuBanPhim(g), false) === true],
@@ -302,44 +359,47 @@ function khung([x, y, w, h]) {                                // chữ nhật tr
   return [W / 2 + c * dx - s * dy - a / 2, H / 2 + s * dx + c * dy - b / 2, a, b];
 }
 const kich = () => [Math.min(man[0], 480), dangSua ? man[1] - (ngang() ? 10 : 58) : Math.round(Math.min(man[1] * (man[0] > man[1] ? 0.85 : 0.62), 600))], cho = hien => { const [W, H] = kich(); return khung([(man[0] - W) / 2, man[1] - (hien ? H : 0), W, H]); };
-function datTam() {
-  const [W, H] = kich(), c = Math.cos(GOC[xoay]), s = Math.sin(GOC[xoay]);
-  tam.setTransform_([1, 0, 0, 1, 0, 0]); tam.setBounds_([0, 0, W, H]); tam.setCenter_(ngang() ? [H / 2, W / 2] : [W / 2, H / 2]); tam.setTransform_([c, s, -s, c, 0, 0]);
+function quay(v, W, H) {                                      // một khung trong cửa sổ của nó, xoay theo giao diện
+  const c = Math.cos(GOC[xoay]), s = Math.sin(GOC[xoay]);
+  v.setTransform_([1, 0, 0, 1, 0, 0]); v.setBounds_([0, 0, W, H]); v.setCenter_(ngang() ? [H / 2, W / 2] : [W / 2, H / 2]); v.setTransform_([c, s, -s, c, 0, 0]);
 }
+const datTam = () => quay(tam, ...kich()), datPhong = () => phong.setFrame_(khung([0, 0, ...man]));
 function dung(canh) {
   const [W, H] = kich(), V = cls("UIView");
   cua = cls("UIWindow").alloc().initWithWindowScene_(canh); cua.setWindowLevel_(1101); cua.setBackgroundColor_(M.trong);
   tam = Bang.alloc().initWithFrame_([0, 0, W, H]); tam.setClipsToBounds_(true); tam.layer().setCornerRadius_(28); tam.layer().setMaskedCorners_(3); cua.addSubview_(tam);
+  phong = cls("UIWindow").alloc().initWithWindowScene_(canh); phong.setWindowLevel_(1100.5); phong.setBackgroundColor_(mau("000000", 0.3)); phong.setAlpha_(0);
+  const cham = cls("UITapGestureRecognizer").alloc().initWithTarget_action_(tam, "ox_ngoai:"); phong.addGestureRecognizer_(cham);
   const dau = V.alloc().initWithFrame_([0, 0, W, 58]); dau.setAutoresizingMask_(2); tam.addSubview_(dau);
   thanh = V.alloc().initWithFrame_([W / 2 - 20, 7, 40, 5]); thanh.layer().setCornerRadius_(2.5); thanh.setAutoresizingMask_(5); dau.addSubview_(thanh);
   tieuDe = cls("UILabel").alloc().initWithFrame_([18, 18, 120, 32]); tieuDe.setText_("0xClip"); tieuDe.setFont_(co(21, 0.3)); dau.addSubview_(tieuDe);
-  nutDong = nutMoi("xmark", 13, "ox_dong:"); nutDong.setFrame_([W - 46, 18, 32, 32]); nutDong.setAutoresizingMask_(1); nutDong.layer().setCornerRadius_(16); nutDong.setAccessibilityLabel_("Đóng"); dau.addSubview_(nutDong);
-  nutXoa = nutChu("trash", "Xóa tất cả", "ox_xoa:"); nutXoa.setAutoresizingMask_(1); dau.addSubview_(nutXoa);
+  nutDong = nutMoi("xmark", 13, "ox_dong:"); nutDong.setFrame_([W - 46, 18, 32, 32]); nutDong.setAutoresizingMask_(1); nutDong.layer().setCornerRadius_(16); nutDong.setAccessibilityLabel_(N.dong); dau.addSubview_(nutDong);
+  nutXoa = nutChu("trash", N.xtat, "ox_xoa:"); nutXoa.setAutoresizingMask_(1); dau.addSubview_(nutXoa);
   const xuong = cls("UISwipeGestureRecognizer").alloc().initWithTarget_action_(tam, "ox_dong:"); xuong.setDirection_(8); dau.addGestureRecognizer_(xuong);
   cuon = cls("UIScrollView").alloc().initWithFrame_([0, 58, W, 42]); cuon.setAutoresizingMask_(2); cuon.setShowsHorizontalScrollIndicator_(false); tam.addSubview_(cuon);
-  nutThe = THE.map(([, chu, ten], i) => { const b = nutChu(ten, chu, "ox_the:"); b.setTag_(i); cuon.addSubview_(b); return b; });
+  nutThe = THE.map(([k, ten], i) => { const b = nutChu(ten, N[k], "ox_the:"); b.setTag_(i); cuon.addSubview_(b); return b; });
   bangDs = cls("UITableView").alloc().initWithFrame_style_([0, 102, W, H - 102], 2); bangDs.setAutoresizingMask_(18); bangDs.setBackgroundColor_(M.trong); bangDs.setLayoutMargins_([0, 14, 0, 14]);
   bangDs.setSectionHeaderHeight_(30); bangDs.setSectionFooterHeight_(6); bangDs.setSectionHeaderTopPadding_(0); bangDs.setContentInset_([0, 0, 24, 0]); bangDs.setEstimatedRowHeight_(96); bangDs.setDataSource_(tam); bangDs.setDelegate_(tam); tam.addSubview_(bangDs);
   const giu = cls("UILongPressGestureRecognizer").alloc().initWithTarget_action_(tam, "ox_giu:"); giu.setMinimumPressDuration_(0.35); bangDs.addGestureRecognizer_(giu);
   trong = cls("UILabel").alloc().initWithFrame_([20, 170, W - 40, 30]); trong.setTextAlignment_(1); trong.setFont_(co(15)); trong.setAutoresizingMask_(2); tam.addSubview_(trong);
   toMau();
 }
-function truot(toi, giay) { const V = cls("UIView"); V.beginAnimations_context_(null, null); V.setAnimationDuration_(giay); V.setAnimationCurve_(2); cua.setFrame_(toi); V.commitAnimations(); }
+function truot(toi, giay, ro) { const V = cls("UIView"); V.beginAnimations_context_(null, null); V.setAnimationDuration_(giay); V.setAnimationCurve_(2); cua.setFrame_(toi); phong.setAlpha_(ro); V.commitAnimations(); }
 function docMan(canh) { const b = canh.screen().bounds(); man = [b[2], b[3]]; xoay = huong(); }
-function sanSang() { if (cua) return true; const c = canhNay(); if (!c) return false; docMan(c); chonMau(); dung(c); cua.setFrame_(cho(false)); return true; }
+function sanSang() { if (cua) return true; const c = canhNay(); if (!c) return false; docMan(c); chonMau(); chonTieng(); dung(c); cua.setFrame_(cho(false)); return true; }
 function dong(ngay) {
   if (!dangMo) return; if (dangSua) thu("sửa", () => thoiSua(false)); dongXem(); dangMo = false; if (dungCanh) dungCanh(); dungCanh = null; lanXoa++; choXoa = false;
-  if (ngay) { cua.setHidden_(true); return; } truot(cho(false), 0.22); after(0.26, () => { if (!dangMo) cua.setHidden_(true); });
+  if (ngay) { cua.setHidden_(true); phong.setHidden_(true); return; } truot(cho(false), 0.22, 0); after(0.26, () => { if (!dangMo) { cua.setHidden_(true); phong.setHidden_(true); } });
 }
 function mo() {
   if (dangMo) { dong(); return; } if (khoa()) return;          // màn hình khóa: không cho ai xem
   thu("clipboard", xem); const c = canhNay(); if (!c || !sanSang()) { log("0xClip: chưa có chỗ để hiện bảng"); return; }
-  docMan(c); if (!c.isEqual_(cua.windowScene())) cua.setWindowScene_(c); if (chonMau()) toMau();
+  docMan(c); if (!c.isEqual_(cua.windowScene())) { cua.setWindowScene_(c); phong.setWindowScene_(c); } if (chonMau()) { toMau(); if (noiE) veNoi(); } chonTieng();
   the = 0; daGo = false; cua.setFrame_(cho(false)); datTam(); datThe(); thoiXoa(); ve(); bangDs.setContentOffset_animated_([0, 0], false); cuon.setContentOffset_animated_([0, 0], false);
-  cua.setHidden_(false); dangMo = true; rung(); truot(cho(true), 0.28);
+  datPhong(); phong.setAlpha_(0); phong.setHidden_(false); cua.setHidden_(false); dangMo = true; rung(); truot(cho(true), 0.28, 1);
   dungCanh = every(0.5, () => {                               // xoay máy thì xoay theo, khóa máy thì đóng ngay
     if (!dangMo) return; if (khoa()) { dong(true); return; } const c = canhNay(); if (!c || !c.isEqual_(cua.windowScene())) { dong(true); return; }
-    const cu = [...man, xoay].join(); docMan(c); if ([...man, xoay].join() !== cu) { cua.setFrame_(cho(true)); datTam(); thoiXoa(); ve(); if (xemE) datXem(); }
+    const cu = [...man, xoay].join(); docMan(c); if ([...man, xoay].join() !== cu) { cua.setFrame_(cho(true)); datTam(); datPhong(); thoiXoa(); ve(); if (xemE) datXem(); }
   });
 }
 
@@ -367,7 +427,7 @@ function datMep(ben) {                                        // một dải h�
   if (!mep) { mep = cls("UIWindow").alloc().initWithWindowScene_(c); mep.setWindowLevel_(1100); mep.setBackgroundColor_(M.trong); const g = cls("UISwipeGestureRecognizer").alloc().initWithTarget_action_(tam, "ox_mo:"); g.setDirection_(4); mep.addGestureRecognizer_(g); }
   if (!dangMo) docMan(c); mep.setFrame_(khung([ben > 0 ? man[0] - 14 : 0, Math.round(man[1] * 0.55), 14, Math.round(man[1] * 0.35)])); mep.setHidden_(false);
 }
-function xepCachMo(bat) { const k = String(pref("mo")); thu("vuốt bàn phím", () => datVuot(bat && /bàn phím/.test(k))); thu("mép màn hình", () => datMep(!bat ? 0 : /mép phải/.test(k) ? 1 : /mép trái/.test(k) ? -1 : 0)); }
+function xepCachMo(bat) { const k = String(pref("mo")); thu("vuốt bàn phím", () => datVuot(bat && /bàn phím/i.test(k))); thu("mép màn hình", () => datMep(!bat ? 0 : /mép phải/i.test(k) ? 1 : /mép trái/i.test(k) ? -1 : 0)); }
 onPost("com.34306.cliplog.toggle", () => { if (pref("nut")) thu("mở", mo); });
 
 // ---------------- câu hỏi “Cho phép dán” ----------------
@@ -403,6 +463,6 @@ hook("UIAlertController", "viewDidAppear:", (hop, orig) => {
 
 // ---------------- bật, tắt ----------------
 after(1.5, () => { if (dem < 0) thu("clipboard", () => { dem = bang().changeCount(); }); if (bat) xepCachMo(true); });
-onPrefs(() => { if (bat) xepCachMo(true); if (dangMo) { if (chonMau()) { toMau(); datThe(); thoiXoa(); } ve(); if (xemE && !dangSua) moXem(xemE); } });
-onSwitch(on => { bat = !!on; if (on) thu("clipboard", () => { dem = bang().changeCount(); }); else dong(true); xepCachMo(bat); });
-log("0xClip 1.1: có", ds.length, "mục, lưu ở", KHO);
+onPrefs(() => { if (bat) xepCachMo(true); if (!cua) return; chonTieng(); if (chonMau()) toMau(); if (noiE) { veNoi(); datNoi(false); } if (dangMo) { datThe(); thoiXoa(); ve(); if (xemE && !dangSua) moXem(xemE); } });
+onSwitch(on => { bat = !!on; if (on) thu("clipboard", () => { dem = bang().changeCount(); }); else { dong(true); dongNoi(); } xepCachMo(bat); });
+log("0xClip 1.2: có", ds.length, "mục, lưu ở", KHO);

@@ -1,6 +1,6 @@
 {
- "name": "Thinh Dao",
- "description": "Tweak làm theo yêu cầu, cài đặt tiếng Việt.",
+ "name": "Thinh Dao Beta",
+ "description": "Bản thử trước khi đưa lên nguồn chính. Có thể còn lỗi.",
  "packages": [
   {
    "id": "vn.thinh.huyhieumau",
@@ -16,12 +16,12 @@
   {
    "id": "vn.thinh.0xclip",
    "name": "0xClip",
-   "version": "1.1",
+   "version": "1.2",
    "author": "Thinh Dao",
-   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ hoặc sửa\n- Vuốt từ bàn phím lên để mở, chạm để dán\n- Tự trả lời popup “Cho phép dán”\n\nYêu cầu: jinsb 2.4.0+\n\nMới ở bản 1.1 (1/1/2027)\n- Danh sách dễ đọc hơn: chữ to, hiện 3 dòng, link hiện tên trang trước\n- Nhấn giữ một mục để xem đầy đủ, sửa, copy hoặc dán\n- Thêm cài đặt cỡ chữ và số dòng",
+   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.\n\nMới ở bản 1.2 (1/1/2027)\n- Thêm tiếng Anh (English), mặc định theo ngôn ngữ máy\n- Chạm ra ngoài bảng để đóng\n- Nhấn giữ một mục, bấm PiP để nội dung đó nổi trên app khác. Kéo đi được, có 3 cỡ",
    "section": "System",
-   "file": "packages/vn.thinh.0xclip-1.1-0d501d90.json",
-   "sha256": "0d501d90627babfc036626d72fd86e78fab45db64cc90fa64e7c84b1c7861d39",
+   "file": "packages/vn.thinh.0xclip-1.2-070ab7ab.json",
+   "sha256": "070ab7ab53928ba316d23b49ec8f93de15c1f07d549934c0673c02e498bd7c98",
    "icon": "icons/vn.thinh.0xclip.png"
   },
   {
@@ -36,5 +36,5 @@
    "icon": "icons/vn.thinh.ngayamduong.png"
   }
  ],
- "icon": "robot.png"
+ "icon": "robot-beta.png"
 }

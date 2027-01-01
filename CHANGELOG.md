@@ -16,6 +16,12 @@
 
 ## 0xClip
 
+**1.2** (1/1/2027)
+
+- Thêm tiếng Anh (English), mặc định theo ngôn ngữ máy
+- Chạm ra ngoài bảng để đóng
+- Nhấn giữ một mục, bấm PiP để nội dung đó nổi trên app khác. Kéo đi được, có 3 cỡ
+
 **1.1** (1/1/2027)
 
 - Danh sách dễ đọc hơn: chữ to, hiện 3 dòng, link hiện tên trang trước

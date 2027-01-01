@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 # python3 congcu/dang.py      dựng repo.json, packages/, icons/ và CHANGELOG.md từ source/
 # Mỗi lần ra bản mới: tăng "version" và thêm một mục vào "changes" trong package.json của tweak. Thiếu thì dừng, không dựng gì.
+# Nhánh main là nguồn công khai. Nhánh khác (beta) là nguồn thử: tên thêm chữ Beta, ảnh nền cam. Thử xong thì gộp beta vào main rồi chạy lại trên main.
 #   "changes": [ { "v": "1.1", "ngay": "1/1/2027", "moi": ["..."] }, ... ]      mới nhất đứng đầu; "moi" rỗng = người dùng không thấy gì khác
 # Bản gần nhất có nội dung được ghi vào phần giới thiệu và cuối trang cài đặt. Đủ lịch sử thì ở CHANGELOG.md.
-import hashlib, json, os, shutil, sys
+import hashlib, json, os, subprocess, sys
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(GOC)
 doc = lambda p: json.load(open(p, encoding='utf-8'))
 CHINH = ('id', 'name', 'version', 'author', 'description', 'section', 'only', 'app')
-nguon = doc('source/source.json'); cu = {p['id']: p for p in doc('repo.json')['packages']} if os.path.isfile('repo.json') else {}
+nguon = doc('source/source.json'); nhanh = subprocess.run(['git', 'branch', '--show-current'], capture_output=True, text=True).stdout.strip()
+if nhanh != 'main': nguon['name'] += ' Beta'; nguon['icon'] = 'robot-beta.png'; nguon['description'] = 'Bản thử trước khi đưa lên nguồn chính. Có thể còn lỗi.'
+cu = {p['id']: p for p in doc('repo.json')['packages']} if os.path.isfile('repo.json') else {}
 goi, tep, nhat_ky, loi = [], {}, ['# Có gì mới', ''], []
 for ten in sorted(os.listdir('source/tweaks')):
     d = f'source/tweaks/{ten}'; p = doc(f'{d}/package.json'); js = open(f'{d}/tweak.js', encoding='utf-8').read(); ds = p.get('changes', [])
@@ -30,4 +33,4 @@ if loi: sys.exit('Chưa dựng:\n  ' + '\n  '.join(loi))
 tep[nguon['icon']] = open('source/' + nguon['icon'], 'rb').read(); tep['CHANGELOG.md'] = '\n'.join(nhat_ky).encode()
 tep['repo.json'] = json.dumps({'name': nguon['name'], 'description': nguon.get('description', ''), 'packages': goi, 'icon': nguon['icon']}, ensure_ascii=False, indent=1).encode()
 for f, b in tep.items(): os.makedirs(os.path.dirname(f) or '.', exist_ok=True); open(f, 'wb').write(b)
-print('\n'.join(f'{m["name"]} {m["version"]}' for m in goi))
+print(nguon['name'], '(' + nhanh + ')'); print('\n'.join(f'{m["name"]} {m["version"]}' for m in goi))
