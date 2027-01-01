@@ -3,7 +3,7 @@
  "name": "0xClip",
  "version": "1.0.1",
  "author": "Thinh Dao",
- "description": "Giữ lại chữ, link và ảnh bạn đã copy. Lọc theo loại, ghim lên đầu, đánh dấu yêu thích, xóa tất cả. Vuốt lên từ bàn phím để mở, chạm vào mục là dán luôn, không bị hỏi “Cho phép dán”.",
+ "description": "Lưu lại chữ, link và ảnh bạn đã copy để lấy dùng lại.\n\nVuốt từ bàn phím lên để mở, chạm vào mục nào thì dán mục đó. Mục hay dùng có thể ghim lên đầu hoặc đánh dấu yêu thích. Không cần nữa thì xóa từng mục hoặc xóa hết.\n\nCần jinsb 2.4.0 trở lên.",
  "section": "System",
  "prefs": [
   {
