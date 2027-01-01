@@ -16,12 +16,12 @@
   {
    "id": "vn.thinh.0xclip",
    "name": "0xClip",
-   "version": "1.0",
+   "version": "1.0.1",
    "author": "Thinh Dao",
-   "description": "Lịch sử clipboard riêng, không cần ClipLog. Lưu chữ, link và ảnh; lọc theo loại, ghim lên đầu, yêu thích, xóa tất cả. Chạm vào mục là dán luôn, không hỏi “Cho phép dán”. Nhớ tắt ClipLog để khỏi lưu hai lần.",
+   "description": "Giữ lại chữ, link và ảnh bạn đã copy. Lọc theo loại, ghim lên đầu, đánh dấu yêu thích, xóa tất cả. Vuốt lên từ bàn phím để mở, chạm vào mục là dán luôn, không bị hỏi “Cho phép dán”.",
    "section": "System",
-   "file": "packages/vn.thinh.0xclip-1.0.json",
-   "sha256": "b81c3647106da9e5308cc6958245a79a45372778d34b5ab27a38d0d376616077",
+   "file": "packages/vn.thinh.0xclip-1.0.1.json",
+   "sha256": "0aeb99ee01fec623a5da41031531b646a1cf615bf431a0bfa544079f9dbc379d",
    "icon": "icons/vn.thinh.0xclip.png"
   },
   {

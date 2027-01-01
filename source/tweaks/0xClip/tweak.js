@@ -1,4 +1,4 @@
-// 0xClip 1.0 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, ghim, yêu thích, xóa tất cả. GPLv3.
+// 0xClip 1.0.1 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, ghim, yêu thích, xóa tất cả. GPLv3.
 // Sống trong SpringBoard nên đọc được thứ vừa copy ở mọi app. Cách đọc clipboard, bắt cú vuốt trên bàn phím và gửi Command-V
 // là học theo ClipLog của 34306 (https://github.com/34306/jinsb).
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xClip cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
@@ -334,4 +334,4 @@ hook("UIAlertController", "viewDidAppear:", (hop, orig) => {
 after(1.5, () => { if (dem < 0) thu("clipboard", () => { dem = bang().changeCount(); }); if (bat) xepCachMo(true); });
 onPrefs(() => { if (bat) xepCachMo(true); if (dangMo) { if (chonMau()) { toMau(); datThe(); thoiXoa(); } ve(); } });
 onSwitch(on => { bat = !!on; if (on) thu("clipboard", () => { dem = bang().changeCount(); }); else dong(true); xepCachMo(bat); });
-log("0xClip 1.0: có", ds.length, "mục, lưu ở", KHO);
+log("0xClip 1.0.1: có", ds.length, "mục, lưu ở", KHO);

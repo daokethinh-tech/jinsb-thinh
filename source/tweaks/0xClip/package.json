@@ -1,10 +1,10 @@
 {
   "id": "vn.thinh.0xclip",
   "name": "0xClip",
-  "version": "1.0",
+  "version": "1.0.1",
   "author": "Thinh Dao",
   "section": "System",
-  "description": "Lịch sử clipboard riêng, không cần ClipLog. Lưu chữ, link và ảnh; lọc theo loại, ghim lên đầu, yêu thích, xóa tất cả. Chạm vào mục là dán luôn, không hỏi “Cho phép dán”. Nhớ tắt ClipLog để khỏi lưu hai lần.",
+  "description": "Giữ lại chữ, link và ảnh bạn đã copy. Lọc theo loại, ghim lên đầu, đánh dấu yêu thích, xóa tất cả. Vuốt lên từ bàn phím để mở, chạm vào mục là dán luôn, không bị hỏi “Cho phép dán”.",
   "prefs": [
     { "key": "mo", "title": "Cách mở", "kind": "choice", "options": ["Vuốt lên từ bàn phím", "Vuốt lên ở mép phải", "Vuốt lên ở mép trái"], "default": "Vuốt lên từ bàn phím" },
     { "key": "nut", "title": "Mở bằng nút tác vụ (chọn ClipLog trong RealActionButton)", "kind": "switch", "default": true },
@@ -18,6 +18,7 @@
     { "key": "dong", "title": "Chữ hiện trên mỗi mục", "kind": "choice", "options": ["1 dòng", "2 dòng"], "default": "1 dòng" },
     { "key": "nen", "title": "Màu nền", "kind": "choice", "options": ["Theo máy", "Luôn tối", "Luôn sáng"], "default": "Theo máy" },
     { "kind": "note", "title": "Vuốt dài từ bàn phím lên để mở. Vuốt một mục sang trái để xóa. Nút xóa chỉ xóa mục trong thẻ đang xem và luôn chừa mục đã ghim." },
+    { "kind": "note", "title": "Chỉ nên bật một tweak clipboard, để một cú vuốt không mở hai bảng." },
     { "kind": "note", "title": "Nội dung copy được lưu ngay trên máy, không mã hóa. Trình quản lý mật khẩu có đánh dấu riêng thì được bỏ qua, còn mật khẩu hay OTP copy từ app thường vẫn bị lưu." },
     { "kind": "note", "title": "Bật “Mọi app khác” thì app đang mở đọc được thứ bạn vừa copy mà không hỏi." }
   ]
