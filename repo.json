@@ -32,7 +32,8 @@
    "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết theo định vị\n- Báo thức kế tiếp\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt và dời chỗ riêng được\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item can be moved or turned off. Test version.\n\nMới ở bản 0.2 (2/1/2027)\n- Sóng SIM 2 chuyển sang tweak riêng 0xRing\n\nEN\n- Second SIM signal moved to its own tweak, 0xRing",
    "section": "Status Bar",
    "file": "packages/vn.thinh.0xinfo-0.2-8b2cfa34.json",
-   "sha256": "8b2cfa34c16ac11b39d44315d385d4a033f7bf9d198108a5e0c65b71384a03f9"
+   "sha256": "8b2cfa34c16ac11b39d44315d385d4a033f7bf9d198108a5e0c65b71384a03f9",
+   "icon": "icons/vn.thinh.0xinfo.png"
   },
   {
    "id": "vn.thinh.0xkeys",
@@ -63,7 +64,8 @@
    "description": "Vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ. Bản thử.\n\n- Vòng pin: xanh, dưới 20% đổi đỏ, tiết kiệm pin đổi vàng\n- Ở giữa là Wi-Fi, không có Wi-Fi thì hiện 5G, 4G\n- Hai hàng chấm: SIM chính ở dưới, SIM thứ hai ở trên. Một SIM thì một hàng\n- Xem được hàng nào là nhà mạng nào\n- Chỉnh được cỡ và vị trí\n\nTắt DuoBar trước khi bật. Yêu cầu: jinsb 2.4.0+\n\nEN: Battery ring, Wi-Fi and the signal of both SIMs in one place. The large dots are the primary SIM, the small ones the second SIM. Turn DuoBar off first. Test version.\n\nMới ở bản 0.1 (2/1/2027)\n- Bản thử đầu tiên\n\nEN\n- First test version",
    "section": "Status Bar",
    "file": "packages/vn.thinh.0xring-0.1-b1b64ac2.json",
-   "sha256": "b1b64ac26fcdcd02a0cc6c9df078d4aff6c6924255db1056ca4435e9d31e1cfe"
+   "sha256": "b1b64ac26fcdcd02a0cc6c9df078d4aff6c6924255db1056ca4435e9d31e1cfe",
+   "icon": "icons/vn.thinh.0xring.png"
   },
   {
    "id": "vn.thinh.0xshot",
