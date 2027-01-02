@@ -67,6 +67,11 @@
 
 ## 0xInfo
 
+**0.9.5** (2/1/2027)
+
+- Công tắc Dò nguồn thời tiết của Apple, để bản sau lấy đúng số của app Thời tiết
+- EN: A switch that looks for the data of Apple's Weather app, so that the next version can use it
+
 **0.9.4** (2/1/2027)
 
 - Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ

@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xinfo",
   "name": "0xInfo",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "author": "Thinh Dao",
   "section": "Status Bar",
   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+",
@@ -337,6 +337,15 @@
       }
     },
     {
+      "key": "doNguon",
+      "title": "Dò nguồn thời tiết của Apple (gạt để dò)",
+      "en": {
+        "title": "Search for Apple's weather data (flip to run)"
+      },
+      "kind": "switch",
+      "default": false
+    },
+    {
       "key": "kiemTra",
       "title": "Kiểm tra (gạt để xem tình trạng)",
       "kind": "switch",
@@ -347,6 +356,16 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.9.5",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Công tắc Dò nguồn thời tiết của Apple, để bản sau lấy đúng số của app Thời tiết"
+      ],
+      "en": [
+        "A switch that looks for the data of Apple's Weather app, so that the next version can use it"
+      ]
+    },
     {
       "v": "0.9.4",
       "ngay": "2/1/2027",

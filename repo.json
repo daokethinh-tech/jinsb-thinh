@@ -27,12 +27,12 @@
   {
    "id": "vn.thinh.0xinfo",
    "name": "0xInfo",
-   "version": "0.9.4",
+   "version": "0.9.5",
    "author": "Thinh Dao",
-   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nMới ở bản 0.9.4 (2/1/2027)\n- Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ",
+   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nMới ở bản 0.9.5 (2/1/2027)\n- Công tắc Dò nguồn thời tiết của Apple, để bản sau lấy đúng số của app Thời tiết",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.0xinfo-0.9.4-1ff24d32.json",
-   "sha256": "1ff24d32f167574ee655b74712098994c9027495506e266b5f9d5cf6a971b64f",
+   "file": "packages/vn.thinh.0xinfo-0.9.5-e6ed4b32.json",
+   "sha256": "e6ed4b328fc9dddda03bc147dde026f9404ed6352b2899c58c2173b0c63c2334",
    "icon": "icons/vn.thinh.0xinfo.png"
   },
   {
