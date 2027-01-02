@@ -1,9 +1,9 @@
-// 0xInfo 0.5 - thời tiết, báo thức kế tiếp, nhiệt độ pin và số W sạc trên thanh trạng thái. GPLv3.
+// 0xInfo 0.6 - thời tiết, báo thức kế tiếp, nhiệt độ pin và số W sạc trên thanh trạng thái. GPLv3.
 // Cách gắn vào thanh trạng thái và lấy màu theo nền: như NetHUD của 34306 (https://github.com/34306/jinsb) và 0xLunar.
 // Cách tải thời tiết: học từ WeatherLock của YV5B0. Cách đo đảo: học từ DittoLink (https://github.com/project-dy/jinsb-repo). Đều GPLv3.
 // Cách cấp quyền vị trí cho SpringBoard: học từ Chrissa của Luki120 (https://github.com/Luki120/Chrissa).
 // Thời tiết: Open-Meteo.com (CC BY 4.0), chỉ nhận tọa độ làm tròn 0,1 độ (khoảng 10 km) hoặc tên nơi bạn tự ghi.
-// Tên phường, tỉnh: BigDataCloud.com, nhận tọa độ làm tròn khoảng 100 m, chỉ khi bật dòng vị trí;
+// Tên phường, tỉnh: BigDataCloud.com, nhận tọa độ làm tròn khoảng 10 m (nhiều phường lấy tim đường làm ranh, thô hơn là sai phường), chỉ khi bật dòng vị trí;
 // nơi đó không trả lời thì hỏi bản đồ của Apple có sẵn trong iOS. Ngoài ra không gửi gì đi đâu.
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xInfo cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
 const daGhi = {}; const ghi = chu => { if (daGhi[chu]) return; daGhi[chu] = true; log("0xInfo: " + chu); }, thu = (viec, fn, hong = null) => { try { return fn(); } catch (e) { ghi(viec + ": " + e); return hong; } };
@@ -85,7 +85,7 @@ function capQuyen(bo) {                                      // chỉ khi ngư�
 }
 function dinhVi(buoc) {                                       // dùng quyền tự cấp, hoặc quyền đã cho app Thời tiết của Apple, vì SpringBoard không có mục riêng trong Cài đặt
   if (viDang || !buoc && Date.now() - viLuc < (viHong ? 300000 : viTri ? so("phut", 15) * 60000 - 2500 : 20000)) return; const K = cls("CLLocationManager"); if (!K) throw new Error("không có CoreLocation");
-  if (!quanVi) { quanVi = !viRieng && K.call("instancesRespondToSelector:", "initWithEffectiveBundleIdentifier:") ? K.alloc().call("initWithEffectiveBundleIdentifier:", "com.apple.weather") : K.alloc().init(); quanVi.setDelegate_(dich); quanVi.setDesiredAccuracy_(100); }
+  if (!quanVi) { quanVi = !viRieng && K.call("instancesRespondToSelector:", "initWithEffectiveBundleIdentifier:") ? K.alloc().call("initWithEffectiveBundleIdentifier:", "com.apple.weather") : K.alloc().init(); quanVi.setDelegate_(dich); quanVi.setDesiredAccuracy_(10); }
   viDang = true; viLuc = Date.now(); const lan = ++viLan; if (!viTri && !viHong) tinh.vi = "đang hỏi"; quanVi.requestLocation(); after(40, () => { if (viDang && lan === viLan) { viDang = false; viHong = true; tinh.vi = "hỏi 40 giây chưa thấy trả lời" + viCu(); ve(); thu("thời tiết", hoiTroi); } });
 }
 function nhanVi(ds) {
@@ -109,9 +109,9 @@ function hoiApple(o, xong) {                                  // dự phòng; kh
   const b = T.block((ds, e) => { after(0.02, () => thu("bản đồ Apple", () => { const p = ds && ds.length ? T.wrap(ds[0]) : null, doc = h => p && coHam(p, h) ? String(p.call(h) || "").trim() : ""; if (!p) { het(null, "bản đồ Apple không trả lời"); return; } const phuong = gonPhuong(doc("subLocality") || doc("locality")), tinh_ = gonTinh(doc("administrativeArea") || doc("locality")); het(phuong ? gonTinh(phuong) === tinh_ ? [tinh_] : [phuong, tinh_].filter(Boolean) : null, "bản đồ Apple không có tên ở đây"); })); return undefined; }, "@@");
   hoiGiu = [giu, b, g, l, n]; T.m(giu[0].p, "reverseGeocodeLocation:preferredLocale:completionHandler:", giu[1].p, giu[2].p, b.p); after(20, () => het(null, "bản đồ Apple chờ quá lâu"));
 }
-function hoiNoi() {                                           // chỉ hỏi khi đã đi hơn 80 m kể từ lần hỏi trước
-  if (noiDang || !viTri || !co("hienNoi") || Date.now() - noiHong < 20000 || noiDay && xa(noiCho, viTri) < 80) return; const o = viTri; noiDang = true;
-  tai("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + o[0].toFixed(3) + "&longitude=" + o[1].toFixed(3) + "&localityLanguage=vi", (r, loi) => {
+function hoiNoi() {                                           // chỉ hỏi khi đã lệch hơn 25 m kể từ lần hỏi trước
+  if (noiDang || !viTri || !co("hienNoi") || Date.now() - noiHong < 20000 || noiDay && xa(noiCho, viTri) < 25) return; const o = viTri; noiDang = true;
+  tai("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + o[0].toFixed(4) + "&longitude=" + o[1].toFixed(4) + "&localityLanguage=vi", (r, loi) => {
     const t = r ? thu("tên phường", () => tenNoi(r)) : null, nhan = (ten, tu) => { noiDang = false; noiLoi = ""; noiDay = { ten, tu }; noiCho = o; tinhVi(); ve(); if (viTri !== o) hoiNoi(); }; if (t) { nhan(t, ""); return; } const l1 = "BigDataCloud " + (r ? "không có tên ở đây" : loi), hongCa = l2 => { noiDang = false; noiHong = Date.now(); noiLoi = l1 + ", " + l2; tinhVi(); };
     try { hoiApple(o, (ten, l2) => { if (ten) nhan(ten, " (bản đồ Apple)"); else hongCa(l2); }); } catch (e) { hongCa(String(e)); }
   });
@@ -207,7 +207,7 @@ function tinhTrang() {
   const d = khungDao(), nd = noiDung(), fg = thanh.allObjects().find(f => f.window()), lop = fg ? fg.viewWithTag_(LOP) : null, hien = [], an = []; if (lop) nd.forEach((x, i) => { if (x) (lop.isHidden() || lop.viewWithTag_(LOP + 20 + i).isHidden() ? an : hien).push(TEN[i]); });
   return ["Vị trí: " + (co("dinhVi") ? tinh.vi : "đang tắt"), "Thời tiết: " + tinh.troi, "Báo thức: " + tinh.bao, "Pin: " + tinh.pin, "Đang hiện: " + (hien.join(", ") || "không có gì") + (an.length ? "; bị ẩn: " + an.join(", ") : ""), "Thanh trạng thái: " + thanh.allObjects().length + (lop ? ", khung " + lop.frame().map(Math.round).join(" ") : ", chưa gắn"), "Đảo: " + (d.map(r => r.map(Math.round).join(" ")).join(" | ") || "không") + " trong " + (daoThayS.join(" | ") || "không thấy khung nào")];
 }
-function kiemTra() { pinLai(); if (co("dinhVi")) thu("định vị", () => dinhVi(true)); after(co("dinhVi") ? 5 : 0.1, () => thu("kiểm tra", () => { const ds = tinhTrang(); bao("0xInfo 0.5\n" + ds.join("\n")); ds.forEach(x => log("0xInfo: " + x)); })); }
+function kiemTra() { pinLai(); if (co("dinhVi")) thu("định vị", () => dinhVi(true)); after(co("dinhVi") ? 8 : 0.1, () => thu("kiểm tra", () => { const ds = tinhTrang(); bao("0xInfo 0.6\n" + ds.join("\n")); ds.forEach(x => log("0xInfo: " + x)); })); }
 
 // ---------------- chạy ----------------
 const Dich = newClass("OxInfoTarget", "UIView", {
@@ -226,4 +226,4 @@ onPrefs(() => { if (tuCap() !== capCu) { capCu = tuCap(); thu("cấp quyền", (
 onSwitch(on => { bat = !!on; thu("cấp quyền", () => capQuyen(!on)); if (on) { pinLai(); quet(); } else thu("tắt", () => { for (const fg of thanh.allObjects()) { const l = fg.viewWithTag_(LOP); if (l) l.removeFromSuperview(); } if (tb) tb.setHidden_(true); }); });
 thu("cấp quyền", () => capQuyen(false)); pinLai(); quet(); after(1, () => { try { docBao(); } catch (e) { tinh.bao = "lỗi: " + e; ghi("báo thức: " + e); } if (co("dinhVi")) thu("định vị", () => dinhVi(true)); thu("thời tiết", hoiTroi); });
 after(15, () => { if (bat) thu("tình trạng", () => tinhTrang().forEach(x => log("0xInfo: " + x))); });       // ghi vào log một lần, chụp log là đủ biết mục nào thiếu
-log("0xInfo 0.5: đã chạy");
+log("0xInfo 0.6: đã chạy");

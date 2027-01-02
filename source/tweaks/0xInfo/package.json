@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xinfo",
   "name": "0xInfo",
-  "version": "0.5",
+  "version": "0.6",
   "author": "Thinh Dao",
   "section": "Status Bar",
   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.",
@@ -214,7 +214,7 @@
     },
     {
       "kind": "note",
-      "title": "Gửi đi những gì: tọa độ làm tròn khoảng 100 m tới BigDataCloud.com để lấy tên phường (không được thì hỏi bản đồ của Apple), và khoảng 10 km tới Open-Meteo.com để lấy thời tiết. Tắt Theo định vị thì không gửi tọa độ nữa.\nWhat is sent: your location rounded to about 100 m to BigDataCloud.com for the name (or to Apple Maps if that fails), and to about 10 km to Open-Meteo.com for the weather. Turn off Use my location to stop both."
+      "title": "Gửi đi những gì: tọa độ làm tròn khoảng 10 m tới BigDataCloud.com để lấy tên phường (không được thì hỏi bản đồ của Apple), và khoảng 10 km tới Open-Meteo.com để lấy thời tiết. Tắt Theo định vị thì không gửi tọa độ nữa.\nWhat is sent: your location rounded to about 10 m to BigDataCloud.com for the name (or to Apple Maps if that fails), and to about 10 km to Open-Meteo.com for the weather. Turn off Use my location to stop both."
     },
     {
       "kind": "note",
@@ -228,6 +228,16 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.6",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Tên phường đúng hơn khi đứng gần ranh hai phường"
+      ],
+      "en": [
+        "A more exact ward name near the border of two wards"
+      ]
+    },
     {
       "v": "0.5",
       "ngay": "2/1/2027",

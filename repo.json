@@ -27,12 +27,12 @@
   {
    "id": "vn.thinh.0xinfo",
    "name": "0xInfo",
-   "version": "0.5",
+   "version": "0.6",
    "author": "Thinh Dao",
-   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.\n\nMới ở bản 0.5 (2/1/2027)\n- Công tắc Tự cấp quyền vị trí, khỏi phải chỉnh app Thời tiết\n- Vị trí cập nhật mỗi 15 phút, chỉnh được từ 5 tới 60 phút\n\nEN\n- A switch that gives it location access, so the Weather app needs no change\n- The location is updated every 15 minutes, or 5 to 60",
+   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.\n\nMới ở bản 0.6 (2/1/2027)\n- Tên phường đúng hơn khi đứng gần ranh hai phường\n\nEN\n- A more exact ward name near the border of two wards",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.0xinfo-0.5-ee756e25.json",
-   "sha256": "ee756e25e17f5a58ed1f2669055b3b18040a915351d262218144e3388a991ed9",
+   "file": "packages/vn.thinh.0xinfo-0.6-702fd8ec.json",
+   "sha256": "702fd8ec58db30d7d88ddab455a0f33d774903f1ea64e32a6991163a77918338",
    "icon": "icons/vn.thinh.0xinfo.png"
   },
   {

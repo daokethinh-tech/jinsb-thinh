@@ -46,6 +46,11 @@
 
 ## 0xInfo
 
+**0.6** (2/1/2027)
+
+- Tên phường đúng hơn khi đứng gần ranh hai phường
+- EN: A more exact ward name near the border of two wards
+
 **0.5** (2/1/2027)
 
 - Công tắc Tự cấp quyền vị trí, khỏi phải chỉnh app Thời tiết
