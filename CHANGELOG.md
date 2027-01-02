@@ -62,6 +62,13 @@
 
 ## 0xInfo
 
+**0.9.2** (2/1/2027)
+
+- Nhiệt độ và trời nắng hay mây lấy từ trạm đo thật ở sân bay gần nhất
+- Thời tiết cập nhật mỗi 10 phút, và ngay khi mở màn hình
+- EN: Temperature and sky come from real measurements at the nearest airport
+- EN: Weather is updated every 10 minutes, and when the screen turns on
+
 **0.9.1** (2/1/2027)
 
 - Không cần đặt app Thời tiết là Luôn luôn nữa, Khi sử dụng là đủ

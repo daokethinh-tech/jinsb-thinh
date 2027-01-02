@@ -1,7 +1,8 @@
-// 0xInfo 0.9.1 - thời tiết, báo thức kế tiếp, nhiệt độ pin và số W sạc trên thanh trạng thái. GPLv3.
+// 0xInfo 0.9.2 - thời tiết, báo thức kế tiếp, nhiệt độ pin và số W sạc trên thanh trạng thái. GPLv3.
 // Cách gắn vào thanh trạng thái và lấy màu theo nền: như NetHUD của 34306 (https://github.com/34306/jinsb) và 0xLunar.
 // Cách tải thời tiết: học từ WeatherLock của YV5B0. Cách đo đảo: học từ DittoLink (https://github.com/project-dy/jinsb-repo). Đều GPLv3.
-// Thời tiết: Open-Meteo.com (CC BY 4.0), chỉ nhận tọa độ làm tròn 0,1 độ (khoảng 10 km) hoặc tên nơi bạn tự ghi.
+// Thời tiết: số đo thật của trạm sân bay gần nhất (METAR, aviationweather.gov của Cơ quan Thời tiết Mỹ), chỉ nhận một khung rộng quanh chỗ bạn đứng, mỗi chiều khoảng 60 km.
+// Trong 30 km không có trạm thì dùng Open-Meteo.com (CC BY 4.0), chỉ nhận tọa độ làm tròn 0,1 độ (khoảng 10 km) hoặc tên nơi bạn tự ghi.
 // Tên phường, tỉnh: BigDataCloud.com, nhận tọa độ làm tròn khoảng 10 m, chỉ khi bật dòng vị trí;
 // nơi đó không trả lời thì hỏi bản đồ của Apple có sẵn trong iOS. Ngoài ra không gửi gì đi đâu.
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xInfo cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
@@ -15,7 +16,7 @@ function nen(dich, ham, kem, xong, cho = 40) {
   const op = cls("NSInvocationOperation").alloc().call("initWithTarget:selector:object:", dich, ham, kem); if (!hangDoi) hangDoi = cls("NSOperationQueue").alloc().init(); hangDoi.addOperation_(op); let lan = 0;
   const xem = () => { if (!op.isFinished()) { if (++lan < cho) after(0.5, xem); else xong(null, "chờ quá lâu"); return; } let r = null, loi = ""; try { r = op.result(); } catch (e) { loi = String(e); } xong(r, loi); }; after(0.2, xem);
 }
-function tai(url, xong) { nen(cls("NSData"), "dataWithContentsOfURL:", cls("NSURL").URLWithString_(url), (d, loi) => { let k = null; if (d) k = thu("đọc thời tiết", () => JSON.parse(String(cls("NSString").alloc().call("initWithData:encoding:", d, 4)))); xong(k, loi || "không có mạng"); }, 60); }
+function tai(url, xong) { nen(cls("NSData"), "dataWithContentsOfURL:", cls("NSURL").URLWithString_(url), (d, loi) => { let k = null; if (d) k = thu("đọc thời tiết", () => { const t = String(cls("NSString").alloc().call("initWithData:encoding:", d, 4) || "").trim(); return t ? JSON.parse(t) : null; }); xong(k, loi || "không có mạng", !!d); }, 60); }
 
 // ---------------- pin ----------------
 // iOS 27 không còn để nhiệt độ ngay ở AppleSmartBattery nữa, nên dò lần lượt: bộ quản lý pin, khối pin bên dưới, rồi cảm biến của chip đo pin.
@@ -141,11 +142,29 @@ function hoiTroi() {
   if (troiDang || !co("hienTroi")) return; if (Date.now() - hongLuc < 60000) return; const t = noiGhi(), gps = co("dinhVi"); 
   if (gps && viTri) noi = null; else if (!t) { tinh.troi = gps ? "đang chờ vị trí" : "chưa ghi nơi xem thời tiết"; return; } else if (gps && !viHong) return;       // định vị trước, không được mới dùng nơi ghi sẵn
   else if (!noi || noi.hoi !== t) { troiDang = true; tai("https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&language=vi&name=" + encodeURIComponent(t), (r, loi) => { troiDang = false; const x = r && r.results && r.results[0]; if (!x) { hongLuc = Date.now(); tinh.troi = r ? "không tìm thấy nơi “" + t + "”" : loi; return; } noi = { hoi: t, o: [x.latitude, x.longitude].map(v => Math.round(v * 10) / 10) }; troiLuc = 0; hoiTroi(); }); return; }
-  if (Date.now() - troiLuc < 1500000) return; const o = noi ? noi.o : viTron; troiDang = true;
-  tai("https://api.open-meteo.com/v1/forecast?latitude=" + o[0].toFixed(1) + "&longitude=" + o[1].toFixed(1) + "&current=temperature_2m,weather_code,is_day", (r, loi) => {
-    troiDang = false; const c = r && r.current; if (!c || !Number.isFinite(Number(c.temperature_2m))) { hongLuc = Date.now(); tinh.troi = "Open-Meteo: " + loi; return; }
-    troiLuc = Date.now(); troi = { do: Number(c.temperature_2m), ma: Number(c.weather_code), ngay: !!Number(c.is_day), luc: Date.now() }; tinh.troi = Math.round(troi.do) + "°, " + (noi ? "theo “" + noi.hoi + "”" : "theo định vị"); ve();
+  if (Date.now() - troiLuc < 600000 || !manSang()) return; const o = noi ? noi.o : viTron; troiDang = true;
+  const nhan = (x, tu) => { troiDang = false; troiLuc = Date.now(); troi = { ...x, luc: Date.now() }; tinh.troi = Math.round(x.do) + "°, " + tu + (noi ? ", theo “" + noi.hoi + "”" : ""); ve(); };
+  hoiTram(o, noi ? noi.o : viTri, t => { if (t) { nhan(t, t.tu); return; } tai("https://api.open-meteo.com/v1/forecast?latitude=" + o[0].toFixed(1) + "&longitude=" + o[1].toFixed(1) + "&current=temperature_2m,weather_code,is_day", (r, loi) => {
+    const c = r && r.current; if (!c || !Number.isFinite(Number(c.temperature_2m))) { troiDang = false; hongLuc = Date.now(); tinh.troi = "Open-Meteo: " + loi; return; } nhan({ do: Number(c.temperature_2m), ma: Number(c.weather_code), ngay: !!Number(c.is_day) }, "ước tính của Open-Meteo, gần đây không có trạm đo");
+  }); });
+}
+// Bản tin METAR, ví dụ: METAR VVTS 021000Z 23009KT 9000 SCT024 BKN045 31/24 Q1013 NOSIG. Chỉ đọc phần đo được, bỏ phần dự báo ở sau.
+let tramKhong = "", tramKhongLuc = 0;
+function hoiTram(o, dung, xong) {
+  const k = o.join(); if (k === tramKhong && Date.now() - tramKhongLuc < 21600000) { xong(null); return; }
+  tai("https://aviationweather.gov/api/data/metar?format=json&bbox=" + [o[0] - 0.3, o[1] - 0.3, o[0] + 0.3, o[1] + 0.3].map(x => x.toFixed(1)).join(","), (r, loi, toi) => {
+    const ds = (Array.isArray(r) ? r : []).map(x => thu("đọc trạm đo", () => docTram(x, dung))).filter(x => x && x.cach < 30000 && x.tuoi > -600000 && x.tuoi < 5400000).sort((a, b) => a.cach - b.cach); if (!ds.length && toi) { tramKhong = k; tramKhongLuc = Date.now() - (Array.isArray(r) && r.length ? 20400000 : 0); } xong(ds[0] || null);       // có trạm mà tin đã cũ thì 20 phút sau hỏi lại
   });
+}
+function docTram(x, dung) {
+  const tin = Object.values(x).find(v => typeof v === "string" && /\b[A-Z]{4} \d{6}Z /.test(v)), a = [Number(x.lat), Number(x.lon)]; if (!tin || !a.every(Number.isFinite)) return null; const tu = tin.slice(tin.search(/\d{6}Z /)).split(/ (?:NOSIG|TEMPO|BECMG|RMK|PROB\d\d)\b/)[0].split(/\s+/), nd = tu.map(v => /^(M?)(\d\d)\/(M?\d\d|\/\/)?$/.exec(v)).find(Boolean), g = tu.map(v => /^(\d\d)(\d\d)(\d\d)Z$/.exec(v)).find(Boolean); if (!nd || !g) return null;
+  const n = new Date(Date.now()); let luc = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), Number(g[1]), Number(g[2]), Number(g[3])); if (luc - Date.now() > 86400000 * 3) luc = Date.UTC(n.getUTCFullYear(), n.getUTCMonth() - 1, Number(g[1]), Number(g[2]), Number(g[3]));
+  const co_ = re => tu.some(v => re.test(v)), ma = co_(/^[+-]?TS/) ? 95 : co_(/^[+-]?(SH|DR|BL|FZ)?(RA)?(SN|SG|PL)/) ? 73 : co_(/^[+-]?SHRA/) ? 80 : co_(/^\+(DZ|FZ)?RA/) ? 65 : co_(/^-(DZ|FZ)?RA/) ? 61 : co_(/^(DZ|FZ)?RA/) ? 63 : co_(/^[+-]?(FZ)?DZ/) ? 51 : co_(/^(FZ)?FG/) ? 45 : co_(/^(OVC|BKN|VV)\d{3}/) ? 3 : co_(/^SCT/) ? 2 : 0, cach = xa(a, dung);
+  return { do: (nd[1] ? -1 : 1) * Number(nd[2]), ma, ngay: coNang(dung, Date.now()), cach, tuoi: Date.now() - luc, tu: "trạm đo sân bay " + (/\b([A-Z]{4}) \d{6}Z/.exec(tin) || [])[1] + " lúc " + new Date(luc).toTimeString().slice(0, 5) + ", cách " + Math.round(cach / 1000) + " km" };
+}
+function coNang(o, ms) {                                      // mặt trời còn trên đường chân trời không, tính tại máy
+  const d = new Date(ms), ng = (ms - Date.UTC(d.getUTCFullYear(), 0, 0)) / 86400000, b = 2 * Math.PI * (ng - 81) / 364, lech = -23.44 * Math.cos(2 * Math.PI / 365 * (ng + 10)) * Math.PI / 180, gio = (ms % 86400000) / 3600000 + o[1] / 15 + (9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)) / 60, v = o[0] * Math.PI / 180;
+  return Math.asin(Math.sin(v) * Math.sin(lech) + Math.cos(v) * Math.cos(lech) * Math.cos((gio - 12) * Math.PI / 12)) * 180 / Math.PI > -0.83;
 }
 const hinhTroi = t => t.ma <= 1 ? (t.ngay ? "sun.max.fill" : "moon.stars.fill") : t.ma === 2 ? (t.ngay ? "cloud.sun.fill" : "cloud.moon.fill") : t.ma === 3 ? "cloud.fill" : t.ma === 45 || t.ma === 48 ? "cloud.fog.fill" : t.ma >= 95 ? "cloud.bolt.rain.fill" : t.ma >= 71 && t.ma <= 77 || t.ma === 85 || t.ma === 86 ? "cloud.snow.fill" : "cloud.rain.fill";
 
@@ -222,8 +241,8 @@ function tinhTrang() {
   return ["Vị trí: " + (co("dinhVi") ? tinh.vi : "đang tắt"), "Thời tiết: " + tinh.troi, "Báo thức: " + tinh.bao, "Pin: " + tinh.pin, "Đang hiện: " + (hien.join(", ") || "không có gì") + (an.length ? "; bị ẩn: " + an.join(", ") : ""), "Thanh trạng thái: " + thanh.allObjects().length + (lop ? ", khung " + lop.frame().map(Math.round).join(" ") : ", chưa gắn"), "Đảo: " + (d.map(r => r.map(Math.round).join(" ")).join(" | ") || "không") + " trong " + (daoThayS.join(" | ") || "không thấy khung nào")];
 }
 function kiemTra() {
-  pinLai(); if (co("dinhVi")) { thu("định vị", () => dinhVi(true)); bao("0xInfo 0.9.1\nĐang hỏi vị trí, đợi vài giây...\nAsking for the location..."); } let lan = 0;
-  const xem = () => { if (++lan < 60 && (phien || noiDang)) { after(0.5, xem); return; } thu("kiểm tra", () => { const ds = tinhTrang(); bao("0xInfo 0.9.1\n" + ds.join("\n")); ds.forEach(x => log("0xInfo: " + x)); }); }; after(0.5, xem);
+  pinLai(); if (co("dinhVi")) { thu("định vị", () => dinhVi(true)); bao("0xInfo 0.9.2\nĐang hỏi vị trí, đợi vài giây...\nAsking for the location..."); } let lan = 0;
+  const xem = () => { if (++lan < 60 && (phien || noiDang)) { after(0.5, xem); return; } thu("kiểm tra", () => { const ds = tinhTrang(); bao("0xInfo 0.9.2\n" + ds.join("\n")); ds.forEach(x => log("0xInfo: " + x)); }); }; after(0.5, xem);
 }
 
 // ---------------- chạy ----------------
@@ -236,11 +255,11 @@ function pinLai() { try { docPin(); } catch (e) { tinh.pin = "lỗi: " + e; ghi(
 let nhip = 0;
 every(5, () => { if (!bat) return; nhip++; if (pin.sac || nhip % 3 === 0) pinLai(); if (Date.now() - baoLuc > 60000) { try { docBao(); } catch (e) { baoLuc = Date.now(); tinh.bao = "lỗi: " + e; ghi("báo thức: " + e); } } if (co("dinhVi") && manSang()) { thu("định vị", () => dinhVi(false)); thu("tên phường", hoiNoi); } if (nhip % 6 === 0) thu("thời tiết", hoiTroi); if (nhip % 12 === 0) quet(); });
 for (const t of ["com.apple.system.powersources.attach", "com.apple.system.powersources.source"]) onPost(t, () => { if (bat) after(1, pinLai); });       // cắm, rút sạc: đổi ngay
-onPost("com.apple.springboard.hasBlankedScreen", () => { if (bat && co("dinhVi")) after(0.6, () => { if (manSang()) thu("định vị", () => dinhVi(false)); }); });       // vừa sáng màn hình mà vị trí đã cũ thì hỏi lại ngay
+onPost("com.apple.springboard.hasBlankedScreen", () => { if (bat) after(0.6, () => { if (manSang()) { if (co("dinhVi")) thu("định vị", () => dinhVi(false)); thu("thời tiết", hoiTroi); } }); });       // vừa sáng màn hình mà vị trí đã cũ thì hỏi lại ngay
 hook("SpringBoard", "frontDisplayDidChange:", (self, orig, app) => { orig(); if (bat && co("dinhVi") && (viHong || Date.now() - viKhi > 300000) && thu("app đang mở", () => !!app && coHam(app, "bundleIdentifier") && String(app.bundleIdentifier()) === "com.apple.weather", false)) after(2, () => thu("định vị", () => dinhVi(true))); if (bat && Date.now() - baoLuc > 1500) after(0.5, () => { try { docBao(); } catch (e) { tinh.bao = "lỗi: " + e; } }); });       // vừa rời app Đồng hồ: báo thức có thể đã đổi
 let dongCu = hoiDong(), ktCu = pref("kiemTra"), noiCu = noiGhi() + co("dinhVi");
 onPrefs(() => { if (hoiDong() !== dongCu) { dongCu = hoiDong(); if (dongCu && co("dinhVi")) after(0.5, () => thu("định vị", () => dinhVi(true))); } const k = pref("kiemTra"); if (k !== ktCu) { ktCu = k; after(0.3, () => thu("kiểm tra", kiemTra)); } const n = noiGhi() + co("dinhVi"); if (n !== noiCu) { noiCu = n; noi = null; troiLuc = 0; hongLuc = 0; after(1.5, () => { if (noiGhi() + co("dinhVi") === n) thu("thời tiết", hoiTroi); }); } thu("báo thức", docBao); if (co("dinhVi")) thu("định vị", () => dinhVi(false)); thu("tên phường", hoiNoi); thu("thời tiết", hoiTroi); ve(); });
 onSwitch(on => { bat = !!on; if (!on) hetPhien(); if (on) { pinLai(); quet(); } else thu("tắt", () => { for (const fg of thanh.allObjects()) { const l = fg.viewWithTag_(LOP); if (l) l.removeFromSuperview(); } if (tb) tb.setHidden_(true); }); });
 pinLai(); quet(); after(1, () => { try { docBao(); } catch (e) { tinh.bao = "lỗi: " + e; ghi("báo thức: " + e); } if (co("dinhVi")) thu("định vị", () => dinhVi(true)); thu("thời tiết", hoiTroi); });
 after(15, () => { if (bat) thu("tình trạng", () => tinhTrang().forEach(x => log("0xInfo: " + x))); });       // ghi vào log một lần, chụp log là đủ biết mục nào thiếu
-log("0xInfo 0.9.1: đã chạy");
+log("0xInfo 0.9.2: đã chạy");
