@@ -46,6 +46,13 @@
 
 ## 0xInfo
 
+**0.7** (2/1/2027)
+
+- Sửa lỗi bật Tự cấp quyền vị trí thì không hiện phường
+- Bảng Kiểm tra đợi hỏi xong vị trí rồi mới hiện kết quả
+- EN: Fixed: no ward name after turning on Give it location access
+- EN: The Check panel waits for the location before it shows the result
+
 **0.6** (2/1/2027)
 
 - Tên phường đúng hơn khi đứng gần ranh hai phường

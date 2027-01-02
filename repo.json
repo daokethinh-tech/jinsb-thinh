@@ -27,12 +27,12 @@
   {
    "id": "vn.thinh.0xinfo",
    "name": "0xInfo",
-   "version": "0.6",
+   "version": "0.7",
    "author": "Thinh Dao",
-   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.\n\nMới ở bản 0.6 (2/1/2027)\n- Tên phường đúng hơn khi đứng gần ranh hai phường\n\nEN\n- A more exact ward name near the border of two wards",
+   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.\n\nMới ở bản 0.7 (2/1/2027)\n- Sửa lỗi bật Tự cấp quyền vị trí thì không hiện phường\n- Bảng Kiểm tra đợi hỏi xong vị trí rồi mới hiện kết quả\n\nEN\n- Fixed: no ward name after turning on Give it location access\n- The Check panel waits for the location before it shows the result",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.0xinfo-0.6-702fd8ec.json",
-   "sha256": "702fd8ec58db30d7d88ddab455a0f33d774903f1ea64e32a6991163a77918338",
+   "file": "packages/vn.thinh.0xinfo-0.7-ee0f67f0.json",
+   "sha256": "ee0f67f0ce54b698bbd22d5cad25c3488b0ddab50d88e49106a8334a4b949347",
    "icon": "icons/vn.thinh.0xinfo.png"
   },
   {
