@@ -46,6 +46,15 @@
 
 ## 0xInfo
 
+**0.4** (2/1/2027)
+
+- Hiện phường, tỉnh đang đứng dưới thời tiết khi không có báo thức
+- Nhiệt độ pin: dò thêm hai đường đọc mới, icon mới
+- Mỗi mục có cỡ chữ riêng
+- EN: Ward and city under the weather while no alarm is set
+- EN: Battery temperature: two more ways to read it, new icon
+- EN: A size of its own for each item
+
 **0.3** (2/1/2027)
 
 - Sửa lỗi cài xong không hiện gì: nhận nhầm khung khác là đảo nên ẩn hết

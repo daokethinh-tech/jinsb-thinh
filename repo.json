@@ -27,12 +27,12 @@
   {
    "id": "vn.thinh.0xinfo",
    "name": "0xInfo",
-   "version": "0.3",
+   "version": "0.4",
    "author": "Thinh Dao",
-   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết theo định vị\n- Báo thức kế tiếp\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt và dời chỗ riêng được\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item can be moved or turned off. Test version.\n\nMới ở bản 0.3 (2/1/2027)\n- Sửa lỗi cài xong không hiện gì: nhận nhầm khung khác là đảo nên ẩn hết\n- Không định vị được thì dùng nơi ghi sẵn\n- Tự ghi tình trạng vào log\n\nEN\n- Fixed: items stayed hidden because another view was taken for the Dynamic Island\n- Falls back to a typed place without a location\n- Writes its status to the log",
+   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.\n\nMới ở bản 0.4 (2/1/2027)\n- Hiện phường, tỉnh đang đứng dưới thời tiết khi không có báo thức\n- Nhiệt độ pin: dò thêm hai đường đọc mới, icon mới\n- Mỗi mục có cỡ chữ riêng\n\nEN\n- Ward and city under the weather while no alarm is set\n- Battery temperature: two more ways to read it, new icon\n- A size of its own for each item",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.0xinfo-0.3-fced539a.json",
-   "sha256": "fced539aa0366f8d5dae4a6efdd71ce967cd9e22c21e3d450fccf68bfc10598d",
+   "file": "packages/vn.thinh.0xinfo-0.4-7e75b10a.json",
+   "sha256": "7e75b10a4d7577c83151f8712841bb2f725cb612bcd9475a4de3f4dcd0928d26",
    "icon": "icons/vn.thinh.0xinfo.png"
   },
   {
