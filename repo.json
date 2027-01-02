@@ -48,23 +48,23 @@
   {
    "id": "vn.thinh.ngayamduong",
    "name": "0xLunar",
-   "version": "1.2.3",
+   "version": "1.3",
    "author": "Thinh Dao, YV5B0",
-   "description": "Âm lịch trên status bar, ngay dưới đồng hồ.\n\n- Format: CN, 9/11 - 20/9. Có 5 kiểu để đổi\n- Chỉnh được cỡ giờ, cỡ ngày và vị trí\n- Font theo máy đang dùng\n- Tính offline, có tháng nhuận\n\nXung đột: 2nd, 2nd Clock Fix (tắt trước khi bật)\nBase: Heure et Date FR của YV5B0 (GPLv3)\n\nMới ở bản 1.2.2 (1/1/2027)\n- Sửa lỗi DuoBar mất % pin, Wi-Fi và sóng khi ở trong app",
+   "description": "Âm lịch trên status bar, ngay dưới đồng hồ, và ở màn hình khóa.\n\n- Format: CN, 9/11 - 20/9. Có 5 kiểu để đổi\n- Chỉnh được cỡ giờ, cỡ ngày và vị trí\n- Màn hình khóa: một dòng âm lịch phía trên dòng ngày, có 4 kiểu\n- Font theo máy đang dùng\n- Tính offline, có tháng nhuận\n\nXung đột: 2nd, 2nd Clock Fix (tắt trước khi bật)\nBase: Heure et Date FR của YV5B0 (GPLv3)\n\nMới ở bản 1.3 (2/1/2027)\n- Thêm một dòng âm lịch ở màn hình khóa, đổi được kiểu chữ, màu, cỡ và vị trí",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.ngayamduong-1.2.3-9ffcc9db.json",
-   "sha256": "9ffcc9db8576a6395439f3086865cb6ca7fdae289b7bad576b196cd82d21c377",
+   "file": "packages/vn.thinh.ngayamduong-1.3-7503f0aa.json",
+   "sha256": "7503f0aa58bb2f2793926bc28bcf1d8c9c9ff763b9abce1d132378de85ac0fa7",
    "icon": "icons/vn.thinh.ngayamduong.png"
   },
   {
    "id": "vn.thinh.0xring",
    "name": "0xRing",
-   "version": "0.3",
+   "version": "0.4",
    "author": "Thinh Dao",
-   "description": "Vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ. Bản thử.\n\n- Vòng pin: xanh, dưới 20% đổi đỏ, tiết kiệm pin đổi vàng\n- Ở giữa là Wi-Fi, không có Wi-Fi thì hiện 5G, 4G\n- Hai hàng chấm: SIM chính ở dưới, SIM thứ hai ở trên. Một SIM thì một hàng\n- Xem được hàng nào là nhà mạng nào\n- Chỉnh được cỡ và vị trí\n\nTắt DuoBar trước khi bật. Yêu cầu: jinsb 2.4.0+\n\nMới ở bản 0.3 (2/1/2027)\n- Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ",
+   "description": "Vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ. Bản thử.\n\n- Vòng pin: xanh, dưới 20% đổi đỏ, tiết kiệm pin đổi vàng\n- Ở giữa là Wi-Fi, không có Wi-Fi thì hiện 5G, 4G\n- Hai hàng chấm: SIM chính ở dưới, SIM thứ hai ở trên. Một SIM thì một hàng\n- Xem được hàng nào là nhà mạng nào\n- Chỉnh được cỡ và vị trí\n\nTắt DuoBar trước khi bật. Yêu cầu: jinsb 2.4.0+\n\nMới ở bản 0.4 (2/1/2027)\n- Ẩn thanh ngang trung tâm điều khiển ở màn hình khóa, không còn đè lên chấm sóng. Tắt được trong cài đặt",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.0xring-0.3-a1ae60fd.json",
-   "sha256": "a1ae60fdbdfcb3278a4bd386f7fcd85df93293c4b1c6521e91c97fc5fac405c3",
+   "file": "packages/vn.thinh.0xring-0.4-077d031c.json",
+   "sha256": "077d031c2edf1b6224f0e81c35a94914ccda4e1f91ae082e9797cf1b6ec2c288",
    "icon": "icons/vn.thinh.0xring.png"
   },
   {

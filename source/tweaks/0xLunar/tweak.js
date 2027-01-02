@@ -1,4 +1,4 @@
-// 0xLunar 1.2.3 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái.
+// 0xLunar 1.3 - giờ ở trên, "thứ, ngày dương - ngày âm" ở dưới, trên thanh trạng thái; và một dòng âm lịch ở màn hình khóa.
 // Sửa từ Heure et Date FR 1.0.1 của YV5B0 (GPLv3), 01/01/2027: tiếng Việt, âm lịch Việt Nam, theo phông máy.
 // Âm lịch tính theo thuật toán của Hồ Ngọc Đức, múi giờ Việt Nam (UTC+7).
 let bat = true;
@@ -225,6 +225,86 @@ hook(NHAN, "layoutSubviews", (nhan, orig) => {
   if (lop) xepLop(nhan, lop);
 });
 
+// ======== màn hình khóa ========
+// Một nhãn riêng nằm ngay trên dòng ngày của iOS, không sửa gì vào đồng hồ và dòng ngày: khi gắn tiện ích vào dòng đó thì ngày do
+// tiến trình khác vẽ, từ đây không đổi chữ được. SBFLockScreenDateView là khung chứa cả ngày và giờ (CleanLock của Jond_ie cũng gắn vào đây).
+const KHOA = "SBFLockScreenDateView", LOP_KHOA = 730411;
+const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+const coKhoa = () => bat && pref("khoa") !== false;
+const so = (k, macDinh) => { const v = pref(k), n = Number(v); return v === null || !Number.isFinite(n) ? macDinh : n; };
+function chuKhoa(d) {
+  const m = d.getMonth() + 1, y = d.getFullYear(), a = amLich(d.getDate(), m, y), n = a.nhuan ? "N" : "", kieu = pref("kieuKhoa");
+  const nam = a.thang >= 11 && m <= 2 ? y - 1 : y;            // đầu năm dương vẫn còn là năm âm cũ
+  const ngay = a.ngay === 15 ? "Rằm" : a.ngay <= 10 ? "Mùng " + a.ngay : String(a.ngay), dai = ngay + " tháng " + a.thang + (a.nhuan ? " nhuận" : "");
+  return kieu === "Âm lịch 20/9" ? "Âm lịch " + a.ngay + "/" + a.thang + n
+    : kieu === "20 tháng 9 âm lịch" ? dai + " âm lịch"
+    : kieu === "20 tháng 9, Ất Tỵ" ? dai + ", " + CAN[(nam + 6) % 10] + " " + CHI[(nam + 8) % 12]
+    : a.ngay + "/" + a.thang + n + " Âm lịch";
+}
+const coKhung = k => Array.isArray(k) && k.length === 4 && k.every(Number.isFinite) && k[2] > 0 && k[3] > 0;
+const hoi = (vat, ham) => { try { return vat && vat.call("respondsToSelector:", ham) ? vat.call(ham) : null; } catch (e) { return null; } };
+// Khung của dòng ngày, tính theo khung chứa. Có tiện ích thì dòng ngày là subtitleComplicationView.
+function dongCua(v) {
+  const vc = hoi(v, "prominentDisplayViewController"), hien = hoi(vc, "view");
+  for (const [cha, ham] of [[hien, "subtitleView"], [hien, "subtitleComplicationView"], [v, "inlineComplicationView"]]) {
+    const x = hoi(cha, ham);
+    if (!x || !x.isDescendantOfView_(v)) continue;
+    const k = v.call("convertRect:fromView:", x.bounds(), x);
+    if (coKhung(k)) return [k, ham];
+  }
+  return [[0, 0, v.bounds()[2], 0], "không thấy dòng ngày"];
+}
+const theoKhoa = cls("NSHashTable").weakObjectsHashTable();     // các khung ngày giờ đã gặp; không giữ chúng sống
+let ngayKhoa = "", henKhoa = false, moKhoa = false;
+const ngayNay = () => { const d = new Date(); return d.getFullYear() + "/" + d.getMonth() + "/" + d.getDate(); };
+function veMot(v, chu) {
+  let nhan = v.viewWithTag_(LOP_KHOA);
+  if (!coKhoa()) { if (nhan) nhan.removeFromSuperview(); return; }
+  if (!(v.bounds()[2] > 0)) return;
+  if (!nhan) {
+    nhan = cls("UILabel").alloc().init();
+    nhan.setTag_(LOP_KHOA);
+    nhan.setTextAlignment_(1);
+    nhan.setUserInteractionEnabled_(false);
+    const mo = moKhoa ? hoi(v, "subtitleAlpha") : null;
+    if (mo !== null && mo >= 0 && mo <= 1) nhan.setAlpha_(mo);
+    v.addSubview_(nhan);
+  }
+  const co = trong(pref("coKhoa"), 8, 40, 15), den = pref("mauKhoa") === "Đen", dau = [chu, co, den].join("|");
+  if (nhan.accessibilityIdentifier() !== dau) {               // chỉ ghi khi có gì đổi, để iOS khỏi xếp lại khung mãi
+    nhan.setFont_(phong(co, 0.3));
+    nhan.setTextColor_(den ? cls("UIColor").blackColor() : cls("UIColor").whiteColor());
+    nhan.setText_(chu);
+    nhan.setAccessibilityIdentifier_(dau);
+  }
+  const [k, tu] = dongCua(v), c = nhan.sizeThatFits_([400, 100]), w = Math.ceil(c[0]), h = Math.ceil(c[1]);
+  const moi = [k[0] + (k[2] - w) / 2 + so("ngangKhoa", 0), k[1] - h + 1 + so("docKhoa", 0), w, h], cu = nhan.frame();
+  if (moi.some((x, i) => Math.abs(x - cu[i]) > 0.1)) nhan.setFrame_(moi);
+  if (!daBao.khoa) { daBao.khoa = true; log("0xLunar: màn hình khóa: " + tu + " " + k.map(Math.round).join(" ") + ", khung " + v.frame().map(Math.round).join(" ") + (v.clipsToBounds() ? ", bị cắt mép" : "")); }
+}
+function veKhoa(tim = false) {                                 // tim: tìm lại trong mọi cửa sổ, chỉ khi bắt đầu hoặc đổi cài đặt
+  ngayKhoa = ngayNay();
+  const chu = chuKhoa(new Date());
+  if (tim) for (const v of views(KHOA)) theoKhoa.addObject_(v);
+  for (const v of theoKhoa.allObjects()) try { veMot(v, chu); } catch (e) { bao("màn hình khóa: " + e); }
+}
+function henVeKhoa(v) {                                        // iOS xếp lại khung này liên tục lúc kéo: gom lại vẽ một lần
+  if (henKhoa) return;
+  henKhoa = true;
+  theoKhoa.addObject_(v);
+  after(0.05, () => { henKhoa = false; veKhoa(); });
+}
+if (cls(KHOA)) {
+  hook(KHOA, "layoutSubviews", (v, orig) => { orig(); if (coKhoa()) henVeKhoa(v); });
+  hook(KHOA, "setDate:", (v, orig) => { orig(); if (coKhoa() && ngayKhoa !== ngayNay()) veKhoa(); });       // qua ngày mới, kể cả khi máy vừa sáng lại
+  moKhoa = hook(KHOA, "setTimeAlpha:subtitleAlpha:", (v, orig, gio, ngay) => {                                      // mờ hiện cùng dòng ngày
+    orig();
+    const nhan = coKhoa() ? v.viewWithTag_(LOP_KHOA) : null;
+    if (nhan) nhan.setAlpha_(ngay);
+  }) !== false;
+} else bao("iOS này không có " + KHOA);
+
 // Sau khi đổi cài đặt: bảo iOS tính lại chỗ, rồi ghi vào log cỡ chữ và khung thật
 function kiemTra() {
   for (const nhan of theoDoi.allObjects()) {
@@ -246,6 +326,7 @@ function xepLai() {
 function lamMoi() {
   for (const k of Object.keys(daBao)) delete daBao[k];
   try { tatCa(); } catch (e) { bao("lỗi: " + e); }
+  veKhoa(true);
 }
 let hen = 0;
 onPrefs(() => {
@@ -255,7 +336,10 @@ onPrefs(() => {
   after(0.7, () => { if (lan === hen) try { kiemTra(); } catch (e) { bao("kiểm tra: " + e); } });
 });
 onSwitch(on => { bat = on; lamMoi(); });
-every(5, () => { if (bat && phut !== phutNay()) try { tatCa(); } catch (e) { bao("lỗi: " + e); } });
+every(5, () => {
+  if (bat && phut !== phutNay()) try { tatCa(); } catch (e) { bao("lỗi: " + e); }
+  if (coKhoa() && ngayKhoa !== ngayNay()) veKhoa();
+});
 lamMoi();
-log("0xLunar 1.2.3:", noiDung().join(" | "));
+log("0xLunar 1.3:", noiDung().join(" | "));
 after(2, () => { try { kiemTra(); } catch (e) { bao("kiểm tra: " + e); } });

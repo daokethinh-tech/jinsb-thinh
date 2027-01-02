@@ -1,4 +1,4 @@
-// 0xRing 0.3 - vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ trên thanh trạng thái. GPLv3. Mã viết mới hoàn toàn.
+// 0xRing 0.4 - vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ trên thanh trạng thái. GPLv3. Mã viết mới hoàn toàn.
 // Kiểu gộp ba thứ vào một vòng là ý của DuoBar (34306, Lober26), vốn theo iPhone Duo. Cách lấy màu theo nền: như NetHUD của 34306 và 0xLunar.
 // Biểu tượng gốc của iOS không bị xóa hay ẩn: chỉ che bằng một mặt nạ rỗng, tắt tweak là hiện lại nguyên vẹn. Không gửi gì đi đâu.
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xRing cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
@@ -88,10 +88,17 @@ function lam() {                                              // đọc lại; c
   if (doi) ve(); return doi;
 }
 
+// ---------------- thanh ngang của trung tâm điều khiển ở màn hình khóa ----------------
+// Vạch mờ nằm ngay dưới cụm pin, đè lên các chấm sóng. Che bằng mặt nạ rỗng như biểu tượng gốc; vuốt mở trung tâm điều khiển không dùng tới nó nên vẫn chạy.
+const DAY = "CSTeachableMomentsContainerView", daCheThanh = cls("NSHashTable").weakObjectsHashTable(), anThanh = () => bat && co("anThanh"); let thanhTin = "chưa thấy";
+function cheThanh(v) { for (const h of ["controlCenterGrabberContainerView", "controlCenterGrabberView"]) { const x = lay(v, h); if (!x) continue; const l = x.layer(); if (!l.mask()) { l.setMask_(cls("CALayer").layer()); daCheThanh.addObject_(x); } thanhTin = "đã ẩn"; } }
+function xepThanh() { if (anThanh()) { for (const v of views(DAY)) cheThanh(v); return; } for (const x of daCheThanh.allObjects()) x.layer().setMask_(null); daCheThanh.removeAllObjects(); thanhTin = "để nguyên"; }
+if (cls(DAY)) hook(DAY, "layoutSubviews", (v, orig) => { orig(); if (anThanh()) thu("ẩn thanh ngang", () => cheThanh(v)); }); else thanhTin = "iOS này không có";
+
 // ---------------- dòng kiểm tra ----------------
 let tb = null, tbChu = null, lanBao = 0;
 // Chữ viết bằng tiếng Việt; khi chọn English, hoặc chọn Theo máy mà máy không dùng tiếng Việt, thì thay từng cụm trước khi hiện. Mỗi lúc chỉ hiện một thứ tiếng.
-const TA = [["Biểu tượng pin đang bị ẩn: tắt DuoBar rồi thử lại", "The battery icon is hidden: turn DuoBar off and try again"], ["Không thấy biểu tượng pin của iOS. Có: ", "The battery icon of iOS was not found. Found: "], ["thanh trạng thái không có dữ liệu", "the status bar has no data"], ["chưa thấy thanh trạng thái", "no status bar found"], ["Biểu tượng pin: ", "Battery icon: "], ["chưa có dữ liệu", "no data yet"], [", tiết kiệm pin", ", Low Power Mode"], [", chưa có sóng", ", no signal"], [", mạng loại ", ", network type "], ["; chữ mạng: ", "; network label: "], ["SIM thứ hai", "Second SIM"], [", đang sạc", ", charging"], ["không tên", "no name"], ["SIM chính", "Primary SIM"], [", thanh: ", ", bars: "], ["không có", "none"], [" vạch", " bars"], ["\nPin ", "\nBattery "], ["không", "none"], ["tắt", "off"]];
+const TA = [["; thanh ngang ở màn hình khóa: ", "; Lock Screen bar: "], ["iOS này không có", "not on this iOS"], ["chưa thấy thanh trạng thái", "no status bar found"], ["chưa thấy", "not found"], ["để nguyên", "shown"], ["đã ẩn", "hidden"], ["Biểu tượng pin đang bị ẩn: tắt DuoBar rồi thử lại", "The battery icon is hidden: turn DuoBar off and try again"], ["Không thấy biểu tượng pin của iOS. Có: ", "The battery icon of iOS was not found. Found: "], ["thanh trạng thái không có dữ liệu", "the status bar has no data"], ["chưa thấy thanh trạng thái", "no status bar found"], ["Biểu tượng pin: ", "Battery icon: "], ["chưa có dữ liệu", "no data yet"], [", tiết kiệm pin", ", Low Power Mode"], [", chưa có sóng", ", no signal"], [", mạng loại ", ", network type "], ["; chữ mạng: ", "; network label: "], ["SIM thứ hai", "Second SIM"], [", đang sạc", ", charging"], ["không tên", "no name"], ["SIM chính", "Primary SIM"], [", thanh: ", ", bars: "], ["không có", "none"], [" vạch", " bars"], ["\nPin ", "\nBattery "], ["không", "none"], ["tắt", "off"]];
 function motTieng(chu) {
   const k = String(pref("tieng") || ""), anh = /^English/.test(k) || !/^Tiếng Việt/.test(k) && !thu("ngôn ngữ", () => /^vi\b/i.test(String(cls("NSLocale").preferredLanguages()[0])), true); return anh ? TA.reduce((a, [v, e]) => a.split(v).join(e), chu) : chu;
 }
@@ -100,14 +107,14 @@ function bao(chu) {
   const W = c.screen().bounds()[2], w = Math.min(W - 40, 380), lan = ++lanBao; tbChu.setText_(motTieng(chu)); const s = tbChu.sizeThatFits_([w - 32, 500]), h = Math.ceil(s[1]); tb.setFrame_([(W - w) / 2, 72, w, h + 26]); tbChu.setFrame_([16, 13, w - 32, h]); tb.setHidden_(false); after(12, () => { if (lan === lanBao) tb.setHidden_(true); });
 }
 function kiemTra() {
-  quet(); lam(); const ds = thanh.allObjects(), fg = ds.find(f => f.window()) || ds[0], bt = fg ? bieuTuong(fg) : [], g = bt.find(x => x.loai === "pin"); const khac = fg ? (fg.subviews() || []).map(lopTen).filter(t => t && !/StringView$/.test(t)) : [];
-  bao("0xRing 0.3\n" + tinh + "\n" + (!g ? "Không thấy biểu tượng pin của iOS. Có: " + [...new Set(khac)].join(", ") : g.v.isHidden() ? "Biểu tượng pin đang bị ẩn: tắt DuoBar rồi thử lại" : "Biểu tượng pin: " + g.v.frame().map(Math.round).join(" ") + ", thanh: " + ds.length));
+  quet(); lam(); thu("ẩn thanh ngang", xepThanh); const ds = thanh.allObjects(), fg = ds.find(f => f.window()) || ds[0], bt = fg ? bieuTuong(fg) : [], g = bt.find(x => x.loai === "pin"); const khac = fg ? (fg.subviews() || []).map(lopTen).filter(t => t && !/StringView$/.test(t)) : [];
+  bao("0xRing 0.4\n" + tinh + "; thanh ngang ở màn hình khóa: " + thanhTin + "\n" + (!g ? "Không thấy biểu tượng pin của iOS. Có: " + [...new Set(khac)].join(", ") : g.v.isHidden() ? "Biểu tượng pin đang bị ẩn: tắt DuoBar rồi thử lại" : "Biểu tượng pin: " + g.v.frame().map(Math.round).join(" ") + ", thanh: " + ds.length));
 }
 
 // ---------------- chạy ----------------
 let nhip = 0; every(2, () => { if (!bat) return; nhip++; if (nhip % 30 === 0) quet(); else lam(); });
 every(1, () => { if (!bat) return; const h = huong(); if (h !== huongCu) { huongCu = h; ve(); } }); let huongCu = huong();
 for (const t of ["com.apple.system.powersources.attach", "com.apple.system.powersources.source"]) onPost(t, () => { if (bat) after(0.5, lam); });
-let ktCu = pref("kiemTra"); onPrefs(() => { const k = pref("kiemTra"); if (k !== ktCu) { ktCu = k; after(0.3, () => thu("kiểm tra", kiemTra)); } ve(); });
-onSwitch(on => { bat = !!on; if (on) { quet(); ttCu = ""; lam(); } else thu("tắt", () => { for (const fg of thanh.allObjects()) { const l = fg.viewWithTag_(LOP); if (l) l.removeFromSuperview(); } boChe(); if (tb) tb.setHidden_(true); }); });
-quet(); log("0xRing 0.3: đã chạy");
+let ktCu = pref("kiemTra"); onPrefs(() => { const k = pref("kiemTra"); if (k !== ktCu) { ktCu = k; after(0.3, () => thu("kiểm tra", kiemTra)); } ve(); thu("ẩn thanh ngang", xepThanh); });
+onSwitch(on => { bat = !!on; thu("ẩn thanh ngang", xepThanh); if (on) { quet(); ttCu = ""; lam(); } else thu("tắt", () => { for (const fg of thanh.allObjects()) { const l = fg.viewWithTag_(LOP); if (l) l.removeFromSuperview(); } boChe(); if (tb) tb.setHidden_(true); }); });
+quet(); thu("ẩn thanh ngang", xepThanh); log("0xRing 0.4: đã chạy, thanh ngang: " + thanhTin);

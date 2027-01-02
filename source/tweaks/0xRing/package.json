@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xring",
   "name": "0xRing",
-  "version": "0.3",
+  "version": "0.4",
   "author": "Thinh Dao",
   "section": "Status Bar",
   "description": "Vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ. Bản thử.\n\n- Vòng pin: xanh, dưới 20% đổi đỏ, tiết kiệm pin đổi vàng\n- Ở giữa là Wi-Fi, không có Wi-Fi thì hiện 5G, 4G\n- Hai hàng chấm: SIM chính ở dưới, SIM thứ hai ở trên. Một SIM thì một hàng\n- Xem được hàng nào là nhà mạng nào\n- Chỉnh được cỡ và vị trí\n\nTắt DuoBar trước khi bật. Yêu cầu: jinsb 2.4.0+",
@@ -88,6 +88,15 @@
       }
     },
     {
+      "key": "anThanh",
+      "title": "Ẩn thanh ngang trung tâm điều khiển ở màn hình khóa",
+      "kind": "switch",
+      "default": true,
+      "en": {
+        "title": "Hide the Control Center bar on the Lock Screen"
+      }
+    },
+    {
       "kind": "note",
       "title": "SÓNG HAI SIM",
       "en": {
@@ -142,6 +151,16 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.4",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Ẩn thanh ngang trung tâm điều khiển ở màn hình khóa, không còn đè lên chấm sóng. Tắt được trong cài đặt"
+      ],
+      "en": [
+        "Hides the Control Center bar on the Lock Screen, which lay over the signal dots. It can be switched off"
+      ]
+    },
     {
       "v": "0.3",
       "ngay": "2/1/2027",

@@ -227,6 +227,11 @@
 
 ## 0xLunar
 
+**1.3** (2/1/2027)
+
+- Thêm một dòng âm lịch ở màn hình khóa, đổi được kiểu chữ, màu, cỡ và vị trí
+- EN: A lunar date line on the Lock Screen, with its own format, color, size and position
+
 **1.2.3** (1/1/2027)
 
 - Đổi tên, icon hoặc lời giới thiệu
@@ -252,6 +257,11 @@
 - Bản đầu tiên
 
 ## 0xRing
+
+**0.4** (2/1/2027)
+
+- Ẩn thanh ngang trung tâm điều khiển ở màn hình khóa, không còn đè lên chấm sóng. Tắt được trong cài đặt
+- EN: Hides the Control Center bar on the Lock Screen, which lay over the signal dots. It can be switched off
 
 **0.3** (2/1/2027)
 
