@@ -1,61 +1,101 @@
 {
   "id": "vn.thinh.0xshot",
   "name": "0xShot",
-  "version": "0.5",
+  "version": "0.5.1",
   "author": "Thinh Dao",
   "section": "System",
-  "description": "Chụp một vùng màn hình, chụp dài cả trang. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó\n- Chụp dài: trang tự cuộn rồi ghép thành một ảnh\n- PiP: ghim ảnh nổi trên app khác, kéo góc để đổi cỡ\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn để thoát, không khóa máy\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Crop a screenshot before you take it, or capture a whole scrolling page. Press Side + Volume Up and drag over the area, then float it in PiP, copy, save or share. Press Side to leave. Press Side + Volume Up again for a normal screenshot. Test version.",
+  "description": "Chụp một vùng màn hình, chụp dài cả trang. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó\n- Chụp dài: trang tự cuộn rồi ghép thành một ảnh\n- PiP: ghim ảnh nổi trên app khác, kéo góc để đổi cỡ\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn để thoát, không khóa máy\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+",
+  "description_en": "Crop a screenshot before you take it, or capture a whole scrolling page. Press Side + Volume Up and drag over the area, then float it in PiP, copy, save or share. Press Side to leave. Press Side + Volume Up again for a normal screenshot. Test version.",
   "prefs": [
     {
       "key": "tieng",
-      "title": "Ngôn ngữ\nLanguage",
+      "title": "Ngôn ngữ",
       "kind": "choice",
       "options": [
-        "Theo máy / Auto",
+        "Theo máy",
         "Tiếng Việt",
         "English"
       ],
-      "default": "Theo máy / Auto"
+      "default": "Theo máy",
+      "en": {
+        "title": "Language",
+        "options": [
+          "Auto",
+          "Tiếng Việt",
+          "English"
+        ]
+      }
     },
     {
       "key": "manMax",
-      "title": "Chụp dài tối đa (số màn hình)\nScrolling capture limit (screens)",
+      "title": "Chụp dài tối đa (số màn hình)",
       "kind": "slider",
       "min": 3,
       "max": 12,
       "step": 1,
-      "default": 10
+      "default": 10,
+      "en": {
+        "title": "Scrolling capture limit (screens)"
+      }
     },
     {
       "key": "rung",
-      "title": "Rung nhẹ khi bấm\nHaptic feedback",
+      "title": "Rung nhẹ khi bấm",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Haptic feedback"
+      }
     },
     {
       "key": "goi",
-      "title": "Mở 0xShot (dùng trong Phím tắt)\nOpen 0xShot (for Shortcuts)",
+      "title": "Mở 0xShot (dùng trong Phím tắt)",
       "kind": "switch",
-      "default": false
+      "default": false,
+      "en": {
+        "title": "Open 0xShot (for Shortcuts)"
+      }
     },
     {
       "kind": "note",
-      "title": "Gạt công tắc trên là mở 0xShot. Từ jinsb 2.5, app Phím tắt có hành động Change Tweak Setting: chọn công tắc này, chọn Toggle, rồi gắn vào nút Tác vụ hoặc chạm mặt lưng. jinsb phải còn chạy nền.\nFlipping the switch opens 0xShot. With jinsb 2.5+, use Change Tweak Setting in Shortcuts (Toggle) for the Action button or Back Tap. jinsb has to be running."
+      "title": "Gạt công tắc trên là mở 0xShot. Từ jinsb 2.5, app Phím tắt có hành động Change Tweak Setting: chọn công tắc này, chọn Toggle, rồi gắn vào nút Tác vụ hoặc chạm mặt lưng. jinsb phải còn chạy nền.",
+      "en": {
+        "title": "Flipping the switch opens 0xShot. With jinsb 2.5+, use Change Tweak Setting in Shortcuts (Toggle) for the Action button or Back Tap. jinsb has to be running."
+      }
     },
     {
       "kind": "note",
-      "title": "Kéo để chọn vùng. Chọn rồi: kéo góc hoặc cạnh để đổi cỡ, kéo bên trong để dời, kéo bên ngoài để chọn lại.\nDrag to select. Then drag a corner or an edge to resize, inside to move, outside to start over."
+      "title": "Kéo để chọn vùng. Chọn rồi: kéo góc hoặc cạnh để đổi cỡ, kéo bên trong để dời, kéo bên ngoài để chọn lại.",
+      "en": {
+        "title": "Drag to select. Then drag a corner or an edge to resize, inside to move, outside to start over."
+      }
     },
     {
       "kind": "note",
-      "title": "Chụp dài bắt đầu từ chỗ đang xem và cuộn xuống. Đang ở cuối trang, như khung chat, thì cuộn lên.\nScrolling capture starts where you are and goes down, or up if the page is at its end."
+      "title": "Chụp dài bắt đầu từ chỗ đang xem và cuộn xuống. Đang ở cuối trang, như khung chat, thì cuộn lên.",
+      "en": {
+        "title": "Scrolling capture starts where you are and goes down, or up if the page is at its end."
+      }
     },
     {
       "kind": "note",
-      "title": "Nếu Triggr Lite đang gán việc cho Nguồn hoặc Nguồn + Tăng âm lượng, bỏ gán ở đó trước.\nIf Triggr Lite uses Side or Side + Volume Up, clear it there first."
+      "title": "Nếu Triggr Lite đang gán việc cho Nguồn hoặc Nguồn + Tăng âm lượng, bỏ gán ở đó trước.",
+      "en": {
+        "title": "If Triggr Lite uses Side or Side + Volume Up, clear it there first."
+      }
     }
   ],
   "changes": [
+    {
+      "v": "0.5.1",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ"
+      ],
+      "en": [
+        "The settings page shows one language only; the text inside the tweak follows Language"
+      ]
+    },
     {
       "v": "0.5",
       "ngay": "2/1/2027",

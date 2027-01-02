@@ -1,67 +1,109 @@
 {
   "id": "vn.thinh.0xkeys",
   "name": "0xKeys",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "author": "Thinh Dao",
   "section": "System",
-  "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.",
+  "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+",
+  "description_en": "A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.",
   "prefs": [
     {
       "key": "viTri",
-      "title": "Vị trí thanh nút\nPosition",
+      "title": "Vị trí thanh nút",
       "kind": "choice",
       "options": [
-        "Tự chọn / Auto",
-        "Hàng gợi ý / Suggestion row",
-        "Dưới bàn phím / Below the keys"
+        "Tự chọn",
+        "Hàng gợi ý",
+        "Dưới bàn phím"
       ],
-      "default": "Tự chọn / Auto"
+      "default": "Tự chọn",
+      "en": {
+        "title": "Position",
+        "options": [
+          "Auto",
+          "Suggestion row",
+          "Below the keys"
+        ]
+      }
     },
     {
       "key": "lech",
-      "title": "Nhích thanh lên (+) hoặc xuống (-)\nMove the bar up (+) or down (-)",
+      "title": "Nhích thanh lên (+) hoặc xuống (-)",
       "kind": "slider",
       "min": -60,
       "max": 60,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Move the bar up (+) or down (-)"
+      }
     },
     {
       "key": "day",
-      "title": "Chiều cao thanh\nBar height",
+      "title": "Chiều cao thanh",
       "kind": "slider",
       "min": 32,
       "max": 56,
       "step": 1,
-      "default": 44
+      "default": 44,
+      "en": {
+        "title": "Bar height"
+      }
     },
     {
       "key": "nen",
-      "title": "Màu nền\nAppearance",
+      "title": "Màu nền",
       "kind": "choice",
       "options": [
-        "Theo máy / Auto",
-        "Tối / Dark",
-        "Sáng / Light"
+        "Theo máy",
+        "Tối",
+        "Sáng"
       ],
-      "default": "Theo máy / Auto"
+      "default": "Theo máy",
+      "en": {
+        "title": "Appearance",
+        "options": [
+          "Auto",
+          "Dark",
+          "Light"
+        ]
+      }
     },
     {
       "key": "rung",
-      "title": "Rung nhẹ khi bấm\nHaptic feedback",
+      "title": "Rung nhẹ khi bấm",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Haptic feedback"
+      }
     },
     {
       "kind": "note",
-      "title": "Hàng gợi ý có lúc hiện mã OTP hoặc mật khẩu để điền nhanh. Khi cần, vuốt thanh xuống để thấy lại hàng đó.\nThe row under the bar also shows codes and passwords to fill in. Swipe the bar down to see it."
+      "title": "Hàng gợi ý có lúc hiện mã OTP hoặc mật khẩu để điền nhanh. Khi cần, vuốt thanh xuống để thấy lại hàng đó.",
+      "en": {
+        "title": "The row under the bar also shows codes and passwords to fill in. Swipe the bar down to see it."
+      }
     },
     {
       "kind": "note",
-      "title": "Tự chọn: có hàng gợi ý từ bình thường thì thanh nằm trên, còn lại (ô tìm kiếm, Safari, web đang gợi ý tài khoản) thì nằm dưới, giữa quả địa cầu và micro.\nAuto: over the suggestion row when there is a normal one, otherwise below the keys, between the globe and the microphone."
+      "title": "Tự chọn: có hàng gợi ý từ bình thường thì thanh nằm trên, còn lại (ô tìm kiếm, Safari, web đang gợi ý tài khoản) thì nằm dưới, giữa quả địa cầu và micro.",
+      "en": {
+        "title": "Auto: over the suggestion row when there is a normal one, otherwise below the keys, between the globe and the microphone."
+      }
     }
   ],
   "changes": [
+    {
+      "v": "0.9.2",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối"
+      ],
+      "en": [
+        "The settings page shows one language only"
+      ]
+    },
     {
       "v": "0.9.1",
       "ngay": "2/1/2027",

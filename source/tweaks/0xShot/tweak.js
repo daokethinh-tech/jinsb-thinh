@@ -1,4 +1,4 @@
-// 0xShot 0.5 - chụp một vùng màn hình hoặc chụp dài cả trang, rồi PiP, Copy, Lưu ảnh, Chia sẻ. GPLv3.
+// 0xShot 0.5.1 - chụp một vùng màn hình hoặc chụp dài cả trang, rồi PiP, Copy, Lưu ảnh, Chia sẻ. GPLv3.
 // Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó. Bấm lần nữa thì iOS chụp như thường, bấm Nguồn thì thoát.
 // Chỗ bắt các nút học theo Triggr Lite của Jond_ie (https://github.com/project-dy/jinsb-repo). Cách giả ngón tay và lấy ảnh riêng của app
 // trong phần chụp dài học theo Scroll automático của bernardojsm89 (https://github.com/bernardojsm89/jinsb-tweaks), cả hai đều GPLv3.
@@ -495,4 +495,6 @@ onPost("vn.thinh.0xshot.dai", () => { if (bat && !dai) thu("mở", () => { if (d
 // Từ jinsb 2.5, app Phím tắt có hành động đổi công tắc của tweak. Công tắc "goi" đổi bên nào cũng là mở 0xShot: gắn được vào nút Tác vụ, chạm mặt lưng.
 onPrefs(() => { chonTieng(); if (dangMo) datHang(); const g = pref("goi"); if (g !== goiCu) { goiCu = g; after(0.4, () => { if (bat && !dangMo && !dai) thu("mở", mo); }); } });
 onSwitch(on => { bat = !!on; if (!on) { if (dai) huyDai("tắt tweak"); dong(true); dongChia(); dongNoi(); } });
-log("0xShot 0.5: đã chạy");
+// Lựa chọn đã lưu từ bản cũ có chữ hai thứ tiếng, ví dụ “Tối / Dark”: đổi sang chữ mới để trang cài đặt hiện đúng.
+after(2, () => thu("đổi lựa chọn cũ", () => { if (typeof setPref === "function") for (const k of ["tieng"]) { const v = pref(k); if (typeof v === "string" && v.includes(" / ")) setPref(k, v.split(" / ")[0]); } }));
+log("0xShot 0.5.1: đã chạy");

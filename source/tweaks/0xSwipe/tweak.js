@@ -1,4 +1,4 @@
-// 0xSwipe 0.1 - vuốt, chạm đôi, nhấn giữ ở hai góc thanh trạng thái để làm một việc. GPLv3.
+// 0xSwipe 0.1.1 - vuốt, chạm đôi, nhấn giữ ở hai góc thanh trạng thái để làm một việc. GPLv3.
 // Phần lớn hành động học từ BS Activador của BS (https://github.com/bernardojsm89/jinsb-tweaks), vốn dựa trên Triggr Lite của Jond_ie;
 // cách đọc danh sách app học từ Edge Launcher của Jond_ie (https://github.com/project-dy/jinsb-repo). Cả hai GPLv3. Không có gì gửi đi.
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xSwipe cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
@@ -65,32 +65,32 @@ function doiBai(buoc) {                                       // lùi bài: nhi�
 
 // ---------------- hành động ----------------
 // Trả về chữ thì hiện dòng báo. Tên ở đây phải trùng từng chữ với danh sách trong package.json.
-const batTat = (ten, on) => ten + ": " + (on ? N.bat : N.tat), giu = {}, KHONG = "Không dùng / None";
+const batTat = (ten, on) => ten + ": " + (on ? N.bat : N.tat), giu = {}, KHONG = "Không dùng";
 const VIEC = {
-  "0xShot: cắt vùng / Crop": () => { nhanTin("vn.thinh.0xshot.mo"); },
-  "0xShot: chụp dài / Scrolling": () => { nhanTin("vn.thinh.0xshot.dai"); },
-  "0xClip: mở / Open": () => { nhanTin("vn.thinh.0xclip.mo"); },
-  "Chụp màn hình / Screenshot": () => { after(0.25, () => thu("chụp", () => goi(may(), "takeScreenshot"))); },
-  "Khóa máy / Lock": () => { goi(may(), "_simulateLockButtonPress"); },
-  "Đèn pin / Flashlight": () => { const d = chung("SBUIFlashlightController"); if (d.level() > 0) { d.setLevel_(0); if (coHam(d, "coolDown")) d.coolDown(); } else { if (coHam(d, "warmUp")) d.warmUp(); d.setLevel_(Math.min(4, Math.max(1, coHam(d, "_loadFlashlightLevel") && Number(d.call("_loadFlashlightLevel")) || 2))); } },
-  "Im lặng / Silent": () => { const r = goi(may(), "ringerControl"), on = !Number(r.call("valueForKey:", "_ringerMuted")); goi(r, "setRingerMuted:withFeedback:reason:clientType:", on, true, "0xSwipe", 1); },
-  "Khóa xoay / Rotation lock": () => { const k = chung("SBOrientationLockManager"), on = !k.isUserLocked(); on ? k.call("lock") : k.unlock(); return batTat(N.xoay, on); },
-  "Chế độ tối / Dark mode": () => { const c = cls("UISUserInterfaceStyleMode"); if (!c) throw new Error("iOS này không có UISUserInterfaceStyleMode"); giu.toi = giu.toi || c.alloc().initWithDelegate_(null); goi(giu.toi, "setModeValue:", cls("UIScreen").mainScreen().traitCollection().userInterfaceStyle() === 2 ? 1 : 2); },
-  "Tiết kiệm pin / Low power": () => { const p = chung("_PMLowPowerMode"), on = !Number(p.getPowerMode()); goi(p, "setPowerMode:fromSource:", on ? 1 : 0, "Settings"); return batTat(N.pin, on); },
+  "0xShot: cắt vùng": () => { nhanTin("vn.thinh.0xshot.mo"); },
+  "0xShot: chụp dài": () => { nhanTin("vn.thinh.0xshot.dai"); },
+  "0xClip: mở": () => { nhanTin("vn.thinh.0xclip.mo"); },
+  "Chụp màn hình": () => { after(0.25, () => thu("chụp", () => goi(may(), "takeScreenshot"))); },
+  "Khóa máy": () => { goi(may(), "_simulateLockButtonPress"); },
+  "Đèn pin": () => { const d = chung("SBUIFlashlightController"); if (d.level() > 0) { d.setLevel_(0); if (coHam(d, "coolDown")) d.coolDown(); } else { if (coHam(d, "warmUp")) d.warmUp(); d.setLevel_(Math.min(4, Math.max(1, coHam(d, "_loadFlashlightLevel") && Number(d.call("_loadFlashlightLevel")) || 2))); } },
+  "Im lặng": () => { const r = goi(may(), "ringerControl"), on = !Number(r.call("valueForKey:", "_ringerMuted")); goi(r, "setRingerMuted:withFeedback:reason:clientType:", on, true, "0xSwipe", 1); },
+  "Khóa xoay": () => { const k = chung("SBOrientationLockManager"), on = !k.isUserLocked(); on ? k.call("lock") : k.unlock(); return batTat(N.xoay, on); },
+  "Chế độ tối": () => { const c = cls("UISUserInterfaceStyleMode"); if (!c) throw new Error("iOS này không có UISUserInterfaceStyleMode"); giu.toi = giu.toi || c.alloc().initWithDelegate_(null); goi(giu.toi, "setModeValue:", cls("UIScreen").mainScreen().traitCollection().userInterfaceStyle() === 2 ? 1 : 2); },
+  "Tiết kiệm pin": () => { const p = chung("_PMLowPowerMode"), on = !Number(p.getPowerMode()); goi(p, "setPowerMode:fromSource:", on ? 1 : 0, "Settings"); return batTat(N.pin, on); },
   "Wi-Fi": () => { const w = goi(may(), "wifiManager"), on = !w.wiFiEnabled(); goi(w, "setWiFiEnabled:", on); return batTat(N.wifi, on); },
   "Bluetooth": () => { const b = chung("BluetoothManager"), on = !b.enabled(); goi(b, "setEnabled:", on); return batTat(N.bt, on); },
-  "App trước đó / Previous app": () => { if (!appTruoc) return N.chuaApp; moApp(appTruoc); },
-  "Đa nhiệm / App Switcher": () => { goi(cuaCanh("switcherController"), "toggleMainSwitcherWithSource:animated:", 1, true); },
-  "Trung tâm điều khiển / Control Center": () => { goi(cuaCanh("controlCenterController"), "presentAnimated:", true); },
-  "Mở app 1 / Open app 1": () => moTheoTen("app1"),
-  "Mở app 2 / Open app 2": () => moTheoTen("app2"),
-  "Phím tắt 1 / Shortcut 1": () => phimTat("pt1"),
-  "Phím tắt 2 / Shortcut 2": () => phimTat("pt2"),
-  "Phát, dừng nhạc / Play, pause": () => { goi(chung("SBMediaController"), "togglePlayPauseForEventSource:", 0); },
-  "Bài sau / Next track": () => doiBai(1),
-  "Bài trước / Previous track": () => doiBai(-1),
+  "App trước đó": () => { if (!appTruoc) return N.chuaApp; moApp(appTruoc); },
+  "Đa nhiệm": () => { goi(cuaCanh("switcherController"), "toggleMainSwitcherWithSource:animated:", 1, true); },
+  "Trung tâm điều khiển": () => { goi(cuaCanh("controlCenterController"), "presentAnimated:", true); },
+  "Mở app 1": () => moTheoTen("app1"),
+  "Mở app 2": () => moTheoTen("app2"),
+  "Phím tắt 1": () => phimTat("pt1"),
+  "Phím tắt 2": () => phimTat("pt2"),
+  "Phát, dừng nhạc": () => { goi(chung("SBMediaController"), "togglePlayPauseForEventSource:", 0); },
+  "Bài sau": () => doiBai(1),
+  "Bài trước": () => doiBai(-1),
 };
-const viecCua = o => { const k = String(pref(o) || (o === "gioPhai" ? "0xShot: cắt vùng / Crop" : "")); return k !== KHONG && VIEC[k] ? k : null; };
+const viecCua = o => { const k = String(pref(o) || (o === "gioPhai" ? "0xShot: cắt vùng" : "")).split(" / ")[0]; return k !== KHONG && VIEC[k] ? k : null; };
 
 // ---------------- cử chỉ ----------------
 // Gắn vào bộ cử chỉ của hệ thống, như 0xClip: app bên dưới vẫn nhận chạm như thường, chỉ khi đúng cử chỉ thì iOS mới lấy lại ngón tay đó.
@@ -131,4 +131,6 @@ const xep = () => thu("gắn cử chỉ", () => { gan(); return true; }, false);
 chonTieng(); if (!xep()) after(2, xep);
 onPrefs(() => { chonTieng(); xep(); });
 onSwitch(on => { bat = !!on; xep(); });
-log("0xSwipe 0.1: đã chạy");
+// Lựa chọn đã lưu từ bản cũ có chữ hai thứ tiếng, ví dụ “Tối / Dark”: đổi sang chữ mới để trang cài đặt hiện đúng.
+after(2, () => thu("đổi lựa chọn cũ", () => { if (typeof setPref === "function") for (const k of ["tieng", "gioPhai", "gioTrai", "gioDoi", "gioGiu", "pinPhai", "pinTrai", "pinDoi", "pinGiu"]) { const v = pref(k); if (typeof v === "string" && v.includes(" / ")) setPref(k, v.split(" / ")[0]); } }));
+log("0xSwipe 0.1.1: đã chạy");

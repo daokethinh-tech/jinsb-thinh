@@ -1,4 +1,4 @@
-// 0xClip 1.3.1 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, thẻ đã ghim, thẻ yêu thích, xóa tất cả. GPLv3.
+// 0xClip 1.3.2 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, thẻ đã ghim, thẻ yêu thích, xóa tất cả. GPLv3.
 // Sống trong SpringBoard nên đọc được thứ vừa copy ở mọi app. Cách đọc clipboard, bắt cú vuốt trên bàn phím và gửi Command-V
 // là học theo ClipLog của 34306 (https://github.com/34306/jinsb).
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xClip cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
@@ -493,4 +493,6 @@ hook("UIAlertController", "viewDidAppear:", (hop, orig) => {
 after(1.5, () => { if (dem < 0) thu("clipboard", () => { dem = bang().changeCount(); }); if (bat) xepCachMo(true); });
 onPrefs(() => { if (bat) xepCachMo(true); if (!cua) return; chonTieng(); if (chonMau()) toMau(); if (noiE) { veNoi(); datNoi(false); } if (dangMo) { datThe(); thoiXoa(); ve(); if (xemE && !dangSua) moXem(xemE); } });
 onSwitch(on => { bat = !!on; if (on) thu("clipboard", () => { dem = bang().changeCount(); }); else { dong(true); dongNoi(); } xepCachMo(bat); });
-log("0xClip 1.3.1: có", ds.length, "mục, lưu ở", KHO);
+// Lựa chọn đã lưu từ bản cũ có chữ hai thứ tiếng, ví dụ “Tối / Dark”: đổi sang chữ mới để trang cài đặt hiện đúng.
+after(2, () => thu("đổi lựa chọn cũ", () => { if (typeof setPref === "function") for (const k of ["tieng", "thuTu", "mo", "kieu", "nen"]) { const v = pref(k); if (typeof v === "string" && v.includes(" / ")) setPref(k, v.split(" / ")[0]); } }));
+log("0xClip 1.3.2: có", ds.length, "mục, lưu ở", KHO);

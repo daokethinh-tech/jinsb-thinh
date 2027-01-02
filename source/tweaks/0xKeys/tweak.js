@@ -1,4 +1,4 @@
-// 0xKeys 0.9.1 - thanh nút trên bàn phím: sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả. GPLv3.
+// 0xKeys 0.9.2 - thanh nút trên bàn phím: sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả. GPLv3.
 // Sống trong SpringBoard: một cửa sổ nhỏ nằm đè lên hàng gợi ý từ (không có hàng đó thì xuống giữa quả địa cầu và micro), bấm nút thì gửi phím tắt của bàn phím rời tới ô đang gõ.
 // Cách gửi phím và hỏi vùng bàn phím học theo ClipLog, cách giữ bàn phím không đổi chủ khi chạm học theo MilkyWay (jinsb, 34306).
 // Cách nghe bàn phím mở đóng, trung tâm điều khiển và lúc rời app học theo PullOver Pro và Edge Launcher của Jond_ie (https://github.com/project-dy/jinsb-repo, GPLv3).
@@ -273,4 +273,6 @@ after(1.5, () => {
 });
 onPrefs(() => { if (hien) thu("đặt lại", () => { thoiNhuong(); dat(caoCu); canhCham(true); cua.setAlpha_(1); henKiem(0.3); }); });
 onSwitch(on => { bat = !!on; if (on) { loiLien = 0; chanPhim = chanRoi = cheDo = 0; if (W) datNhip(0.35); } else { datNhip(0); giau(true); nhaHet(); } });
-log("0xKeys 0.9.1: đã chạy");
+// Lựa chọn đã lưu từ bản cũ có chữ hai thứ tiếng, ví dụ “Tối / Dark”: đổi sang chữ mới để trang cài đặt hiện đúng.
+after(2, () => thu("đổi lựa chọn cũ", () => { if (typeof setPref === "function") for (const k of ["viTri", "nen"]) { const v = pref(k); if (typeof v === "string" && v.includes(" / ")) setPref(k, v.split(" / ")[0]); } }));
+log("0xKeys 0.9.2: đã chạy");

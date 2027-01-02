@@ -1,239 +1,362 @@
 {
   "id": "vn.thinh.0xinfo",
   "name": "0xInfo",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "author": "Thinh Dao",
   "section": "Status Bar",
-  "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.",
+  "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+",
+  "description_en": "Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.",
   "prefs": [
     {
+      "key": "tieng",
+      "title": "Ngôn ngữ",
+      "en": {
+        "title": "Language",
+        "options": [
+          "Auto",
+          "Tiếng Việt",
+          "English"
+        ]
+      },
+      "kind": "choice",
+      "options": [
+        "Theo máy",
+        "Tiếng Việt",
+        "English"
+      ],
+      "default": "Theo máy"
+    },
+    {
       "kind": "note",
-      "title": "Mỗi mục có công tắc, cỡ chữ và vị trí riêng. Kéo thanh trượt là thấy đổi ngay trên thanh trạng thái.\nEach item has its own switch, size and position. Changes show in the status bar right away."
+      "title": "Mỗi mục có công tắc, cỡ chữ và vị trí riêng. Kéo thanh trượt là thấy đổi ngay trên thanh trạng thái.",
+      "en": {
+        "title": "Each item has its own switch, size and position. Changes show in the status bar right away."
+      }
     },
     {
       "key": "hienTroi",
-      "title": "Thời tiết\nWeather",
+      "title": "Thời tiết",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Weather"
+      }
     },
     {
       "key": "coTroi",
-      "title": "Thời tiết: cỡ chữ\nSize",
+      "title": "Thời tiết: cỡ chữ",
       "kind": "slider",
       "min": 6,
       "max": 22,
       "step": 0.5,
-      "default": 12.5
+      "default": 12.5,
+      "en": {
+        "title": "Size"
+      }
     },
     {
       "key": "xTroi",
-      "title": "Thời tiết: trái (−) / phải (+)\nLeft (−) / right (+)",
+      "title": "Thời tiết: trái (−) / phải (+)",
       "kind": "slider",
       "min": -150,
       "max": 150,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Left (−) / right (+)"
+      }
     },
     {
       "key": "yTroi",
-      "title": "Thời tiết: lên (−) / xuống (+)\nUp (−) / down (+)",
+      "title": "Thời tiết: lên (−) / xuống (+)",
       "kind": "slider",
       "min": -30,
       "max": 30,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Up (−) / down (+)"
+      }
     },
     {
       "key": "hienNoi",
-      "title": "Phường, tỉnh\nWard and city",
+      "title": "Phường, tỉnh",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Ward and city"
+      }
     },
     {
       "key": "coNoi",
-      "title": "Phường, tỉnh: cỡ chữ\nSize",
+      "title": "Phường, tỉnh: cỡ chữ",
       "kind": "slider",
       "min": 6,
       "max": 22,
       "step": 0.5,
-      "default": 8.5
+      "default": 8.5,
+      "en": {
+        "title": "Size"
+      }
     },
     {
       "key": "xNoi",
-      "title": "Phường, tỉnh: trái (−) / phải (+)\nLeft (−) / right (+)",
+      "title": "Phường, tỉnh: trái (−) / phải (+)",
       "kind": "slider",
       "min": -150,
       "max": 150,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Left (−) / right (+)"
+      }
     },
     {
       "key": "yNoi",
-      "title": "Phường, tỉnh: lên (−) / xuống (+)\nUp (−) / down (+)",
+      "title": "Phường, tỉnh: lên (−) / xuống (+)",
       "kind": "slider",
       "min": -30,
       "max": 30,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Up (−) / down (+)"
+      }
     },
     {
       "key": "hienBao",
-      "title": "Báo thức kế tiếp\nNext alarm",
+      "title": "Báo thức kế tiếp",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Next alarm"
+      }
     },
     {
       "key": "coBao",
-      "title": "Báo thức kế tiếp: cỡ chữ\nSize",
+      "title": "Báo thức kế tiếp: cỡ chữ",
       "kind": "slider",
       "min": 6,
       "max": 22,
       "step": 0.5,
-      "default": 11
+      "default": 11,
+      "en": {
+        "title": "Size"
+      }
     },
     {
       "key": "xBao",
-      "title": "Báo thức kế tiếp: trái (−) / phải (+)\nLeft (−) / right (+)",
+      "title": "Báo thức kế tiếp: trái (−) / phải (+)",
       "kind": "slider",
       "min": -150,
       "max": 150,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Left (−) / right (+)"
+      }
     },
     {
       "key": "yBao",
-      "title": "Báo thức kế tiếp: lên (−) / xuống (+)\nUp (−) / down (+)",
+      "title": "Báo thức kế tiếp: lên (−) / xuống (+)",
       "kind": "slider",
       "min": -30,
       "max": 30,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Up (−) / down (+)"
+      }
     },
     {
       "key": "hienDo",
-      "title": "Nhiệt độ pin\nBattery temperature",
+      "title": "Nhiệt độ pin",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Battery temperature"
+      }
     },
     {
       "key": "coDo",
-      "title": "Nhiệt độ pin: cỡ chữ\nSize",
+      "title": "Nhiệt độ pin: cỡ chữ",
       "kind": "slider",
       "min": 6,
       "max": 22,
       "step": 0.5,
-      "default": 11
+      "default": 11,
+      "en": {
+        "title": "Size"
+      }
     },
     {
       "key": "xDo",
-      "title": "Nhiệt độ pin: trái (−) / phải (+)\nLeft (−) / right (+)",
+      "title": "Nhiệt độ pin: trái (−) / phải (+)",
       "kind": "slider",
       "min": -150,
       "max": 150,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Left (−) / right (+)"
+      }
     },
     {
       "key": "yDo",
-      "title": "Nhiệt độ pin: lên (−) / xuống (+)\nUp (−) / down (+)",
+      "title": "Nhiệt độ pin: lên (−) / xuống (+)",
       "kind": "slider",
       "min": -30,
       "max": 30,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Up (−) / down (+)"
+      }
     },
     {
       "key": "hienW",
-      "title": "Số W khi sạc\nWatts while charging",
+      "title": "Số W khi sạc",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Watts while charging"
+      }
     },
     {
       "key": "coW",
-      "title": "Số W khi sạc: cỡ chữ\nSize",
+      "title": "Số W khi sạc: cỡ chữ",
       "kind": "slider",
       "min": 6,
       "max": 22,
       "step": 0.5,
-      "default": 11
+      "default": 11,
+      "en": {
+        "title": "Size"
+      }
     },
     {
       "key": "xW",
-      "title": "Số W khi sạc: trái (−) / phải (+)\nLeft (−) / right (+)",
+      "title": "Số W khi sạc: trái (−) / phải (+)",
       "kind": "slider",
       "min": -150,
       "max": 150,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Left (−) / right (+)"
+      }
     },
     {
       "key": "yW",
-      "title": "Số W khi sạc: lên (−) / xuống (+)\nUp (−) / down (+)",
+      "title": "Số W khi sạc: lên (−) / xuống (+)",
       "kind": "slider",
       "min": -30,
       "max": 30,
       "step": 1,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Up (−) / down (+)"
+      }
     },
     {
       "key": "mauIcon",
-      "title": "Icon có màu\nColored icons",
+      "title": "Icon có màu",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Colored icons"
+      }
     },
     {
       "key": "xemThu",
-      "title": "Xem thử các hình trời (gạt để xem)\nPreview the weather icons (flip to see)",
+      "title": "Xem thử các hình trời (gạt để xem)",
       "kind": "switch",
-      "default": false
+      "default": false,
+      "en": {
+        "title": "Preview the weather icons (flip to see)"
+      }
     },
     {
       "key": "dinhVi",
-      "title": "Theo định vị\nUse my location",
+      "title": "Theo định vị",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Use my location"
+      }
     },
     {
       "key": "hoiDong",
-      "title": "Hỏi vị trí cả khi app Thời tiết đóng\nAsk even while Weather is closed",
+      "title": "Hỏi vị trí cả khi app Thời tiết đóng",
       "kind": "switch",
-      "default": false
+      "default": false,
+      "en": {
+        "title": "Ask even while Weather is closed"
+      }
     },
     {
       "key": "phut",
-      "title": "Cập nhật vị trí mỗi bao nhiêu phút\nUpdate the location every (minutes)",
+      "title": "Cập nhật vị trí mỗi bao nhiêu phút",
       "kind": "slider",
       "min": 5,
       "max": 60,
       "step": 5,
-      "default": 15
+      "default": 15,
+      "en": {
+        "title": "Update the location every (minutes)"
+      }
     },
     {
       "key": "noiO",
-      "title": "Nơi xem thời tiết khi không định vị được\nPlace to use without a location",
+      "title": "Nơi xem thời tiết khi không định vị được",
       "kind": "text",
-      "default": ""
+      "default": "",
+      "en": {
+        "title": "Place to use without a location"
+      }
     },
     {
       "kind": "note",
-      "title": "Định vị dùng quyền của app Thời tiết: vào Cài đặt > Quyền riêng tư & Bảo mật > Dịch vụ định vị > Thời tiết, chọn Khi sử dụng. Mở app Thời tiết một lần là tên phường được cập nhật. Muốn tự cập nhật thì bật Hỏi vị trí cả khi app Thời tiết đóng: mỗi lần hỏi, tweak báo cho iOS là app Thời tiết đang được dùng trong vài giây. Tắt màn hình thì không hỏi. Đứng gần ranh hai phường thì tên có thể lệch sang phường bên.\nThe location is read with the permission of Apple's Weather app: set it to While Using in Location Services. Opening Weather once updates the name. For automatic updates, turn on Ask even while Weather is closed: the tweak then tells iOS that Weather is in use, for a few seconds each time. Never while the screen is off. Near the border of two wards the name may be the one next door."
+      "title": "Định vị dùng quyền của app Thời tiết: vào Cài đặt > Quyền riêng tư & Bảo mật > Dịch vụ định vị > Thời tiết, chọn Khi sử dụng. Mở app Thời tiết một lần là tên phường được cập nhật. Muốn tự cập nhật thì bật Hỏi vị trí cả khi app Thời tiết đóng: mỗi lần hỏi, tweak báo cho iOS là app Thời tiết đang được dùng trong vài giây. Tắt màn hình thì không hỏi. Đứng gần ranh hai phường thì tên có thể lệch sang phường bên.",
+      "en": {
+        "title": "The location is read with the permission of Apple's Weather app: set it to While Using in Location Services. Opening Weather once updates the name. For automatic updates, turn on Ask even while Weather is closed: the tweak then tells iOS that Weather is in use, for a few seconds each time. Never while the screen is off. Near the border of two wards the name may be the one next door."
+      }
     },
     {
       "kind": "note",
-      "title": "Nhiệt độ lấy từ trạm đo thật ở sân bay gần nhất, trong vòng 30 km. Không có trạm thì dùng số ước tính của Open-Meteo.\nGửi đi những gì: tọa độ làm tròn khoảng 10 m tới BigDataCloud.com để lấy tên phường (không được thì hỏi bản đồ của Apple); một khung rộng khoảng 60 km tới aviationweather.gov để tìm trạm đo; tọa độ làm tròn khoảng 10 km tới Open-Meteo.com. Tắt Theo định vị thì không gửi tọa độ nữa.\nThe temperature is measured at the nearest airport within 30 km, or estimated by Open-Meteo if there is none. What is sent: your location rounded to about 10 m to BigDataCloud.com for the name (or to Apple Maps if that fails), an area about 60 km wide to aviationweather.gov, and your location rounded to about 10 km to Open-Meteo.com. Turn off Use my location to stop all of them."
+      "title": "Nhiệt độ lấy từ trạm đo thật ở sân bay gần nhất, trong vòng 30 km. Không có trạm thì dùng số ước tính của Open-Meteo.\nGửi đi những gì: tọa độ làm tròn khoảng 10 m tới BigDataCloud.com để lấy tên phường (không được thì hỏi bản đồ của Apple); một khung rộng khoảng 60 km tới aviationweather.gov để tìm trạm đo; tọa độ làm tròn khoảng 10 km tới Open-Meteo.com. Tắt Theo định vị thì không gửi tọa độ nữa.",
+      "en": {
+        "title": "The temperature is measured at the nearest airport within 30 km, or estimated by Open-Meteo if there is none. What is sent: your location rounded to about 10 m to BigDataCloud.com for the name (or to Apple Maps if that fails), an area about 60 km wide to aviationweather.gov, and your location rounded to about 10 km to Open-Meteo.com. Turn off Use my location to stop all of them."
+      }
     },
     {
       "kind": "note",
-      "title": "Có báo thức trong 24 giờ tới thì giờ báo thức hiện thay cho phường, tỉnh. Pin từ 38° icon đổi cam, từ 42° đổi đỏ. Đảo nở ra che mục nào thì mục đó tự ẩn.\nAn alarm within 24 hours takes the place of the ward. The battery icon turns orange at 38° and red at 42°. An item hides while the Dynamic Island covers it."
+      "title": "Có báo thức trong 24 giờ tới thì giờ báo thức hiện thay cho phường, tỉnh. Pin từ 38° icon đổi cam, từ 42° đổi đỏ. Đảo nở ra che mục nào thì mục đó tự ẩn.",
+      "en": {
+        "title": "An alarm within 24 hours takes the place of the ward. The battery icon turns orange at 38° and red at 42°. An item hides while the Dynamic Island covers it."
+      }
     },
     {
       "key": "kiemTra",
-      "title": "Kiểm tra (gạt để xem tình trạng)\nCheck (flip to see the status)",
+      "title": "Kiểm tra (gạt để xem tình trạng)",
       "kind": "switch",
-      "default": false
+      "default": false,
+      "en": {
+        "title": "Check (flip to see the status)"
+      }
     }
   ],
   "changes": [
+    {
+      "v": "0.9.4",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ"
+      ],
+      "en": [
+        "The settings page shows one language only; the text inside the tweak follows Language"
+      ]
+    },
     {
       "v": "0.9.3",
       "ngay": "2/1/2027",

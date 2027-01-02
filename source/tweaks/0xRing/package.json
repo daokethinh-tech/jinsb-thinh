@@ -1,91 +1,157 @@
 {
   "id": "vn.thinh.0xring",
   "name": "0xRing",
-  "version": "0.2",
+  "version": "0.3",
   "author": "Thinh Dao",
   "section": "Status Bar",
-  "description": "Vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ. Bản thử.\n\n- Vòng pin: xanh, dưới 20% đổi đỏ, tiết kiệm pin đổi vàng\n- Ở giữa là Wi-Fi, không có Wi-Fi thì hiện 5G, 4G\n- Hai hàng chấm: SIM chính ở dưới, SIM thứ hai ở trên. Một SIM thì một hàng\n- Xem được hàng nào là nhà mạng nào\n- Chỉnh được cỡ và vị trí\n\nTắt DuoBar trước khi bật. Yêu cầu: jinsb 2.4.0+\n\nEN: Battery ring, Wi-Fi and the signal of both SIMs in one place. The large dots are the primary SIM, the small ones the second SIM. Turn DuoBar off first. Test version.",
+  "description": "Vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ. Bản thử.\n\n- Vòng pin: xanh, dưới 20% đổi đỏ, tiết kiệm pin đổi vàng\n- Ở giữa là Wi-Fi, không có Wi-Fi thì hiện 5G, 4G\n- Hai hàng chấm: SIM chính ở dưới, SIM thứ hai ở trên. Một SIM thì một hàng\n- Xem được hàng nào là nhà mạng nào\n- Chỉnh được cỡ và vị trí\n\nTắt DuoBar trước khi bật. Yêu cầu: jinsb 2.4.0+",
+  "description_en": "Battery ring, Wi-Fi and the signal of both SIMs in one place. The large dots are the primary SIM, the small ones the second SIM. Turn DuoBar off first. Test version.",
   "prefs": [
     {
+      "key": "tieng",
+      "title": "Ngôn ngữ",
+      "en": {
+        "title": "Language",
+        "options": [
+          "Auto",
+          "Tiếng Việt",
+          "English"
+        ]
+      },
+      "kind": "choice",
+      "options": [
+        "Theo máy",
+        "Tiếng Việt",
+        "English"
+      ],
+      "default": "Theo máy"
+    },
+    {
       "kind": "note",
-      "title": "Tắt DuoBar (Ring hoặc Capsule) trước khi bật 0xRing.\nTurn DuoBar off before you use 0xRing."
+      "title": "Tắt DuoBar (Ring hoặc Capsule) trước khi bật 0xRing.",
+      "en": {
+        "title": "Turn DuoBar off before you use 0xRing."
+      }
     },
     {
       "key": "co",
-      "title": "Cỡ (%)\nSize (%)",
+      "title": "Cỡ (%)",
       "kind": "slider",
       "min": 70,
       "max": 130,
       "step": 5,
-      "default": 100
+      "default": 100,
+      "en": {
+        "title": "Size (%)"
+      }
     },
     {
       "key": "ngang",
-      "title": "Trái (−) / phải (+)\nLeft (−) / right (+)",
+      "title": "Trái (−) / phải (+)",
       "kind": "slider",
       "min": -60,
       "max": 60,
       "step": 0.5,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Left (−) / right (+)"
+      }
     },
     {
       "key": "doc",
-      "title": "Lên (−) / xuống (+)\nUp (−) / down (+)",
+      "title": "Lên (−) / xuống (+)",
       "kind": "slider",
       "min": -20,
       "max": 20,
       "step": 0.5,
-      "default": 0
+      "default": 0,
+      "en": {
+        "title": "Up (−) / down (+)"
+      }
     },
     {
       "key": "hienSo",
-      "title": "Hiện số pin\nBattery percentage",
+      "title": "Hiện số pin",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Battery percentage"
+      }
     },
     {
       "key": "vongTrang",
-      "title": "Vòng pin theo màu chữ, sạc mới xanh\nRing in the text color, green while charging",
+      "title": "Vòng pin theo màu chữ, sạc mới xanh",
       "kind": "switch",
-      "default": false
+      "default": false,
+      "en": {
+        "title": "Ring in the text color, green while charging"
+      }
     },
     {
       "kind": "note",
-      "title": "SÓNG HAI SIM\nBOTH SIMS"
+      "title": "SÓNG HAI SIM",
+      "en": {
+        "title": "BOTH SIMS"
+      }
     },
     {
       "kind": "note",
-      "title": "Hàng chấm lớn ở dưới là SIM chính, hàng chấm nhỏ ở trên là SIM thứ hai. Bấm Kiểm tra bên dưới để xem hàng nào là nhà mạng nào.\nThe large dots are the primary SIM, the small dots above are the second one. Use Check below to see the carrier of each row."
+      "title": "Hàng chấm lớn ở dưới là SIM chính, hàng chấm nhỏ ở trên là SIM thứ hai. Bấm Kiểm tra bên dưới để xem hàng nào là nhà mạng nào.",
+      "en": {
+        "title": "The large dots are the primary SIM, the small dots above are the second one. Use Check below to see the carrier of each row."
+      }
     },
     {
       "key": "doiHang",
-      "title": "Đổi hai hàng cho nhau\nSwap the two rows",
+      "title": "Đổi hai hàng cho nhau",
       "kind": "switch",
-      "default": false
+      "default": false,
+      "en": {
+        "title": "Swap the two rows"
+      }
     },
     {
       "key": "toMang",
-      "title": "Tô xanh SIM đang dùng mạng\nMark the SIM used for data in blue",
+      "title": "Tô xanh SIM đang dùng mạng",
       "kind": "switch",
-      "default": false
+      "default": false,
+      "en": {
+        "title": "Mark the SIM used for data in blue"
+      }
     },
     {
       "key": "coTren",
-      "title": "Cỡ chấm hàng trên\nDot size of the upper row",
+      "title": "Cỡ chấm hàng trên",
       "kind": "slider",
       "min": 1.5,
       "max": 4,
       "step": 0.5,
-      "default": 2.5
+      "default": 2.5,
+      "en": {
+        "title": "Dot size of the upper row"
+      }
     },
     {
       "key": "kiemTra",
-      "title": "Kiểm tra (gạt để xem tình trạng)\nCheck (flip to see the status)",
+      "title": "Kiểm tra (gạt để xem tình trạng)",
       "kind": "switch",
-      "default": false
+      "default": false,
+      "en": {
+        "title": "Check (flip to see the status)"
+      }
     }
   ],
   "changes": [
+    {
+      "v": "0.3",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ"
+      ],
+      "en": [
+        "The settings page shows one language only; the text inside the tweak follows Language"
+      ]
+    },
     {
       "v": "0.2",
       "ngay": "2/1/2027",

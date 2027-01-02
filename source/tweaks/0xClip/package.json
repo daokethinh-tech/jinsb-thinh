@@ -1,151 +1,242 @@
 {
   "id": "vn.thinh.0xclip",
   "name": "0xClip",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "author": "Thinh Dao",
   "section": "System",
-  "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Thẻ riêng cho mục đã ghim và yêu thích, xóa từng mục hoặc xóa hết lịch sử\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.",
+  "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Thẻ riêng cho mục đã ghim và yêu thích, xóa từng mục hoặc xóa hết lịch sử\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+",
+  "description_en": "Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.",
   "prefs": [
     {
       "key": "tieng",
-      "title": "Ngôn ngữ trong bảng\nLanguage of the panel",
+      "title": "Ngôn ngữ",
       "kind": "choice",
       "options": [
-        "Theo máy / Auto",
+        "Theo máy",
         "Tiếng Việt",
         "English"
       ],
-      "default": "Theo máy / Auto"
+      "default": "Theo máy",
+      "en": {
+        "title": "Language",
+        "options": [
+          "Auto",
+          "Tiếng Việt",
+          "English"
+        ]
+      }
     },
     {
       "key": "thuTu",
-      "title": "Thứ tự thẻ (nhấn giữ thẻ rồi kéo để đổi chỗ)\nTab order (hold a tab and drag to move it)",
+      "title": "Thứ tự thẻ (nhấn giữ thẻ rồi kéo để đổi chỗ)",
       "kind": "choice",
       "options": [
-        "Theo tôi kéo / My order",
-        "Mặc định / Default"
+        "Theo tôi kéo",
+        "Mặc định"
       ],
-      "default": "Theo tôi kéo / My order"
+      "default": "Theo tôi kéo",
+      "en": {
+        "title": "Tab order (hold a tab and drag to move it)",
+        "options": [
+          "My order",
+          "Default"
+        ]
+      }
     },
     {
       "key": "mo",
-      "title": "Cách mở\nHow to open",
+      "title": "Cách mở",
       "kind": "choice",
       "options": [
-        "Vuốt lên từ bàn phím / Keyboard",
-        "Mép phải / Right edge",
-        "Mép trái / Left edge"
+        "Vuốt lên từ bàn phím",
+        "Mép phải",
+        "Mép trái"
       ],
-      "default": "Vuốt lên từ bàn phím / Keyboard"
+      "default": "Vuốt lên từ bàn phím",
+      "en": {
+        "title": "How to open",
+        "options": [
+          "Keyboard",
+          "Right edge",
+          "Left edge"
+        ]
+      }
     },
     {
       "key": "nut",
-      "title": "Mở bằng nút tác vụ (chọn ClipLog trong RealActionButton)\nOpen with the Action button (pick ClipLog in RealActionButton)",
+      "title": "Mở bằng nút tác vụ (chọn ClipLog trong RealActionButton)",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Open with the Action button (pick ClipLog in RealActionButton)"
+      }
     },
     {
       "key": "chu",
-      "title": "Lưu chữ\nSave text",
+      "title": "Lưu chữ",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Save text"
+      }
     },
     {
       "key": "link",
-      "title": "Lưu link\nSave links",
+      "title": "Lưu link",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Save links"
+      }
     },
     {
       "key": "anh",
-      "title": "Lưu ảnh\nSave images",
+      "title": "Lưu ảnh",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Save images"
+      }
     },
     {
       "key": "soMuc",
-      "title": "Số mục giữ lại (không tính mục ghim và yêu thích)\nItems to keep (pinned and favorites not counted)",
+      "title": "Số mục giữ lại (không tính mục ghim và yêu thích)",
       "kind": "slider",
       "min": 20,
       "max": 500,
       "step": 10,
-      "default": 200
+      "default": 200,
+      "en": {
+        "title": "Items to keep (pinned and favorites not counted)"
+      }
     },
     {
       "key": "dan",
-      "title": "Chạm vào mục là dán luôn\nTap an item to paste it",
+      "title": "Chạm vào mục là dán luôn",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "Tap an item to paste it"
+      }
     },
     {
       "key": "hoi",
-      "title": "Không hỏi “Cho phép dán” khi lưu và dán\nNo “Allow Paste” question when saving and pasting",
+      "title": "Không hỏi “Cho phép dán” khi lưu và dán",
       "kind": "switch",
-      "default": true
+      "default": true,
+      "en": {
+        "title": "No “Allow Paste” question when saving and pasting"
+      }
     },
     {
       "key": "moiApp",
-      "title": "Mọi app khác: cũng không hỏi\nAll other apps: no question either",
+      "title": "Mọi app khác: cũng không hỏi",
       "kind": "switch",
-      "default": false
+      "default": false,
+      "en": {
+        "title": "All other apps: no question either"
+      }
     },
     {
       "key": "kieu",
-      "title": "Cách hiện danh sách\nList style",
+      "title": "Cách hiện danh sách",
       "kind": "choice",
       "options": [
-        "Dễ đọc / Comfortable",
-        "Gọn / Compact"
+        "Dễ đọc",
+        "Gọn"
       ],
-      "default": "Dễ đọc / Comfortable"
+      "default": "Dễ đọc",
+      "en": {
+        "title": "List style",
+        "options": [
+          "Comfortable",
+          "Compact"
+        ]
+      }
     },
     {
       "key": "coChu",
-      "title": "Cỡ chữ nội dung\nText size",
+      "title": "Cỡ chữ nội dung",
       "kind": "slider",
       "min": 13,
       "max": 26,
       "step": 1,
-      "default": 17
+      "default": 17,
+      "en": {
+        "title": "Text size"
+      }
     },
     {
       "key": "soDong",
-      "title": "Số dòng hiện mỗi mục (kiểu Dễ đọc)\nLines per item (Comfortable style)",
+      "title": "Số dòng hiện mỗi mục (kiểu Dễ đọc)",
       "kind": "slider",
       "min": 1,
       "max": 10,
       "step": 1,
-      "default": 3
+      "default": 3,
+      "en": {
+        "title": "Lines per item (Comfortable style)"
+      }
     },
     {
       "key": "nen",
-      "title": "Màu nền\nAppearance",
+      "title": "Màu nền",
       "kind": "choice",
       "options": [
-        "Theo máy / Auto",
-        "Luôn tối / Dark",
-        "Luôn sáng / Light"
+        "Theo máy",
+        "Luôn tối",
+        "Luôn sáng"
       ],
-      "default": "Theo máy / Auto"
+      "default": "Theo máy",
+      "en": {
+        "title": "Appearance",
+        "options": [
+          "Auto",
+          "Dark",
+          "Light"
+        ]
+      }
     },
     {
       "kind": "note",
-      "title": "Vuốt dài từ bàn phím lên để mở, chạm ra ngoài để đóng. Nhấn giữ một mục để xem đầy đủ, sửa hoặc mở PiP. Vuốt một mục sang trái để xóa. Nút xóa chỉ xóa mục trong thẻ đang xem và luôn chừa mục đã ghim.\nLong swipe up from the keyboard to open, tap outside to close. Hold an item to read it in full, edit it or open it in PiP. Swipe an item left to delete it. Delete only affects the current tab and never pinned items."
+      "title": "Vuốt dài từ bàn phím lên để mở, chạm ra ngoài để đóng. Nhấn giữ một mục để xem đầy đủ, sửa hoặc mở PiP. Vuốt một mục sang trái để xóa. Nút xóa chỉ xóa mục trong thẻ đang xem và luôn chừa mục đã ghim.",
+      "en": {
+        "title": "Long swipe up from the keyboard to open, tap outside to close. Hold an item to read it in full, edit it or open it in PiP. Swipe an item left to delete it. Delete only affects the current tab and never pinned items."
+      }
     },
     {
       "kind": "note",
-      "title": "Chỉ nên bật một tweak clipboard, để một cú vuốt không mở hai bảng.\nKeep only one clipboard tweak on, or one swipe opens two panels."
+      "title": "Chỉ nên bật một tweak clipboard, để một cú vuốt không mở hai bảng.",
+      "en": {
+        "title": "Keep only one clipboard tweak on, or one swipe opens two panels."
+      }
     },
     {
       "kind": "note",
-      "title": "Nội dung copy được lưu ngay trên máy, không mã hóa. Trình quản lý mật khẩu có đánh dấu riêng thì được bỏ qua, còn mật khẩu hay OTP copy từ app thường vẫn bị lưu.\nCopies stay on this iPhone, not encrypted. Marked passwords from password managers are skipped; passwords and codes copied from other apps are saved."
+      "title": "Nội dung copy được lưu ngay trên máy, không mã hóa. Trình quản lý mật khẩu có đánh dấu riêng thì được bỏ qua, còn mật khẩu hay OTP copy từ app thường vẫn bị lưu.",
+      "en": {
+        "title": "Copies stay on this iPhone, not encrypted. Marked passwords from password managers are skipped; passwords and codes copied from other apps are saved."
+      }
     },
     {
       "kind": "note",
-      "title": "Bật “Mọi app khác” thì app đang mở đọc được thứ bạn vừa copy mà không hỏi.\nWith “All other apps” on, the open app can read what you copied without asking."
+      "title": "Bật “Mọi app khác” thì app đang mở đọc được thứ bạn vừa copy mà không hỏi.",
+      "en": {
+        "title": "With “All other apps” on, the open app can read what you copied without asking."
+      }
     }
   ],
   "changes": [
+    {
+      "v": "1.3.2",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ"
+      ],
+      "en": [
+        "The settings page shows one language only; the text inside the tweak follows Language"
+      ]
+    },
     {
       "v": "1.3.1",
       "ngay": "2/1/2027",

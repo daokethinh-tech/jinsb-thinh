@@ -16,6 +16,11 @@
 
 ## 0xClip
 
+**1.3.2** (2/1/2027)
+
+- Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ
+- EN: The settings page shows one language only; the text inside the tweak follows Language
+
 **1.3.1** (2/1/2027)
 
 - Thẻ Ảnh đứng trước Chữ và Link
@@ -61,6 +66,11 @@
 - Bản đầu tiên
 
 ## 0xInfo
+
+**0.9.4** (2/1/2027)
+
+- Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ
+- EN: The settings page shows one language only; the text inside the tweak follows Language
 
 **0.9.3** (2/1/2027)
 
@@ -140,6 +150,11 @@
 - EN: First test version
 
 ## 0xKeys
+
+**0.9.2** (2/1/2027)
+
+- Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối
+- EN: The settings page shows one language only
 
 **0.9.1** (2/1/2027)
 
@@ -233,6 +248,11 @@
 
 ## 0xRing
 
+**0.3** (2/1/2027)
+
+- Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ
+- EN: The settings page shows one language only; the text inside the tweak follows Language
+
 **0.2** (2/1/2027)
 
 - Biểu tượng Wi-Fi to và đậm hơn
@@ -244,6 +264,11 @@
 - EN: First test version
 
 ## 0xShot
+
+**0.5.1** (2/1/2027)
+
+- Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ
+- EN: The settings page shows one language only; the text inside the tweak follows Language
 
 **0.5** (2/1/2027)
 
@@ -281,6 +306,11 @@
 - EN: First version: crop frame, PiP, copy, save, share
 
 ## 0xSwipe
+
+**0.1.1** (2/1/2027)
+
+- Trang cài đặt chỉ còn một ngôn ngữ cho đỡ rối, chữ trong tweak đổi ở mục Ngôn ngữ
+- EN: The settings page shows one language only; the text inside the tweak follows Language
 
 **0.1** (2/1/2027)
 
