@@ -46,11 +46,13 @@
 
 ## 0xInfo
 
-**0.9** (2/1/2027)
+**0.9.1** (2/1/2027)
 
-- Không cần đặt Luôn luôn: cho SpringBoard quyền vị trí Khi sử dụng là đủ
+- Không cần đặt app Thời tiết là Luôn luôn nữa, Khi sử dụng là đủ
+- Công tắc Hỏi vị trí cả khi app Thời tiết đóng
 - Hỏi xong vị trí là bỏ hẳn bộ định vị, để mũi tên định vị không hiện hoài
-- EN: Always is no longer needed: While Using for SpringBoard is enough
+- EN: Weather no longer needs Always: While Using is enough
+- EN: A switch to ask even while Weather is closed
 - EN: The location service is let go right after use, so its arrow does not stay
 
 **0.8** (2/1/2027)
