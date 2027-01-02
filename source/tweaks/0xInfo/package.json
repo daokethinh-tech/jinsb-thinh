@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xinfo",
   "name": "0xInfo",
-  "version": "0.4",
+  "version": "0.5",
   "author": "Thinh Dao",
   "section": "Status Bar",
   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.",
@@ -188,6 +188,21 @@
       "default": true
     },
     {
+      "key": "tuCap",
+      "title": "Tự cấp quyền vị trí\nGive it location access",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "phut",
+      "title": "Cập nhật vị trí mỗi bao nhiêu phút\nUpdate the location every (minutes)",
+      "kind": "slider",
+      "min": 5,
+      "max": 60,
+      "step": 5,
+      "default": 15
+    },
+    {
       "key": "noiO",
       "title": "Nơi xem thời tiết khi không định vị được\nPlace to use without a location",
       "kind": "text",
@@ -195,7 +210,7 @@
     },
     {
       "kind": "note",
-      "title": "Định vị dùng quyền của app Thời tiết: vào Cài đặt > Quyền riêng tư & Bảo mật > Dịch vụ định vị > Thời tiết, chọn Luôn luôn và bật Vị trí chính xác. Đang đi thì cập nhật khoảng 15 giây một lần, đứng yên khoảng 1 phút, tắt màn hình thì nghỉ.\nThe location is read with the permission of Apple's Weather app: set it to Always, with Precise Location, in Settings > Privacy & Security > Location Services."
+      "title": "Bật Tự cấp quyền vị trí thì màn hình chính (SpringBoard) được xem vị trí, không cần chỉnh gì trong Cài đặt của iOS. Tắt công tắc này là thu lại quyền, nên tắt trước khi gỡ tweak. Không muốn cấp thì để tắt, rồi đặt app Thời tiết là Luôn luôn. Tắt màn hình thì không hỏi vị trí.\nThis lets the Home Screen (SpringBoard) read your location. Turning it off takes the access back: do that before removing the tweak. Or leave it off and set Apple's Weather app to Always. Nothing is read while the screen is off."
     },
     {
       "kind": "note",
@@ -213,6 +228,18 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.5",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Công tắc Tự cấp quyền vị trí, khỏi phải chỉnh app Thời tiết",
+        "Vị trí cập nhật mỗi 15 phút, chỉnh được từ 5 tới 60 phút"
+      ],
+      "en": [
+        "A switch that gives it location access, so the Weather app needs no change",
+        "The location is updated every 15 minutes, or 5 to 60"
+      ]
+    },
     {
       "v": "0.4",
       "ngay": "2/1/2027",

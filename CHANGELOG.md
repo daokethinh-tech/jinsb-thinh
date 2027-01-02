@@ -46,6 +46,13 @@
 
 ## 0xInfo
 
+**0.5** (2/1/2027)
+
+- Công tắc Tự cấp quyền vị trí, khỏi phải chỉnh app Thời tiết
+- Vị trí cập nhật mỗi 15 phút, chỉnh được từ 5 tới 60 phút
+- EN: A switch that gives it location access, so the Weather app needs no change
+- EN: The location is updated every 15 minutes, or 5 to 60
+
 **0.4** (2/1/2027)
 
 - Hiện phường, tỉnh đang đứng dưới thời tiết khi không có báo thức
