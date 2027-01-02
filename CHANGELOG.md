@@ -46,6 +46,13 @@
 
 ## 0xInfo
 
+**0.8** (2/1/2027)
+
+- Định vị nhẹ pin hơn: không cần bật GPS, có vị trí là tắt ngay
+- Bỏ công tắc Tự cấp quyền vị trí vì iOS 27 không cho
+- EN: Lighter on the battery: no GPS needed, stops as soon as it has a location
+- EN: Removed Give it location access: iOS 27 does not allow it
+
 **0.7** (2/1/2027)
 
 - Sửa lỗi bật Tự cấp quyền vị trí thì không hiện phường

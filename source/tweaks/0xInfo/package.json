@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xinfo",
   "name": "0xInfo",
-  "version": "0.7",
+  "version": "0.8",
   "author": "Thinh Dao",
   "section": "Status Bar",
   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.",
@@ -188,12 +188,6 @@
       "default": true
     },
     {
-      "key": "tuCap",
-      "title": "Tự cấp quyền vị trí\nGive it location access",
-      "kind": "switch",
-      "default": false
-    },
-    {
       "key": "phut",
       "title": "Cập nhật vị trí mỗi bao nhiêu phút\nUpdate the location every (minutes)",
       "kind": "slider",
@@ -210,7 +204,7 @@
     },
     {
       "kind": "note",
-      "title": "Bật Tự cấp quyền vị trí thì màn hình chính (SpringBoard) được xem vị trí, không cần chỉnh gì trong Cài đặt của iOS. Tắt công tắc này là thu lại quyền, nên tắt trước khi gỡ tweak. Không muốn cấp thì để tắt, rồi đặt app Thời tiết là Luôn luôn. Tắt màn hình thì không hỏi vị trí.\nThis lets the Home Screen (SpringBoard) read your location. Turning it off takes the access back: do that before removing the tweak. Or leave it off and set Apple's Weather app to Always. Nothing is read while the screen is off."
+      "title": "Để biết bạn đang ở đâu: vào Cài đặt > Quyền riêng tư & Bảo mật > Dịch vụ định vị, đặt Thời tiết hoặc SpringBoard là Luôn luôn, một trong hai là đủ. Mỗi lần chỉ hỏi vài giây rồi tắt, tắt màn hình thì không hỏi. Đứng gần ranh hai phường thì tên có thể lệch sang phường bên.\nTo know where you are, set Weather or SpringBoard to Always in Settings > Privacy & Security > Location Services. One of them is enough. It asks for a few seconds only, never while the screen is off. Near the border of two wards the name may be the one next door."
     },
     {
       "kind": "note",
@@ -228,6 +222,18 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.8",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Định vị nhẹ pin hơn: không cần bật GPS, có vị trí là tắt ngay",
+        "Bỏ công tắc Tự cấp quyền vị trí vì iOS 27 không cho"
+      ],
+      "en": [
+        "Lighter on the battery: no GPS needed, stops as soon as it has a location",
+        "Removed Give it location access: iOS 27 does not allow it"
+      ]
+    },
     {
       "v": "0.7",
       "ngay": "2/1/2027",
