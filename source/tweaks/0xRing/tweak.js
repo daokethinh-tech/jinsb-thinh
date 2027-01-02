@@ -1,4 +1,4 @@
-// 0xRing 0.1 - vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ trên thanh trạng thái. GPLv3. Mã viết mới hoàn toàn.
+// 0xRing 0.2 - vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ trên thanh trạng thái. GPLv3. Mã viết mới hoàn toàn.
 // Kiểu gộp ba thứ vào một vòng là ý của DuoBar (34306, Lober26), vốn theo iPhone Duo. Cách lấy màu theo nền: như NetHUD của 34306 và 0xLunar.
 // Biểu tượng gốc của iOS không bị xóa hay ẩn: chỉ che bằng một mặt nạ rỗng, tắt tweak là hiện lại nguyên vẹn. Không gửi gì đi đâu.
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xRing cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
@@ -41,28 +41,30 @@ function boChe(giuLai = []) { for (const v of daChe.allObjects()) { if (giuLai.s
 
 // ---------------- vẽ ----------------
 // Kích thước tính theo điểm, đo từ ảnh chụp máy 440 điểm; gốc tọa độ là tâm vòng.
-const R = 17.3, NET = 3, D2R = Math.PI / 180, CUNG = [[147.2, 231], [309, 392.8]], HANG = [{ cho: [[-9.6, 15.2], [-3.2, 17.4], [3.2, 17.4], [9.6, 15.2]], to: 3.7 }, { cho: [[-7.67, 10.6], [-2.57, 12.7], [2.57, 12.7], [7.67, 10.6]], to: 2.5 }], C = 24;       // HANG: hàng dưới, hàng trên; C: nửa cạnh của khung vẽ
+const R = 17.3, NET = 3, D2R = Math.PI / 180, CUNG = [[147.2, 231], [309, 392.8]], HANG = [{ cho: [[-9.6, 15.2], [-3.2, 17.4], [3.2, 17.4], [9.6, 15.2]], to: 3.7 }, { cho: [[-7.67, 10.6], [-2.57, 12.7], [2.57, 12.7], [7.67, 10.6]], to: 2.5 }], SONG = { y: 5.2, r: [2, 5.45, 10.9], goc: 48, net: 2.45 }, C = 24;       // SONG: hình Wi-Fi, y là tâm của chấm; HANG: hàng dưới, hàng trên; C: nửa cạnh của khung vẽ
 function dung(fg, k) {
-  const V = () => cls("UIView").alloc(), lop = V().initWithFrame_([0, 0, 2 * C * k, 2 * C * k]); lop.setTag_(LOP); lop.setUserInteractionEnabled_(false); lop.setAccessibilityIdentifier_("0xring" + k);
+  const V = () => cls("UIView").alloc(), lop = V().initWithFrame_([0, 0, 2 * C * k, 2 * C * k]); lop.setTag_(LOP); lop.setUserInteractionEnabled_(false); lop.setAccessibilityIdentifier_("0xring2-" + k);
   const v = V().initWithFrame_([0, 0, 2 * C * k, 2 * C * k]); v.setTag_(LOP + 1); lop.addSubview_(v); const B = cls("UIBezierPath"), S = cls("CAShapeLayer");
   for (let n = 0; n < 2; n++) for (const [a, b] of CUNG) { const p = B.bezierPathWithArcCenter_radius_startAngle_endAngle_clockwise_([C * k, C * k], R * k, a * D2R, b * D2R, true), s = S.layer(); s.setPath_(p.CGPath()); s.setLineWidth_(NET * k); s.setLineCap_("round"); s.setFillColor_(cls("UIColor").clearColor().CGColor()); v.layer().addSublayer_(s); }       // hai nét nền, rồi hai nét mức pin
-  const so_ = cls("UILabel").alloc().init(); so_.setTag_(LOP + 2); so_.setTextAlignment_(1); lop.addSubview_(so_); for (const t of [3, 4, 6]) { const h = cls("UIImageView").alloc().init(); h.setTag_(LOP + t); h.setContentMode_(1); h.setHidden_(true); lop.addSubview_(h); }       // 3: tia sét, 4: Wi-Fi, 6: máy bay
+  const w = V().initWithFrame_([0, 0, 2 * C * k, 2 * C * k]); w.setTag_(LOP + 4); w.setHidden_(true); lop.addSubview_(w); const [xw, yw] = [C * k, (C + SONG.y) * k];       // Wi-Fi: một chấm, hai nét cong, cỡ bằng của DuoBar
+  for (let n = 0; n < 3; n++) { const s = S.layer(), p = n ? B.bezierPathWithArcCenter_radius_startAngle_endAngle_clockwise_([xw, yw], SONG.r[n] * k, (270 - SONG.goc) * D2R, (270 + SONG.goc) * D2R, true) : B.bezierPathWithOvalInRect_([xw - SONG.r[0] * k, yw - SONG.r[0] * k, 2 * SONG.r[0] * k, 2 * SONG.r[0] * k]); s.setPath_(p.CGPath()); s.setLineWidth_(n ? SONG.net * k : 0); s.setLineCap_("round"); s.setFillColor_(cls("UIColor").clearColor().CGColor()); w.layer().addSublayer_(s); }
+  const so_ = cls("UILabel").alloc().init(); so_.setTag_(LOP + 2); so_.setTextAlignment_(1); lop.addSubview_(so_); for (const t of [3, 6]) { const h = cls("UIImageView").alloc().init(); h.setTag_(LOP + t); h.setContentMode_(1); h.setHidden_(true); lop.addSubview_(h); }       // 3: tia sét, 6: máy bay
   const mg = cls("UILabel").alloc().init(); mg.setTag_(LOP + 5); mg.setTextAlignment_(1); mg.setHidden_(true); lop.addSubview_(mg);
   for (let i = 0; i < 8; i++) { const c = V().init(); c.setTag_(LOP + 10 + i); c.setHidden_(true); lop.addSubview_(c); } fg.addSubview_(lop); return lop;
 }
-const khoHinh = new Map(); function hinh(ten, to, muc = null) {
-  const k = [ten, to, muc].join(); if (!khoHinh.has(k)) { if (khoHinh.size > 40) khoHinh.clear(); const U = cls("UIImage"), c = cls("UIImageSymbolConfiguration").configurationWithPointSize_weight_(to, 8); khoHinh.set(k, muc !== null && coHam(U, "systemImageNamed:variableValue:withConfiguration:") ? U.call("systemImageNamed:variableValue:withConfiguration:", ten, muc, c) : U.systemImageNamed_withConfiguration_(ten, c)); } return khoHinh.get(k);
+const khoHinh = new Map(); function hinh(ten, to) {
+  const k = ten + to; if (!khoHinh.has(k)) { if (khoHinh.size > 40) khoHinh.clear(); khoHinh.set(k, cls("UIImage").systemImageNamed_withConfiguration_(ten, cls("UIImageSymbolConfiguration").configurationWithPointSize_weight_(to, 8))); } return khoHinh.get(k);
 }
 function datHinh(h, a, x, y, m) { h.setHidden_(!a); if (!a) return; h.setImage_(a); const s = a.size(); h.setFrame_([x - s[0] / 2, y - s[1] / 2, s[0], s[1]]); if (m) h.setTintColor_(m); }
 function veVao(fg, m) {
   const b = fg.bounds(), W = b[2], k = Math.max(0.5, so("co", 100) / 100), sua = huong() === 1 && W >= 300; let lop = fg.viewWithTag_(LOP); const bt = bieuTuong(fg), goc = bt.find(x => x.loai === "pin");
   if (!bat || !sua || tt.pin === null || !goc) { if (lop) lop.setHidden_(true); if (!goc) return; for (const x of bt) { const l = x.v.layer(); if (l.mask()) { l.setMask_(null); daChe.removeObject_(x.v); } } return; }       // không vẽ được thì trả biểu tượng gốc lại
-  const cu = lop && lop.viewWithTag_(LOP + 2).textColor(); if (lop && String(lop.accessibilityIdentifier()) !== "0xring" + k) { lop.removeFromSuperview(); lop = null; } if (!lop) { lop = dung(fg, k); ghi("đã gắn vào thanh trạng thái rộng " + W); } const chu = m || cu || cls("UIColor").whiteColor();
+  const cu = lop && lop.viewWithTag_(LOP + 2).textColor(); if (lop && String(lop.accessibilityIdentifier()) !== "0xring2-" + k) { lop.removeFromSuperview(); lop = null; } if (!lop) { lop = dung(fg, k); ghi("đã gắn vào thanh trạng thái rộng " + W); } const chu = m || cu || cls("UIColor").whiteColor();
   lop.setFrame_([W - 74.2 + so("ngang", 0) - C * k, 32.3 + so("doc", 0) - C * k, 2 * C * k, 2 * C * k]); const an = goc.v.isHidden(); lop.setHidden_(an); lop.viewWithTag_(LOP + 2).setTextColor_(chu); if (an) return; che(bt);       // iOS ẩn pin thì vòng cũng ẩn theo
   const P = tt.pin, mp = tt.tk ? VANG : P <= 20 && !tt.sac ? DO : bo("vongTrang") && !tt.sac ? chu : LUC, net = lop.viewWithTag_(LOP + 1).layer().sublayers(), mo = chu.colorWithAlphaComponent_(0.3); [mo, mo, mp, mp].forEach((c, i) => net[i].setStrokeColor_(c.CGColor()));
   [Math.min(1, P / 50), Math.max(0, (P - 50) / 50)].forEach((x, i) => { net[2 + i].setHidden_(x <= 0); net[2 + i].setStrokeEnd_(x); });
-  const nh = lop.viewWithTag_(LOP + 2), set = tt.sac ? hinh("bolt.fill", 7 * k) : null, hienSo = co("hienSo"); nh.setHidden_(!hienSo); nh.setTextColor_(chu); let xs = 0; if (hienSo) { nh.setFont_(phong((P > 99 ? tt.sac ? 8.5 : 9.5 : 10.5) * k, 0.4)); nh.setText_(String(P)); const s = nh.sizeThatFits_([60, 30]), w = Math.ceil(s[0]), h = Math.ceil(s[1]), ws = set ? set.size()[0] : 0; nh.setFrame_([C * k - (w + ws) / 2, (C - 14.5) * k - h / 2, w, h]); xs = C * k + w / 2; } datHinh(lop.viewWithTag_(LOP + 3), set, hienSo ? xs : C * k, (C - 14.5) * k, chu);
-  const coW = tt.wifi !== null, mg = lop.viewWithTag_(LOP + 5), tm = coW || tt.bay ? "" : tt.mang; datHinh(lop.viewWithTag_(LOP + 4), coW ? hinh("wifi", 12 * k, tt.wifi / 3) : null, C * k, (C + 0.6) * k, chu);
+  const nh = lop.viewWithTag_(LOP + 2), set = tt.sac ? hinh("bolt.fill", 7 * k) : null, hienSo = co("hienSo"); nh.setHidden_(!hienSo); nh.setTextColor_(chu); let xs = 0; if (hienSo) { nh.setFont_(phong((P > 99 ? tt.sac ? 8.5 : 9.5 : 10.2) * k, 0.4)); nh.setText_(String(P)); const s = nh.sizeThatFits_([60, 30]), w = Math.ceil(s[0]), h = Math.ceil(s[1]), ws = set ? set.size()[0] : 0; nh.setFrame_([C * k - (w + ws) / 2, (C - 14.5) * k - h / 2, w, h]); xs = C * k + w / 2; } datHinh(lop.viewWithTag_(LOP + 3), set, hienSo ? xs : C * k, (C - 14.5) * k, chu);
+  const coW = tt.wifi !== null, mg = lop.viewWithTag_(LOP + 5), tm = coW || tt.bay ? "" : tt.mang; const wf = lop.viewWithTag_(LOP + 4); wf.setHidden_(!coW); if (coW) wf.layer().sublayers().forEach((l, i) => { const c = (tt.wifi > i ? chu : mo).CGColor(); if (i) l.setStrokeColor_(c); else l.setFillColor_(c); });
   mg.setHidden_(!tm); mg.setTextColor_(chu); if (tm) { mg.setFont_(phong((tm.length > 2 ? 8.5 : 11) * k, 0.4)); mg.setText_(tm); const s = mg.sizeThatFits_([60, 30]), w = Math.ceil(s[0]), h = Math.ceil(s[1]); mg.setFrame_([C * k - w / 2, (C + 0.5) * k - h / 2, w, h]); }
   datHinh(lop.viewWithTag_(LOP + 6), tt.bay ? hinh("airplane", 9 * k) : null, C * k, (C + (coW ? 15 : 2)) * k, chu);
   const doi = bo("doiHang") && tt.sim[1], sim = doi ? [tt.sim[1], tt.sim[0]] : tt.sim, mot = tt.sim[0] && tt.sim[1] && (tt.sim[0].loai > 0) !== (tt.sim[1].loai > 0);
@@ -94,7 +96,7 @@ function bao(chu) {
 }
 function kiemTra() {
   quet(); lam(); const ds = thanh.allObjects(), fg = ds.find(f => f.window()) || ds[0], bt = fg ? bieuTuong(fg) : [], g = bt.find(x => x.loai === "pin"); const khac = fg ? (fg.subviews() || []).map(lopTen).filter(t => t && !/StringView$/.test(t)) : [];
-  bao("0xRing 0.1\n" + tinh + "\n" + (!g ? "Không thấy biểu tượng pin của iOS. Có: " + [...new Set(khac)].join(", ") : g.v.isHidden() ? "Biểu tượng pin đang bị ẩn: tắt DuoBar rồi thử lại" : "Biểu tượng pin: " + g.v.frame().map(Math.round).join(" ") + ", thanh: " + ds.length));
+  bao("0xRing 0.2\n" + tinh + "\n" + (!g ? "Không thấy biểu tượng pin của iOS. Có: " + [...new Set(khac)].join(", ") : g.v.isHidden() ? "Biểu tượng pin đang bị ẩn: tắt DuoBar rồi thử lại" : "Biểu tượng pin: " + g.v.frame().map(Math.round).join(" ") + ", thanh: " + ds.length));
 }
 
 // ---------------- chạy ----------------
@@ -103,4 +105,4 @@ every(1, () => { if (!bat) return; const h = huong(); if (h !== huongCu) { huong
 for (const t of ["com.apple.system.powersources.attach", "com.apple.system.powersources.source"]) onPost(t, () => { if (bat) after(0.5, lam); });
 let ktCu = pref("kiemTra"); onPrefs(() => { const k = pref("kiemTra"); if (k !== ktCu) { ktCu = k; after(0.3, () => thu("kiểm tra", kiemTra)); } ve(); });
 onSwitch(on => { bat = !!on; if (on) { quet(); ttCu = ""; lam(); } else thu("tắt", () => { for (const fg of thanh.allObjects()) { const l = fg.viewWithTag_(LOP); if (l) l.removeFromSuperview(); } boChe(); if (tb) tb.setHidden_(true); }); });
-quet(); log("0xRing 0.1: đã chạy");
+quet(); log("0xRing 0.2: đã chạy");

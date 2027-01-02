@@ -1,4 +1,4 @@
-// 0xInfo 0.2 - thời tiết, báo thức kế tiếp, nhiệt độ pin và số W sạc trên thanh trạng thái. GPLv3.
+// 0xInfo 0.3 - thời tiết, báo thức kế tiếp, nhiệt độ pin và số W sạc trên thanh trạng thái. GPLv3.
 // Cách gắn vào thanh trạng thái và lấy màu theo nền: như NetHUD của 34306 (https://github.com/34306/jinsb) và 0xLunar.
 // Cách tải thời tiết: học từ WeatherLock của YV5B0. Cách đo đảo: học từ DittoLink (https://github.com/project-dy/jinsb-repo). Đều GPLv3.
 // Thời tiết: Open-Meteo.com (CC BY 4.0). Chỉ gửi tới đó tọa độ đã làm tròn 0,1 độ (khoảng 10 km), hoặc tên nơi bạn tự ghi. Ngoài ra không gửi gì.
@@ -53,21 +53,27 @@ const hai = n => String(n).padStart(2, "0"), gioPhut = g => { const d = new Date
 const baoChu = () => { const con = baoThuc ? baoThuc - Date.now() / 1000 : -1; return con > 0 && con <= 86400 ? gioPhut(baoThuc) : ""; };       // xa hơn một ngày thì chưa hiện, khỏi tưởng nhầm là sáng mai
 
 // ---------------- vị trí, thời tiết ----------------
-let quanVi = null, viTri = null, viLuc = 0, viDang = false, noi = null, troi = null, troiLuc = 0, troiDang = false, hongLuc = 0;
+let quanVi = null, viHong = false, viTri = null, viLuc = 0, viDang = false, noi = null, troi = null, troiLuc = 0, troiDang = false, hongLuc = 0;
 function dinhVi(buoc) {                                       // dùng quyền vị trí đã cho app Thời tiết của Apple, vì SpringBoard không có mục riêng trong Cài đặt
   if (viDang || !buoc && Date.now() - viLuc < (viTri ? 1500000 : 300000)) return; const K = cls("CLLocationManager"); if (!K) throw new Error("không có CoreLocation");
   if (!quanVi) { quanVi = K.call("instancesRespondToSelector:", "initWithEffectiveBundleIdentifier:") ? K.alloc().call("initWithEffectiveBundleIdentifier:", "com.apple.weather") : K.alloc().init(); quanVi.setDelegate_(dich); quanVi.setDesiredAccuracy_(3000); }
-  viDang = true; viLuc = Date.now(); tinh.troi = "đang hỏi vị trí"; quanVi.requestLocation(); after(40, () => { if (viDang) { viDang = false; if (!viTri) tinh.troi = "chưa có vị trí sau 40 giây"; } });
+  viDang = true; viLuc = Date.now(); if (!viTri) tinh.troi = "đang hỏi vị trí"; quanVi.requestLocation(); after(40, () => { if (viDang) { viDang = false; if (!viTri) { viHong = true; tinh.troi = "chưa có vị trí sau 40 giây"; thu("thời tiết", hoiTroi); } } });
 }
 function nhanVi(ds) {
-  viDang = false; const l = ds && ds.length ? ds[ds.length - 1] : null; if (!l) return; let a = null; try { a = l.coordinate(); } catch (e) { } let x = a && (Array.isArray(a) ? a : [a.latitude, a.longitude]).map(Number);
+  viDang = false; viHong = false; const l = ds && ds.length ? ds[ds.length - 1] : null; if (!l) return; let a = null; try { a = l.coordinate(); } catch (e) { } let x = a && (Array.isArray(a) ? a : [a.latitude, a.longitude]).map(Number);
   if (!x || !x.every(Number.isFinite)) { const k = /<([+-][\d.]+),\s*([+-][\d.]+)>/.exec(String(l.description())); x = k ? [Number(k[1]), Number(k[2])] : null; } if (!x || Math.abs(x[0]) > 90 || Math.abs(x[1]) > 180) { tinh.troi = "vị trí đọc không được"; return; }
   const moi = x.map(v => Math.round(v * 10) / 10), doi = !viTri || moi.join() !== viTri.join(); viTri = moi; if (doi || !troi) { troiLuc = 0; hoiTroi(); }
 }
 const noiGhi = () => String(pref("noiO") || "").trim();
+const QUYEN = ["chưa hỏi lần nào", "bị giới hạn", "đang tắt", "Luôn luôn", "Khi dùng ứng dụng"];
+function viLoi(e) {                                           // nói rõ đang thiếu gì, rồi dùng nơi ghi sẵn nếu có
+  viDang = false; if (viTri) return; viHong = true; const K = cls("CLLocationManager"), q = thu("quyền vị trí", () => K.call("respondsToSelector:", "authorizationStatusForBundleIdentifier:") ? Number(K.call("authorizationStatusForBundleIdentifier:", "com.apple.weather")) : -1, -1);
+  tinh.troi = "không định vị được (" + thu("lỗi vị trí", () => e.domain() + " " + e.code(), "?") + "), quyền vị trí của app Thời tiết: " + (QUYEN[q] || "không rõ"); ghi(tinh.troi); thu("thời tiết", hoiTroi);
+}
 function hoiTroi() {
-  if (troiDang || !co("hienTroi")) return; const t = noiGhi(); if (Date.now() - hongLuc < 60000) return;
-  if (t) { if (!noi || noi.hoi !== t) { troiDang = true; tai("https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&language=vi&name=" + encodeURIComponent(t), (r, loi) => { troiDang = false; const x = r && r.results && r.results[0]; if (!x) { hongLuc = Date.now(); tinh.troi = r ? "không tìm thấy nơi “" + t + "”" : loi; return; } noi = { hoi: t, o: [x.latitude, x.longitude].map(v => Math.round(v * 10) / 10) }; troiLuc = 0; hoiTroi(); }); return; } } else { noi = null; thu("định vị", () => dinhVi(false)); if (!viTri) return; }
+  if (troiDang || !co("hienTroi")) return; if (Date.now() - hongLuc < 60000) return; const t = noiGhi(), gps = co("dinhVi"); if (gps) thu("định vị", () => dinhVi(false));
+  if (gps && viTri) noi = null; else if (!t) { if (!gps) tinh.troi = "chưa ghi nơi xem thời tiết"; return; } else if (gps && !viHong) return;       // định vị trước, không được mới dùng nơi ghi sẵn
+  else if (!noi || noi.hoi !== t) { troiDang = true; tai("https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&language=vi&name=" + encodeURIComponent(t), (r, loi) => { troiDang = false; const x = r && r.results && r.results[0]; if (!x) { hongLuc = Date.now(); tinh.troi = r ? "không tìm thấy nơi “" + t + "”" : loi; return; } noi = { hoi: t, o: [x.latitude, x.longitude].map(v => Math.round(v * 10) / 10) }; troiLuc = 0; hoiTroi(); }); return; }
   if (Date.now() - troiLuc < 1500000) return; const o = noi ? noi.o : viTri; troiDang = true;
   tai("https://api.open-meteo.com/v1/forecast?latitude=" + o[0].toFixed(1) + "&longitude=" + o[1].toFixed(1) + "&current=temperature_2m,weather_code,is_day", (r, loi) => {
     troiDang = false; const c = r && r.current; if (!c || !Number.isFinite(Number(c.temperature_2m))) { hongLuc = Date.now(); tinh.troi = "Open-Meteo: " + loi; return; }
@@ -120,10 +126,10 @@ if (coThanh === false) throw new Error("iOS này không có " + NHAN);
 const quet = () => thu("tìm thanh trạng thái", () => { const xong = []; for (const n of views(NHAN)) { const c = chaCua(n); if (!c || xong.some(x => x.isEqual_(c))) continue; xong.push(c); ganVao(n, null); } });
 
 // ---------------- đảo ----------------
-let daoS = [], daoLuc = 0, daoCu = "", daoThay = false;
+let daoThayS = [], daoS = [], daoLuc = 0, daoCu = "", daoThay = false;
 function khungDao() {
-  if (Date.now() - daoLuc > (daoThay ? 10000 : 60000) && !daoS.some(v => thu("đảo", () => !!v.window(), false))) { daoLuc = Date.now(); daoS = thu("tìm đảo", () => views("SBSystemApertureContainerView"), []) || []; if (daoS.length) daoThay = true; } const ra = [];       // máy không có đảo thì lâu lâu mới tìm lại
-  for (const v of daoS) try { if (!v.window()) continue; let an = false; for (let k = v, i = 0; k && i < 5; k = k.superview(), i++) if (k.isHidden() || k.alpha() < 0.05) { an = true; break; } if (an) continue; const r = v.convertRect_toView_(v.bounds(), null); if (r[2] >= 30 && r[3] >= 10 && r[2] <= 460 && r[3] <= 400 && r[1] >= 0 && r[1] < 90) ra.push(r); } catch (e) { } return ra;
+  if (Date.now() - daoLuc > (daoThay ? 10000 : 60000) && !daoS.some(v => thu("đảo", () => !!v.window(), false))) { daoLuc = Date.now(); daoS = thu("tìm đảo", () => views("SBSystemApertureContainerView"), []) || []; if (daoS.length) daoThay = true; } const ra = [], thay = [];       // máy không có đảo thì lâu lâu mới tìm lại
+  for (const v of daoS) try { if (!v.window()) continue; let an = false; for (let k = v, i = 0; k && i < 5; k = k.superview(), i++) if (k.isHidden() || k.alpha() < 0.05) { an = true; break; } if (an) continue; const r = v.convertRect_toView_(v.bounds(), null), W = cls("UIScreen").mainScreen().bounds()[2]; thay.push(r.map(Math.round).join(" ")); if (r[2] >= 60 && r[2] <= W * 0.86 && r[3] >= 24 && r[3] <= 52 && r[1] >= 4 && r[1] < 30 && Math.abs(r[0] + r[2] / 2 - W / 2) < 40) ra.push(r); } catch (e) { } daoThayS = thay; return ra;       // nở to hẳn thì đảo tự đè lên trên, khỏi cần ẩn; khung khác cỡ đó không phải đảo
 }
 every(1, () => { if (!bat) return; const k = huong() + "|" + khungDao().map(r => r.map(Math.round).join()).join("|"); if (k !== daoCu) { daoCu = k; ve(); } });
 
@@ -133,12 +139,17 @@ function bao(chu) {
   const c = may().windowSceneManager().activeDisplayWindowScene(); if (!c) return; if (!tb) { tb = cls("UIWindow").alloc().initWithWindowScene_(c); tb.setWindowLevel_(1103); tb.setUserInteractionEnabled_(false); tb.setBackgroundColor_(mau("23252C")); tb.layer().setCornerRadius_(18); tb.setClipsToBounds_(true); tbChu = cls("UILabel").alloc().init(); tbChu.setNumberOfLines_(0); tbChu.setFont_(cls("UIFont").systemFontOfSize_weight_(14, 0)); tbChu.setTextColor_(mau("FFFFFF")); tb.addSubview_(tbChu); } else if (!c.isEqual_(tb.windowScene())) tb.setWindowScene_(c);
   const W = c.screen().bounds()[2], w = Math.min(W - 40, 380), lan = ++lanBao; tbChu.setText_(chu); const s = tbChu.sizeThatFits_([w - 32, 500]), h = Math.ceil(s[1]); tb.setFrame_([(W - w) / 2, 72, w, h + 26]); tbChu.setFrame_([16, 13, w - 32, h]); tb.setHidden_(false); after(12, () => { if (lan === lanBao) tb.setHidden_(true); });
 }
-function kiemTra() { pinLai(); if (!viTri && !noiGhi()) thu("định vị", () => dinhVi(true)); const doi = !troi && !noiGhi(); after(doi ? 3 : 0.02, () => thu("kiểm tra", () => { const d = khungDao(); bao("0xInfo 0.2\nThời tiết: " + tinh.troi + "\nBáo thức: " + tinh.bao + "\nPin: " + tinh.pin + "\nThanh trạng thái: " + thanh.allObjects().length + ", đảo: " + (d.map(r => r.map(Math.round).join(" ")).join(" | ") || "không thấy")); })); }
+const TEN = ["thời tiết", "báo thức", "số W", "nhiệt độ"];
+function tinhTrang() {
+  const d = khungDao(), nd = noiDung(), fg = thanh.allObjects().find(f => f.window()), lop = fg ? fg.viewWithTag_(LOP) : null, hien = [], an = []; if (lop) nd.forEach((x, i) => { if (x) (lop.isHidden() || lop.viewWithTag_(LOP + 20 + i).isHidden() ? an : hien).push(TEN[i]); });
+  return ["Thời tiết: " + tinh.troi, "Báo thức: " + tinh.bao, "Pin: " + tinh.pin, "Đang hiện: " + (hien.join(", ") || "không có gì") + (an.length ? "; bị ẩn: " + an.join(", ") : ""), "Thanh trạng thái: " + thanh.allObjects().length + (lop ? ", khung " + lop.frame().map(Math.round).join(" ") : ", chưa gắn"), "Đảo: " + (d.map(r => r.map(Math.round).join(" ")).join(" | ") || "không") + " trong " + (daoThayS.join(" | ") || "không thấy khung nào")];
+}
+function kiemTra() { pinLai(); if (!viTri && co("dinhVi")) thu("định vị", () => dinhVi(true)); after(troi ? 0.1 : 3, () => thu("kiểm tra", () => { const ds = tinhTrang(); bao("0xInfo 0.3\n" + ds.join("\n")); ds.forEach(x => log("0xInfo: " + x)); })); }
 
 // ---------------- chạy ----------------
 const Dich = newClass("OxInfoTarget", "UIView", {
   "locationManager:didUpdateLocations:": ["v32@0:8@16@24", (self, orig, q, ds) => { thu("nhận vị trí", () => nhanVi(ds)); }],
-  "locationManager:didFailWithError:": ["v32@0:8@16@24", (self, orig, q, e) => { viDang = false; if (!viTri) tinh.troi = "định vị lỗi: " + thu("lỗi vị trí", () => e.domain() + " " + e.code(), "?") + ". Bật quyền vị trí cho app Thời tiết, hoặc ghi tên nơi ở"; log("0xInfo: " + tinh.troi); }],
+  "locationManager:didFailWithError:": ["v32@0:8@16@24", (self, orig, q, e) => { thu("lỗi vị trí", () => viLoi(e)); }],
 });
 const dich = Dich.alloc().init();
 function pinLai() { try { docPin(); } catch (e) { tinh.pin = "lỗi: " + e; ghi("pin: " + e); } ve(); }
@@ -146,8 +157,9 @@ let nhip = 0;
 every(5, () => { if (!bat) return; nhip++; if (pin.sac || nhip % 3 === 0) pinLai(); if (Date.now() - baoLuc > 60000) { try { docBao(); } catch (e) { baoLuc = Date.now(); tinh.bao = "lỗi: " + e; ghi("báo thức: " + e); } } if (nhip % 6 === 0) thu("thời tiết", hoiTroi); if (nhip % 12 === 0) quet(); });
 for (const t of ["com.apple.system.powersources.attach", "com.apple.system.powersources.source"]) onPost(t, () => { if (bat) after(1, pinLai); });       // cắm, rút sạc: đổi ngay
 hook("SpringBoard", "frontDisplayDidChange:", (self, orig) => { orig(); if (bat && Date.now() - baoLuc > 1500) after(0.5, () => { try { docBao(); } catch (e) { tinh.bao = "lỗi: " + e; } }); });       // vừa rời app Đồng hồ: báo thức có thể đã đổi
-let ktCu = pref("kiemTra"), noiCu = noiGhi();
-onPrefs(() => { const k = pref("kiemTra"); if (k !== ktCu) { ktCu = k; after(0.3, () => thu("kiểm tra", kiemTra)); } const n = noiGhi(); if (n !== noiCu) { noiCu = n; noi = null; troiLuc = 0; hongLuc = 0; after(1.5, () => { if (noiGhi() === n) thu("thời tiết", hoiTroi); }); } thu("báo thức", docBao); thu("thời tiết", hoiTroi); ve(); });
+let ktCu = pref("kiemTra"), noiCu = noiGhi() + co("dinhVi");
+onPrefs(() => { const k = pref("kiemTra"); if (k !== ktCu) { ktCu = k; after(0.3, () => thu("kiểm tra", kiemTra)); } const n = noiGhi() + co("dinhVi"); if (n !== noiCu) { noiCu = n; noi = null; troiLuc = 0; hongLuc = 0; after(1.5, () => { if (noiGhi() + co("dinhVi") === n) thu("thời tiết", hoiTroi); }); } thu("báo thức", docBao); thu("thời tiết", hoiTroi); ve(); });
 onSwitch(on => { bat = !!on; if (on) { pinLai(); quet(); } else thu("tắt", () => { for (const fg of thanh.allObjects()) { const l = fg.viewWithTag_(LOP); if (l) l.removeFromSuperview(); } if (tb) tb.setHidden_(true); }); });
 pinLai(); quet(); after(1, () => { try { docBao(); } catch (e) { tinh.bao = "lỗi: " + e; ghi("báo thức: " + e); } thu("thời tiết", hoiTroi); });
-log("0xInfo 0.2: đã chạy");
+after(9, () => { if (bat) thu("tình trạng", () => tinhTrang().forEach(x => log("0xInfo: " + x))); });       // ghi vào log một lần, chụp log là đủ biết mục nào thiếu
+log("0xInfo 0.3: đã chạy");

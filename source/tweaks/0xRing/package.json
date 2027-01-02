@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xring",
   "name": "0xRing",
-  "version": "0.1",
+  "version": "0.2",
   "author": "Thinh Dao",
   "section": "Status Bar",
   "description": "Vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ. Bản thử.\n\n- Vòng pin: xanh, dưới 20% đổi đỏ, tiết kiệm pin đổi vàng\n- Ở giữa là Wi-Fi, không có Wi-Fi thì hiện 5G, 4G\n- Hai hàng chấm: SIM chính ở dưới, SIM thứ hai ở trên. Một SIM thì một hàng\n- Xem được hàng nào là nhà mạng nào\n- Chỉnh được cỡ và vị trí\n\nTắt DuoBar trước khi bật. Yêu cầu: jinsb 2.4.0+\n\nEN: Battery ring, Wi-Fi and the signal of both SIMs in one place. The large dots are the primary SIM, the small ones the second SIM. Turn DuoBar off first. Test version.",
@@ -86,6 +86,16 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.2",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Biểu tượng Wi-Fi to và đậm hơn"
+      ],
+      "en": [
+        "Larger, bolder Wi-Fi symbol"
+      ]
+    },
     {
       "v": "0.1",
       "ngay": "2/1/2027",

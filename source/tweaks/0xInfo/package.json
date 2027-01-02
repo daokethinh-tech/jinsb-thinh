@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xinfo",
   "name": "0xInfo",
-  "version": "0.2",
+  "version": "0.3",
   "author": "Thinh Dao",
   "section": "Status Bar",
   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết theo định vị\n- Báo thức kế tiếp\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt và dời chỗ riêng được\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item can be moved or turned off. Test version.",
@@ -126,14 +126,20 @@
       "default": true
     },
     {
+      "key": "dinhVi",
+      "title": "Thời tiết theo định vị\nWeather for your location",
+      "kind": "switch",
+      "default": true
+    },
+    {
       "key": "noiO",
-      "title": "Nơi xem thời tiết (để trống: theo định vị)\nPlace for the weather (empty: your location)",
+      "title": "Nơi xem thời tiết khi không định vị được\nPlace to use without a location",
       "kind": "text",
       "default": ""
     },
     {
       "kind": "note",
-      "title": "Theo định vị: dùng quyền vị trí bạn đã cho app Thời tiết của Apple. Tọa độ làm tròn khoảng 10 km rồi mới gửi tới Open-Meteo.com để hỏi thời tiết. Không muốn thì ghi tên nơi ở vào ô trên.\nYour location is read with the permission of Apple's Weather app, rounded to about 10 km and sent to Open-Meteo.com. Type a place above to avoid that."
+      "title": "Định vị dùng quyền của app Thời tiết. Không lên thì vào Cài đặt > Quyền riêng tư & Bảo mật > Dịch vụ định vị > Thời tiết, chọn Luôn luôn. Hoặc ghi nơi ở vào ô trên, ví dụ Ho Chi Minh. Vị trí được làm tròn khoảng 10 km rồi mới gửi tới Open-Meteo.com để hỏi thời tiết.\nThe location is read with the permission of Apple's Weather app: set it to Always in Settings > Privacy & Security > Location Services. Or type a place above. The location is rounded to about 10 km and sent to Open-Meteo.com."
     },
     {
       "kind": "note",
@@ -147,6 +153,20 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.3",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Sửa lỗi cài xong không hiện gì: nhận nhầm khung khác là đảo nên ẩn hết",
+        "Không định vị được thì dùng nơi ghi sẵn",
+        "Tự ghi tình trạng vào log"
+      ],
+      "en": [
+        "Fixed: items stayed hidden because another view was taken for the Dynamic Island",
+        "Falls back to a typed place without a location",
+        "Writes its status to the log"
+      ]
+    },
     {
       "v": "0.2",
       "ngay": "2/1/2027",

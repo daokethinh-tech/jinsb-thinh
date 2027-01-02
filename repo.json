@@ -27,12 +27,12 @@
   {
    "id": "vn.thinh.0xinfo",
    "name": "0xInfo",
-   "version": "0.2",
+   "version": "0.3",
    "author": "Thinh Dao",
-   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết theo định vị\n- Báo thức kế tiếp\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt và dời chỗ riêng được\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item can be moved or turned off. Test version.\n\nMới ở bản 0.2 (2/1/2027)\n- Sóng SIM 2 chuyển sang tweak riêng 0xRing\n\nEN\n- Second SIM signal moved to its own tweak, 0xRing",
+   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết theo định vị\n- Báo thức kế tiếp\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt và dời chỗ riêng được\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item can be moved or turned off. Test version.\n\nMới ở bản 0.3 (2/1/2027)\n- Sửa lỗi cài xong không hiện gì: nhận nhầm khung khác là đảo nên ẩn hết\n- Không định vị được thì dùng nơi ghi sẵn\n- Tự ghi tình trạng vào log\n\nEN\n- Fixed: items stayed hidden because another view was taken for the Dynamic Island\n- Falls back to a typed place without a location\n- Writes its status to the log",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.0xinfo-0.2-8b2cfa34.json",
-   "sha256": "8b2cfa34c16ac11b39d44315d385d4a033f7bf9d198108a5e0c65b71384a03f9",
+   "file": "packages/vn.thinh.0xinfo-0.3-fced539a.json",
+   "sha256": "fced539aa0366f8d5dae4a6efdd71ce967cd9e22c21e3d450fccf68bfc10598d",
    "icon": "icons/vn.thinh.0xinfo.png"
   },
   {
@@ -59,12 +59,12 @@
   {
    "id": "vn.thinh.0xring",
    "name": "0xRing",
-   "version": "0.1",
+   "version": "0.2",
    "author": "Thinh Dao",
-   "description": "Vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ. Bản thử.\n\n- Vòng pin: xanh, dưới 20% đổi đỏ, tiết kiệm pin đổi vàng\n- Ở giữa là Wi-Fi, không có Wi-Fi thì hiện 5G, 4G\n- Hai hàng chấm: SIM chính ở dưới, SIM thứ hai ở trên. Một SIM thì một hàng\n- Xem được hàng nào là nhà mạng nào\n- Chỉnh được cỡ và vị trí\n\nTắt DuoBar trước khi bật. Yêu cầu: jinsb 2.4.0+\n\nEN: Battery ring, Wi-Fi and the signal of both SIMs in one place. The large dots are the primary SIM, the small ones the second SIM. Turn DuoBar off first. Test version.\n\nMới ở bản 0.1 (2/1/2027)\n- Bản thử đầu tiên\n\nEN\n- First test version",
+   "description": "Vòng pin, Wi-Fi và sóng của cả hai SIM gộp một chỗ. Bản thử.\n\n- Vòng pin: xanh, dưới 20% đổi đỏ, tiết kiệm pin đổi vàng\n- Ở giữa là Wi-Fi, không có Wi-Fi thì hiện 5G, 4G\n- Hai hàng chấm: SIM chính ở dưới, SIM thứ hai ở trên. Một SIM thì một hàng\n- Xem được hàng nào là nhà mạng nào\n- Chỉnh được cỡ và vị trí\n\nTắt DuoBar trước khi bật. Yêu cầu: jinsb 2.4.0+\n\nEN: Battery ring, Wi-Fi and the signal of both SIMs in one place. The large dots are the primary SIM, the small ones the second SIM. Turn DuoBar off first. Test version.\n\nMới ở bản 0.2 (2/1/2027)\n- Biểu tượng Wi-Fi to và đậm hơn\n\nEN\n- Larger, bolder Wi-Fi symbol",
    "section": "Status Bar",
-   "file": "packages/vn.thinh.0xring-0.1-b1b64ac2.json",
-   "sha256": "b1b64ac26fcdcd02a0cc6c9df078d4aff6c6924255db1056ca4435e9d31e1cfe",
+   "file": "packages/vn.thinh.0xring-0.2-2b8af84d.json",
+   "sha256": "2b8af84d5874f64373ccbb86473c455c60f4990df7c8fc4cba531b43df6786d9",
    "icon": "icons/vn.thinh.0xring.png"
   },
   {

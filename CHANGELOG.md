@@ -46,6 +46,15 @@
 
 ## 0xInfo
 
+**0.3** (2/1/2027)
+
+- Sửa lỗi cài xong không hiện gì: nhận nhầm khung khác là đảo nên ẩn hết
+- Không định vị được thì dùng nơi ghi sẵn
+- Tự ghi tình trạng vào log
+- EN: Fixed: items stayed hidden because another view was taken for the Dynamic Island
+- EN: Falls back to a typed place without a location
+- EN: Writes its status to the log
+
 **0.2** (2/1/2027)
 
 - Sóng SIM 2 chuyển sang tweak riêng 0xRing
@@ -140,6 +149,11 @@
 - Bản đầu tiên
 
 ## 0xRing
+
+**0.2** (2/1/2027)
+
+- Biểu tượng Wi-Fi to và đậm hơn
+- EN: Larger, bolder Wi-Fi symbol
 
 **0.1** (2/1/2027)
 
