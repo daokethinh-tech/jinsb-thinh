@@ -62,6 +62,13 @@
 
 ## 0xInfo
 
+**0.9.3** (2/1/2027)
+
+- Icon thời tiết có màu: nắng, trăng và sét vàng, mưa xanh
+- Công tắc Xem thử để coi đủ 9 hình trời
+- EN: Colored weather icons: yellow sun, moon and lightning, blue rain
+- EN: A Preview switch shows all 9 weather icons
+
 **0.9.2** (2/1/2027)
 
 - Nhiệt độ và trời nắng hay mây lấy từ trạm đo thật ở sân bay gần nhất

@@ -1,4 +1,4 @@
-// 0xInfo 0.9.2 - thời tiết, báo thức kế tiếp, nhiệt độ pin và số W sạc trên thanh trạng thái. GPLv3.
+// 0xInfo 0.9.3 - thời tiết, báo thức kế tiếp, nhiệt độ pin và số W sạc trên thanh trạng thái. GPLv3.
 // Cách gắn vào thanh trạng thái và lấy màu theo nền: như NetHUD của 34306 (https://github.com/34306/jinsb) và 0xLunar.
 // Cách tải thời tiết: học từ WeatherLock của YV5B0. Cách đo đảo: học từ DittoLink (https://github.com/project-dy/jinsb-repo). Đều GPLv3.
 // Thời tiết: số đo thật của trạm sân bay gần nhất (METAR, aviationweather.gov của Cơ quan Thời tiết Mỹ), chỉ nhận một khung rộng quanh chỗ bạn đứng, mỗi chiều khoảng 60 km.
@@ -173,6 +173,15 @@ const NHAN = "STUIStatusBarStringView", LOP = 730500, MUC = ["Troi", "Bao", "W",
 const mau = hex => cls("UIColor").colorWithRed_green_blue_alpha_(parseInt(hex.slice(0, 2), 16) / 255, parseInt(hex.slice(2, 4), 16) / 255, parseInt(hex.slice(4, 6), 16) / 255, 1), CAM = mau("FF9F0A"), LUC = mau("30C552"), DO = mau("FF453A");
 const thanh = cls("NSHashTable").weakObjectsHashTable(); const khoHinh = new Map();       // thanh: các thanh trạng thái đã gắn, không giữ chúng sống
 function hinh(ten, to) { const k = ten + to; if (!khoHinh.has(k)) { if (khoHinh.size > 40) khoHinh.clear(); khoHinh.set(k, cls("UIImage").systemImageNamed_withConfiguration_(ten, cls("UIImageSymbolConfiguration").configurationWithPointSize_weight_(to, 6))); } return khoHinh.get(k); }
+// Icon trời có màu: mây theo màu chữ, mặt trời, mặt trăng và sét vàng, mưa xanh. Chữ tối nghĩa là nền sáng, khi đó dùng màu đậm hơn cho dễ thấy.
+function rgb(c) { try { const k = cls("CIColor").alloc().initWithColor_(c), v = [k.red(), k.green(), k.blue()].map(x => Math.round(Number(x) * 20) / 20); return v.every(Number.isFinite) ? v : [1, 1, 1]; } catch (e) { return [1, 1, 1]; } }
+function hinhMau(ten, to, c) {
+  if (ten === "cloud.fill" || !c) return hinh(ten, to); const p = rgb(c), sang = p[0] + p[1] + p[2] > 1.5, k = "troi" + ten + to + p; if (khoHinh.has(k)) return khoHinh.get(k);
+  try {
+    if (khoHinh.size > 40) khoHinh.clear(); const V = sang ? mau("FFD60A") : mau("FF9500"), X = sang ? mau("64D2FF") : mau("007AFF"), K = cls("UIImageSymbolConfiguration"), ds = /^(sun|moon)/.test(ten) ? [V, V] : /bolt/.test(ten) ? [c, V, X] : /^cloud\.(sun|moon)/.test(ten) ? [c, V] : /fog/.test(ten) ? [c, c.colorWithAlphaComponent_(0.7)] : [c, X];
+    const a = cls("UIImage").systemImageNamed_withConfiguration_(ten, K.configurationWithPointSize_weight_(to, 6).configurationByApplyingConfiguration_(K.configurationWithPaletteColors_(ds))); if (!a) throw new Error("không có hình"); khoHinh.set(k, a); return a;
+  } catch (e) { ghi("icon màu: " + e); return hinh(ten, to); }
+}
 // Icon cục pin có nhiệt kế bên trong, tự vẽ; to là cỡ chữ đi kèm
 let veViec = null, khoiVe = null; function hinhPin(to) {
   const k = "pin" + to; if (!khoHinh.has(k)) { const t = to / 11, B = cls("UIBezierPath"); if (!khoiVe) khoiVe = callback(() => { if (veViec) veViec(); });
@@ -180,10 +189,14 @@ let veViec = null, khoiVe = null; function hinhPin(to) {
     try { khoHinh.set(k, cls("UIGraphicsImageRenderer").alloc().initWithSize_([7.4 * t, 12 * t]).imageWithActions_(khoiVe).imageWithRenderingMode_(2)); } catch (e) { ghi("vẽ icon pin: " + e); khoHinh.set(k, hinh("thermometer.medium", to - 1.5)); } finally { veViec = null; } } return khoHinh.get(k);
 }
 const huong = () => { try { const o = Number(may().activeInterfaceOrientation()); return o >= 1 && o <= 4 ? o : 1; } catch (e) { return 1; } };
+let xemT = null; function xemThu() {                            // lần lượt hiện đủ các hình trời rồi trả lại như cũ
+  if (xemT || !co("hienTroi")) return; const ds = [["Nắng / Sunny", 0, 1, 34], ["Trời quang, đêm / Clear night", 0, 0, 27], ["Ít mây / Partly cloudy", 2, 1, 33], ["Ít mây, đêm / Partly cloudy night", 2, 0, 28], ["Nhiều mây / Cloudy", 3, 1, 31], ["Sương mù / Fog", 45, 1, 22], ["Mưa / Rain", 63, 1, 26], ["Mưa giông / Thunderstorm", 95, 1, 25], ["Tuyết / Snow", 73, 1, -2]]; let i = 0;
+  const buoc = () => { if (!bat || i >= ds.length) { xemT = null; if (bat) bao("Xem xong / Done"); ve(); return; } const [ten, ma, ngay, nhiet] = ds[i++]; xemT = { do: nhiet, ma, ngay: !!ngay }; bao(i + "/" + ds.length + "  " + ten); ve(); after(2, buoc); }; buoc();
+}
 function noiDung() {                                          // mỗi mục: [hình, chữ, màu hình]; null là không hiện
-  const mauBat = co("mauIcon"), t = co("hienTroi") && troi && Date.now() - troi.luc < 10800000 ? troi : null, b = co("hienBao") ? baoChu() : "", n = co("hienDo") ? pin.do : null, w = co("hienW") && pin.sac && pin.w > 0 ? pin.w : 0;
+  const mauBat = co("mauIcon"), t = co("hienTroi") ? xemT || (troi && Date.now() - troi.luc < 10800000 ? troi : null) : null, b = co("hienBao") ? baoChu() : "", n = co("hienDo") ? pin.do : null, w = co("hienW") && pin.sac && pin.w > 0 ? pin.w : 0;
   const d = co("hienNoi") && co("dinhVi") && !b && noiDay && !(viHong && Date.now() - viKhi > 5400000) ? noiDay.ten : [];       // có báo thức thì nhường chỗ
-  return [t ? [hinhTroi(t), (Math.round(t.do) || 0) + "°", null] : null, b ? ["alarm.fill", b, mauBat ? CAM : null] : null, w ? ["bolt.fill", (w < 9.95 ? w.toFixed(1) : Math.round(w)) + "W", mauBat ? LUC : null] : null,
+  return [t ? [hinhTroi(t), (Math.round(t.do) || 0) + "°", null, mauBat] : null, b ? ["alarm.fill", b, mauBat ? CAM : null] : null, w ? ["bolt.fill", (w < 9.95 ? w.toFixed(1) : Math.round(w)) + "W", mauBat ? LUC : null] : null,
     n !== null ? ["pin", Math.round(n) + "°", mauBat && n >= 42 ? DO : mauBat && n >= 38 ? CAM : null] : null, d[0] ? ["", d[0], null] : null, d[1] ? ["", d[1], null] : null];       // pin nóng thì đổi màu
 }
 // Tâm của từng mục khi chưa dời. Trái: giữa đảo và cụm pin. Phải: sát mép. Hai mục cùng bên thì xếp hai hàng, còn một thì nằm giữa.
@@ -197,7 +210,7 @@ function veVao(fg, nd, m) {
   nd.forEach((x, i) => {
     const h = lop.viewWithTag_(LOP + 10 + i), l = lop.viewWithTag_(LOP + 20 + i); if (m) l.setTextColor_(m); let an = !x; if (x) {       // tô cả mục đang ẩn, lát nữa hiện ra là đúng màu
       const m_ = MUC[i], dam = i === 5 ? 0.1 : 0.3; let to = so("co" + m_, CO[m_]) * (i === 5 ? 0.88 : 1); l.setFont_(F.systemFontOfSize_weight_(to, dam)); l.setText_(x[1]); let s = l.sizeThatFits_([200, 40]); const het = Math.max(36, Math.min(60, 2 * (W * 0.716 - W / 2 - 64))) * Math.max(1, to / (CO.Noi * 1.05)); if (i > 3 && s[0] > het) { to = Math.max(6, to * het / s[0]); l.setFont_(F.systemFontOfSize_weight_(to, dam)); s = l.sizeThatFits_([200, 40]); }       // tên dài thì thu chữ cho vừa khe giữa đảo và vòng pin
-      const w = Math.ceil(s[0]), c = Math.ceil(s[1]), a = x[0] === "pin" ? hinhPin(to) : x[0] ? hinh(x[0], to - 1.5) : null; h.setImage_(a); const k = a ? a.size() : [0, 0], iw = Math.ceil(k[0]), ih = Math.ceil(k[1]), ke = a ? 2 : 0, tong = iw + ke + w;
+      const w = Math.ceil(s[0]), c = Math.ceil(s[1]), a = x[0] === "pin" ? hinhPin(to) : x[3] ? hinhMau(x[0], to - 1.5, l.textColor()) : x[0] ? hinh(x[0], to - 1.5) : null; h.setImage_(a); const k = a ? a.size() : [0, 0], iw = Math.ceil(k[0]), ih = Math.ceil(k[1]), ke = a ? 2 : 0, tong = iw + ke + w;
       let x0 = cho[i][0] + so("x" + MUC[i], 0) - tong / 2; for (const d of dao) if (d[2] < 140 && x0 + tong / 2 > d[0] + d[2]) x0 = Math.max(x0, d[0] + d[2] + 1); const y = cho[i][1] + so("y" + MUC[i], 0); h.setFrame_([x0, y - ih / 2, iw, ih]); l.setFrame_([x0 + iw + ke, y - c / 2, w, c]); l.setAlpha_(i === 5 ? 0.75 : 1);
       an = dao.some(d => x0 < d[0] + d[2] - 1 && x0 + tong > d[0] + 1 && y - c / 2 < d[1] + d[3] - 1 && y + c / 2 > d[1] + 1);       // đảo nở ra che mất thì ẩn
       const mh = x[2] || l.textColor(); if (mh) h.setTintColor_(mh);
@@ -241,8 +254,8 @@ function tinhTrang() {
   return ["Vị trí: " + (co("dinhVi") ? tinh.vi : "đang tắt"), "Thời tiết: " + tinh.troi, "Báo thức: " + tinh.bao, "Pin: " + tinh.pin, "Đang hiện: " + (hien.join(", ") || "không có gì") + (an.length ? "; bị ẩn: " + an.join(", ") : ""), "Thanh trạng thái: " + thanh.allObjects().length + (lop ? ", khung " + lop.frame().map(Math.round).join(" ") : ", chưa gắn"), "Đảo: " + (d.map(r => r.map(Math.round).join(" ")).join(" | ") || "không") + " trong " + (daoThayS.join(" | ") || "không thấy khung nào")];
 }
 function kiemTra() {
-  pinLai(); if (co("dinhVi")) { thu("định vị", () => dinhVi(true)); bao("0xInfo 0.9.2\nĐang hỏi vị trí, đợi vài giây...\nAsking for the location..."); } let lan = 0;
-  const xem = () => { if (++lan < 60 && (phien || noiDang)) { after(0.5, xem); return; } thu("kiểm tra", () => { const ds = tinhTrang(); bao("0xInfo 0.9.2\n" + ds.join("\n")); ds.forEach(x => log("0xInfo: " + x)); }); }; after(0.5, xem);
+  pinLai(); if (co("dinhVi")) { thu("định vị", () => dinhVi(true)); bao("0xInfo 0.9.3\nĐang hỏi vị trí, đợi vài giây...\nAsking for the location..."); } let lan = 0;
+  const xem = () => { if (++lan < 60 && (phien || noiDang)) { after(0.5, xem); return; } thu("kiểm tra", () => { const ds = tinhTrang(); bao("0xInfo 0.9.3\n" + ds.join("\n")); ds.forEach(x => log("0xInfo: " + x)); }); }; after(0.5, xem);
 }
 
 // ---------------- chạy ----------------
@@ -257,9 +270,9 @@ every(5, () => { if (!bat) return; nhip++; if (pin.sac || nhip % 3 === 0) pinLai
 for (const t of ["com.apple.system.powersources.attach", "com.apple.system.powersources.source"]) onPost(t, () => { if (bat) after(1, pinLai); });       // cắm, rút sạc: đổi ngay
 onPost("com.apple.springboard.hasBlankedScreen", () => { if (bat) after(0.6, () => { if (manSang()) { if (co("dinhVi")) thu("định vị", () => dinhVi(false)); thu("thời tiết", hoiTroi); } }); });       // vừa sáng màn hình mà vị trí đã cũ thì hỏi lại ngay
 hook("SpringBoard", "frontDisplayDidChange:", (self, orig, app) => { orig(); if (bat && co("dinhVi") && (viHong || Date.now() - viKhi > 300000) && thu("app đang mở", () => !!app && coHam(app, "bundleIdentifier") && String(app.bundleIdentifier()) === "com.apple.weather", false)) after(2, () => thu("định vị", () => dinhVi(true))); if (bat && Date.now() - baoLuc > 1500) after(0.5, () => { try { docBao(); } catch (e) { tinh.bao = "lỗi: " + e; } }); });       // vừa rời app Đồng hồ: báo thức có thể đã đổi
-let dongCu = hoiDong(), ktCu = pref("kiemTra"), noiCu = noiGhi() + co("dinhVi");
-onPrefs(() => { if (hoiDong() !== dongCu) { dongCu = hoiDong(); if (dongCu && co("dinhVi")) after(0.5, () => thu("định vị", () => dinhVi(true))); } const k = pref("kiemTra"); if (k !== ktCu) { ktCu = k; after(0.3, () => thu("kiểm tra", kiemTra)); } const n = noiGhi() + co("dinhVi"); if (n !== noiCu) { noiCu = n; noi = null; troiLuc = 0; hongLuc = 0; after(1.5, () => { if (noiGhi() + co("dinhVi") === n) thu("thời tiết", hoiTroi); }); } thu("báo thức", docBao); if (co("dinhVi")) thu("định vị", () => dinhVi(false)); thu("tên phường", hoiNoi); thu("thời tiết", hoiTroi); ve(); });
+let dongCu = hoiDong(), ktCu = pref("kiemTra"), xemCu = pref("xemThu"), noiCu = noiGhi() + co("dinhVi");
+onPrefs(() => { if (hoiDong() !== dongCu) { dongCu = hoiDong(); if (dongCu && co("dinhVi")) after(0.5, () => thu("định vị", () => dinhVi(true))); } const xt = pref("xemThu"); if (xt !== xemCu) { xemCu = xt; after(0.3, () => thu("xem thử", xemThu)); } const k = pref("kiemTra"); if (k !== ktCu) { ktCu = k; after(0.3, () => thu("kiểm tra", kiemTra)); } const n = noiGhi() + co("dinhVi"); if (n !== noiCu) { noiCu = n; noi = null; troiLuc = 0; hongLuc = 0; after(1.5, () => { if (noiGhi() + co("dinhVi") === n) thu("thời tiết", hoiTroi); }); } thu("báo thức", docBao); if (co("dinhVi")) thu("định vị", () => dinhVi(false)); thu("tên phường", hoiNoi); thu("thời tiết", hoiTroi); ve(); });
 onSwitch(on => { bat = !!on; if (!on) hetPhien(); if (on) { pinLai(); quet(); } else thu("tắt", () => { for (const fg of thanh.allObjects()) { const l = fg.viewWithTag_(LOP); if (l) l.removeFromSuperview(); } if (tb) tb.setHidden_(true); }); });
 pinLai(); quet(); after(1, () => { try { docBao(); } catch (e) { tinh.bao = "lỗi: " + e; ghi("báo thức: " + e); } if (co("dinhVi")) thu("định vị", () => dinhVi(true)); thu("thời tiết", hoiTroi); });
 after(15, () => { if (bat) thu("tình trạng", () => tinhTrang().forEach(x => log("0xInfo: " + x))); });       // ghi vào log một lần, chụp log là đủ biết mục nào thiếu
-log("0xInfo 0.9.2: đã chạy");
+log("0xInfo 0.9.3: đã chạy");
