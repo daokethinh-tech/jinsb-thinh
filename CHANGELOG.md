@@ -46,6 +46,13 @@
 
 ## 0xInfo
 
+**0.9** (2/1/2027)
+
+- Không cần đặt Luôn luôn: cho SpringBoard quyền vị trí Khi sử dụng là đủ
+- Hỏi xong vị trí là bỏ hẳn bộ định vị, để mũi tên định vị không hiện hoài
+- EN: Always is no longer needed: While Using for SpringBoard is enough
+- EN: The location service is let go right after use, so its arrow does not stay
+
 **0.8** (2/1/2027)
 
 - Định vị nhẹ pin hơn: không cần bật GPS, có vị trí là tắt ngay

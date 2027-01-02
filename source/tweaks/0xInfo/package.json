@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xinfo",
   "name": "0xInfo",
-  "version": "0.8",
+  "version": "0.9",
   "author": "Thinh Dao",
   "section": "Status Bar",
   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết và phường, tỉnh đang đứng, đi tới đâu đổi tới đó\n- Báo thức kế tiếp, có thì hiện thay cho phường, tỉnh\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt, chỉnh cỡ và dời chỗ riêng\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, the ward and city you are in, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item has its own size and position. Test version.",
@@ -204,7 +204,7 @@
     },
     {
       "kind": "note",
-      "title": "Để biết bạn đang ở đâu: vào Cài đặt > Quyền riêng tư & Bảo mật > Dịch vụ định vị, đặt Thời tiết hoặc SpringBoard là Luôn luôn, một trong hai là đủ. Mỗi lần chỉ hỏi vài giây rồi tắt, tắt màn hình thì không hỏi. Đứng gần ranh hai phường thì tên có thể lệch sang phường bên.\nTo know where you are, set Weather or SpringBoard to Always in Settings > Privacy & Security > Location Services. One of them is enough. It asks for a few seconds only, never while the screen is off. Near the border of two wards the name may be the one next door."
+      "title": "Để biết bạn đang ở đâu: vào Cài đặt > Quyền riêng tư & Bảo mật > Dịch vụ định vị > SpringBoard, chọn Khi sử dụng. SpringBoard là màn hình chính, nơi tweak chạy. App Thời tiết để Khi sử dụng, không cần Luôn luôn. Mỗi lần chỉ hỏi vài giây rồi tắt, tắt màn hình thì không hỏi. Không có dòng SpringBoard thì mở app Thời tiết một lần là tên phường được cập nhật. Đứng gần ranh hai phường thì tên có thể lệch sang phường bên.\nTo know where you are, set SpringBoard (the Home Screen, where this tweak runs) to While Using in Settings > Privacy & Security > Location Services. Weather does not need Always. It asks for a few seconds only, never while the screen is off. Without a SpringBoard entry, open Weather once and the name is updated. Near the border of two wards the name may be the one next door."
     },
     {
       "kind": "note",
@@ -222,6 +222,18 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.9",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Không cần đặt Luôn luôn: cho SpringBoard quyền vị trí Khi sử dụng là đủ",
+        "Hỏi xong vị trí là bỏ hẳn bộ định vị, để mũi tên định vị không hiện hoài"
+      ],
+      "en": [
+        "Always is no longer needed: While Using for SpringBoard is enough",
+        "The location service is let go right after use, so its arrow does not stay"
+      ]
+    },
     {
       "v": "0.8",
       "ngay": "2/1/2027",
