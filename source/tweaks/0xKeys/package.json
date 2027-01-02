@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xkeys",
   "name": "0xKeys",
-  "version": "0.9",
+  "version": "0.9.1",
   "author": "Thinh Dao",
   "section": "System",
   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.",
@@ -58,10 +58,24 @@
     },
     {
       "kind": "note",
-      "title": "Chế độ Tự chọn: máy tắt gợi ý từ thì thanh nằm dưới bàn phím, giữa quả địa cầu và micro.\nAuto: with predictive text off, the bar sits below the keys."
+      "title": "Tự chọn: có hàng gợi ý từ bình thường thì thanh nằm trên, còn lại (ô tìm kiếm, Safari, web đang gợi ý tài khoản) thì nằm dưới, giữa quả địa cầu và micro.\nAuto: over the suggestion row when there is a normal one, otherwise below the keys, between the globe and the microphone."
     }
   ],
   "changes": [
+    {
+      "v": "0.9.1",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Khi nằm dưới bàn phím: 6 nút ngang hàng và cách đều với quả địa cầu và micro",
+        "Safari: không còn lẹm vào hàng phím trên",
+        "Web đăng nhập: thanh xuống dưới để thấy gợi ý tài khoản, tự ẩn khi hiện bảng Điền mật khẩu"
+      ],
+      "en": [
+        "Below the keys: the six buttons line up with the globe and the microphone",
+        "Safari: the bar no longer cuts into the top row",
+        "Sign-in pages: the bar moves down to show account suggestions and hides for the Fill Password panel"
+      ]
+    },
     {
       "v": "0.9",
       "ngay": "1/1/2027",

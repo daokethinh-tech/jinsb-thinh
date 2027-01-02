@@ -16,6 +16,15 @@
 
 ## 0xClip
 
+**1.3** (2/1/2027)
+
+- Thêm thẻ Đã ghim: ghim thì mục đó tự chuyển sang đây
+- Thẻ đầu đổi tên thành Lịch sử, chỉ còn mục chưa ghim và chưa yêu thích. Chữ, Link, Ảnh cũng vậy
+- Copy lại thứ đã ghim hoặc yêu thích thì nó vẫn nằm ở thẻ của nó, không lặp trong Lịch sử
+- EN: New Pinned tab: pinned items move there
+- EN: The first tab is now History and holds only items without a pin or a star. So do Text, Links and Images
+- EN: Copying a pinned or favorite item again leaves it in its own tab
+
 **1.2.1** (2/1/2027)
 
 - Mở được từ 0xSwipe
@@ -110,6 +119,15 @@
 - EN: First test version
 
 ## 0xKeys
+
+**0.9.1** (2/1/2027)
+
+- Khi nằm dưới bàn phím: 6 nút ngang hàng và cách đều với quả địa cầu và micro
+- Safari: không còn lẹm vào hàng phím trên
+- Web đăng nhập: thanh xuống dưới để thấy gợi ý tài khoản, tự ẩn khi hiện bảng Điền mật khẩu
+- EN: Below the keys: the six buttons line up with the globe and the microphone
+- EN: Safari: the bar no longer cuts into the top row
+- EN: Sign-in pages: the bar moves down to show account suggestions and hides for the Fill Password panel
 
 **0.9** (1/1/2027)
 

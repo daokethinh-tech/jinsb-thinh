@@ -1,4 +1,4 @@
-// 0xClip 1.2.1 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, ghim, yêu thích, xóa tất cả. GPLv3.
+// 0xClip 1.3 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, thẻ đã ghim, thẻ yêu thích, xóa tất cả. GPLv3.
 // Sống trong SpringBoard nên đọc được thứ vừa copy ở mọi app. Cách đọc clipboard, bắt cú vuốt trên bàn phím và gửi Command-V
 // là học theo ClipLog của 34306 (https://github.com/34306/jinsb).
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xClip cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
@@ -7,11 +7,11 @@ const may = () => cls("UIApplication").sharedApplication(), tep = cls("NSFileMan
 
 // ---------------- ngôn ngữ ----------------
 const CHU = {
-  vi: { tat: "Tất cả", chu: "Chữ", link: "Link", anh: "Ảnh", sao: "Yêu thích", xtat: "Xóa tất cả", xchu: "Xóa hết chữ", xlink: "Xóa hết link", xanh: "Xóa hết ảnh", xsao: "Xóa yêu thích",
-    ttat: "Chưa copy gì", tchu: "Chưa có chữ nào", tlink: "Chưa có link nào", tanh: "Chưa có ảnh nào", tsao: "Chạm ngôi sao để thêm vào đây", ghim: "Đã ghim", gan: "Gần đây", hoi: n => "Xóa " + n + " mục?", da: "Đã xóa", khong: "Không có gì để xóa",
+  vi: { tat: "Lịch sử", chu: "Chữ", link: "Link", anh: "Ảnh", sao: "Yêu thích", xtat: "Xóa tất cả", xchu: "Xóa hết chữ", xlink: "Xóa hết link", xanh: "Xóa hết ảnh", xsao: "Xóa yêu thích",
+    ttat: "Chưa copy gì", tchu: "Chưa có chữ nào", tlink: "Chưa có link nào", tanh: "Chưa có ảnh nào", tsao: "Chạm ngôi sao để thêm vào đây", tghim: "Chạm cái ghim để đưa vào đây", ghim: "Đã ghim", gan: "Gần đây", hoi: n => "Xóa " + n + " mục?", da: "Đã xóa", khong: "Không có gì để xóa",
     tu: " từ ", homqua: "hôm qua ", kytu: n => n + " ký tự", xoa: "Xóa", sua: "Sửa", copy: "Copy", dan: "Dán", luu: "Lưu", huy: "Hủy", dong: "Đóng", loi: "Máy chưa cho gõ ở đây. Gửi log để sửa.", nutGhim: "Ghim", lui: "Danh sách", to: "Đổi cỡ" },
-  en: { tat: "All", chu: "Text", link: "Links", anh: "Images", sao: "Favorites", xtat: "Delete all", xchu: "Delete text", xlink: "Delete links", xanh: "Delete images", xsao: "Delete favorites",
-    ttat: "Nothing copied yet", tchu: "No text yet", tlink: "No links yet", tanh: "No images yet", tsao: "Tap a star to add it here", ghim: "Pinned", gan: "Recent", hoi: n => "Delete " + n + (n === 1 ? " item?" : " items?"), da: "Deleted", khong: "Nothing to delete",
+  en: { tat: "History", chu: "Text", link: "Links", anh: "Images", sao: "Favorites", xtat: "Delete all", xchu: "Delete text", xlink: "Delete links", xanh: "Delete images", xsao: "Delete favorites",
+    ttat: "Nothing copied yet", tchu: "No text yet", tlink: "No links yet", tanh: "No images yet", tsao: "Tap a star to add it here", tghim: "Tap a pin to move it here", ghim: "Pinned", gan: "Recent", hoi: n => "Delete " + n + (n === 1 ? " item?" : " items?"), da: "Deleted", khong: "Nothing to delete",
     tu: " from ", homqua: "yesterday ", kytu: n => n + (n === 1 ? " character" : " characters"), xoa: "Delete", sua: "Edit", copy: "Copy", dan: "Paste", luu: "Save", huy: "Cancel", dong: "Close", loi: "Typing is not possible here yet. Please send the log.", nutGhim: "Pin", lui: "List", to: "Resize" },
 };
 const MOT = { vi: { chu: "Chữ", link: "Link", anh: "Ảnh" }, en: { chu: "Text", link: "Link", anh: "Image" } }, THANG = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -149,24 +149,26 @@ function anhNho(e) {
 }
 
 // ---------------- bảng danh sách ----------------
-const THE = [["tat", null, () => true], ["chu", "text.alignleft", e => e.loai === "chu"], ["link", "link", e => e.loai === "link" || e.loai === "chu" && coLink(e.text)], ["anh", "photo", e => e.loai === "anh"], ["sao", "star", e => e.sao]];
+// Ghim hoặc gắn sao là rời Lịch sử, sang thẻ riêng; cả hai thì có mặt ở cả hai thẻ. Chữ, Link, Ảnh là bộ lọc của Lịch sử nên cũng không có mục đã ghim và yêu thích.
+const thuong = e => !e.ghim && !e.sao;
+const THE = [["tat", null, thuong], ["ghim", "pin", e => !!e.ghim], ["sao", "star", e => !!e.sao], ["chu", "text.alignleft", e => thuong(e) && e.loai === "chu"], ["link", "link", e => thuong(e) && (e.loai === "link" || e.loai === "chu" && coLink(e.text))], ["anh", "photo", e => thuong(e) && e.loai === "anh"]], laThe = k => THE[the][0] === k;
 let cua = null, phong = null, tam = null, bangDs = null, trong = null, nutXoa = null, nutDong = null, thanh = null, tieuDe = null, nutThe = [], cuon = null;
 let dangMo = false, the = 0, khuc = [], man = [0, 0], xoay = 1, dungCanh = null, lanXoa = 0, choXoa = false;
 const gonLai = () => /^Gọn/.test(String(pref("kieu"))), coNd = () => Math.min(26, Math.max(13, Number(pref("coChu")) || 17)), soDong = () => Math.min(10, Math.max(1, Number(pref("soDong")) || 3));
 const layMuc = at => { const k = khuc[at.section()]; return k ? k[1][at.row()] : null; };
 
 function ve() {                                               // tính lại và vẽ lại danh sách
-  const hop = ds.filter(THE[the][2]), ghim = hop.filter(e => e.ghim).sort((a, b) => b.ghim - a.ghim), con = hop.filter(e => !e.ghim);
-  khuc = [[N.ghim, ghim], [THE[the][0] === "sao" ? N.sao : N.gan, con]].filter(k => k[1].length);
+  const hop = ds.filter(THE[the][2]), rieng = laThe("ghim") || laThe("sao"); if (laThe("ghim")) hop.sort((a, b) => b.ghim - a.ghim);       // mục vừa ghim đứng đầu
+  khuc = hop.length ? [[rieng ? "" : N.gan, hop]] : []; bangDs.setSectionHeaderHeight_(rieng ? 4 : 30);
   bangDs.setSeparatorInset_([0, gonLai() ? 70 : 14, 0, gonLai() ? 12 : 14]); bangDs.reloadData(); trong.setText_(N["t" + THE[the][0]]); trong.setHidden_(hop.length > 0);
 }
 function datNutXoa(chu, hoi) {
   nutXoa.setTitle_forState_(" " + chu, 0); nutXoa.setTitleColor_forState_(hoi ? M.trang : M.do, 0); nutXoa.setTintColor_(hoi ? M.trang : M.do); nutXoa.setBackgroundColor_(hoi ? mau("E5383B") : M.doNen);
   const r = Math.ceil(nutXoa.intrinsicContentSize()[0]) + 24, W = tam.bounds()[2]; nutXoa.setFrame_([W - 56 - r, 18, r, 32]);
 }
-function thoiXoa() { lanXoa++; choXoa = false; datNutXoa(N["x" + THE[the][0]], false); }
+function thoiXoa() { lanXoa++; choXoa = false; nutXoa.setHidden_(laThe("ghim")); if (!laThe("ghim")) datNutXoa(N["x" + THE[the][0]], false); }       // thẻ Đã ghim không có nút xóa hết, chỉ vuốt xóa từng mục
 function bamXoa() {                                           // chạm hai lần mới xóa; mục ghim luôn được chừa, mục yêu thích chỉ xóa trong thẻ Yêu thích
-  const di = ds.filter(e => THE[the][2](e) && !e.ghim && (THE[the][0] === "sao" || !e.sao)), lan = ++lanXoa, hoi = !choXoa && di.length > 0;
+  if (laThe("ghim")) return; const di = ds.filter(e => THE[the][2](e) && !e.ghim), lan = ++lanXoa, hoi = !choXoa && di.length > 0;
   if (choXoa && di.length) { const bo = new Set(di); ds = ds.filter(e => !bo.has(e)); di.forEach(vut); luu(); log("0xClip: đã xóa", di.length, "mục"); ve(); }
   choXoa = hoi; datNutXoa(hoi ? N.hoi(di.length) : di.length ? N.da : N.khong, hoi);
   after(hoi ? 3 : 1.5, () => { if (lan === lanXoa) thoiXoa(); });
@@ -224,10 +226,11 @@ function dienO(o, e) {
   sao.setTag_(e.id); sao.setImage_forState_(hinh(e.sao ? "star.fill" : "star", 17), 0); sao.setTintColor_(e.sao ? M.vang : M.mo);
   ghim.setTag_(e.id); ghim.setImage_forState_(hinh(e.ghim ? "pin.fill" : "pin", 17), 0); ghim.setTintColor_(e.ghim ? M.cam : M.mo);
 }
-function doi(nut, viec, taiCho) {                            // taiCho: thứ tự không đổi, chỉ vẽ lại đúng ô đó để danh sách không nhảy
+function doi(nut, viec) {                                     // bấm sao hoặc ghim ở một dòng
   const id = Number(nut.tag()), e = ds.find(k => k.id === id); if (!e) return; viec(e); luu(); rung();
-  if (taiCho) for (let k = 0; k < khuc.length; k++) { const i = khuc[k][1].indexOf(e); if (i < 0) continue; const o = bangDs.cellForRowAtIndexPath_(cls("NSIndexPath").indexPathForRow_inSection_(i, k)); if (o) { dienO(o, e); return; } }
-  ve();
+  let thay = false; for (let k = 0; k < khuc.length; k++) { const i = khuc[k][1].indexOf(e); if (i < 0) continue; const o = bangDs.cellForRowAtIndexPath_(cls("NSIndexPath").indexPathForRow_inSection_(i, k)); if (o) { dienO(o, e); thay = true; } }
+  if (thay && THE[the][2](e)) return;                         // còn thuộc thẻ này thì chỉ đổi hình tại chỗ; không còn thì cho thấy hình đổi màu rồi mới rời đi
+  const t = the; after(thay ? 0.22 : 0, () => { if (dangMo && t === the) { thoiXoa(); ve(); } });
 }
 const rung = () => { try { cls("UIImpactFeedbackGenerator").alloc().initWithStyle_(0).impactOccurred(); } catch (e) { } };
 function chon(e) {
@@ -323,8 +326,8 @@ function dongNoi() { if (!noiE) return; noiE = null; noiKeo = null; if (dungNoi)
 
 const hanh = fn => ["v24@0:8@16", (self, orig, x) => { thu("bấm", () => fn(x)); }];
 const Bang = newClass("OxClipPanel", "UIView", {
-  "ox_dong:": hanh(() => dong()), "ox_mo:": hanh(() => mo()), "ox_xoa:": hanh(bamXoa), "ox_sao:": hanh(b => doi(b, e => { e.sao = !e.sao; }, THE[the][0] !== "sao")), "ox_ghim:": hanh(b => doi(b, e => { e.ghim = e.ghim ? 0 : Date.now(); })),
-  "ox_the:": hanh(b => { the = Number(b.tag()); datThe(); thoiXoa(); ve(); if (khuc.length) bangDs.setContentOffset_animated_([0, 0], false); }),
+  "ox_dong:": hanh(() => dong()), "ox_mo:": hanh(() => mo()), "ox_xoa:": hanh(bamXoa), "ox_sao:": hanh(b => doi(b, e => { e.sao = !e.sao; })), "ox_ghim:": hanh(b => doi(b, e => { e.ghim = e.ghim ? 0 : Date.now(); })),
+  "ox_the:": hanh(b => { the = Number(b.tag()); datThe(); const f = b.frame(); cuon.scrollRectToVisible_animated_([f[0] - 14, 0, f[2] + 28, 40], true); thoiXoa(); ve(); if (khuc.length) bangDs.setContentOffset_animated_([0, 0], false); }),
   "numberOfSectionsInTableView:": ["q24@0:8@16", () => khuc.length],
   "tableView:numberOfRowsInSection:": ["q32@0:8@16q24", (self, orig, t, k) => khuc[k] ? khuc[k][1].length : 0],
   "tableView:viewForHeaderInSection:": ["@32@0:8@16q24", (self, orig, t, k) => {
@@ -466,4 +469,4 @@ hook("UIAlertController", "viewDidAppear:", (hop, orig) => {
 after(1.5, () => { if (dem < 0) thu("clipboard", () => { dem = bang().changeCount(); }); if (bat) xepCachMo(true); });
 onPrefs(() => { if (bat) xepCachMo(true); if (!cua) return; chonTieng(); if (chonMau()) toMau(); if (noiE) { veNoi(); datNoi(false); } if (dangMo) { datThe(); thoiXoa(); ve(); if (xemE && !dangSua) moXem(xemE); } });
 onSwitch(on => { bat = !!on; if (on) thu("clipboard", () => { dem = bang().changeCount(); }); else { dong(true); dongNoi(); } xepCachMo(bat); });
-log("0xClip 1.2.1: có", ds.length, "mục, lưu ở", KHO);
+log("0xClip 1.3: có", ds.length, "mục, lưu ở", KHO);

@@ -1,10 +1,10 @@
 {
   "id": "vn.thinh.0xclip",
   "name": "0xClip",
-  "version": "1.2.1",
+  "version": "1.3",
   "author": "Thinh Dao",
   "section": "System",
-  "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.",
+  "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Thẻ riêng cho mục đã ghim và yêu thích, xóa từng mục hoặc xóa hết lịch sử\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.",
   "prefs": [
     {
       "key": "tieng",
@@ -136,6 +136,20 @@
     }
   ],
   "changes": [
+    {
+      "v": "1.3",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Thêm thẻ Đã ghim: ghim thì mục đó tự chuyển sang đây",
+        "Thẻ đầu đổi tên thành Lịch sử, chỉ còn mục chưa ghim và chưa yêu thích. Chữ, Link, Ảnh cũng vậy",
+        "Copy lại thứ đã ghim hoặc yêu thích thì nó vẫn nằm ở thẻ của nó, không lặp trong Lịch sử"
+      ],
+      "en": [
+        "New Pinned tab: pinned items move there",
+        "The first tab is now History and holds only items without a pin or a star. So do Text, Links and Images",
+        "Copying a pinned or favorite item again leaves it in its own tab"
+      ]
+    },
     {
       "v": "1.2.1",
       "ngay": "2/1/2027",
