@@ -46,6 +46,11 @@
 
 ## 0xInfo
 
+**0.2** (2/1/2027)
+
+- Sóng SIM 2 chuyển sang tweak riêng 0xRing
+- EN: Second SIM signal moved to its own tweak, 0xRing
+
 **0.1** (2/1/2027)
 
 - Bản thử đầu tiên
@@ -133,6 +138,13 @@
 **1.0** (1/1/2027)
 
 - Bản đầu tiên
+
+## 0xRing
+
+**0.1** (2/1/2027)
+
+- Bản thử đầu tiên
+- EN: First test version
 
 ## 0xShot
 

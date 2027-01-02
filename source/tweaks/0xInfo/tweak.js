@@ -1,11 +1,11 @@
-// 0xInfo 0.1 - thời tiết, báo thức kế tiếp, nhiệt độ pin, số W sạc và sóng SIM thứ hai trên thanh trạng thái. GPLv3.
+// 0xInfo 0.2 - thời tiết, báo thức kế tiếp, nhiệt độ pin và số W sạc trên thanh trạng thái. GPLv3.
 // Cách gắn vào thanh trạng thái và lấy màu theo nền: như NetHUD của 34306 (https://github.com/34306/jinsb) và 0xLunar.
 // Cách tải thời tiết: học từ WeatherLock của YV5B0. Cách đo đảo: học từ DittoLink (https://github.com/project-dy/jinsb-repo). Đều GPLv3.
 // Thời tiết: Open-Meteo.com (CC BY 4.0). Chỉ gửi tới đó tọa độ đã làm tròn 0,1 độ (khoảng 10 km), hoặc tên nơi bạn tự ghi. Ngoài ra không gửi gì.
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xInfo cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
 const daGhi = {}; const ghi = chu => { if (daGhi[chu]) return; daGhi[chu] = true; log("0xInfo: " + chu); }, thu = (viec, fn, hong = null) => { try { return fn(); } catch (e) { ghi(viec + ": " + e); return hong; } };
 const T = __jinsb.tools, C = T.C, may = () => cls("UIApplication").sharedApplication(), coHam = (o, s) => !!o && !!o.call("respondsToSelector:", s), so = (k, md) => { const n = Number(pref(k)); return pref(k) === null || !Number.isFinite(n) ? md : n; }, co = k => pref(k) !== false;
-let bat = true; const tinh = { troi: "chưa có", bao: "chưa có", pin: "chưa có", song: "chưa có" };       // tình trạng từng nguồn, để xem khi bấm Kiểm tra
+let bat = true; const tinh = { troi: "chưa có", bao: "chưa có", pin: "chưa có" };       // tình trạng từng nguồn, để xem khi bấm Kiểm tra
 
 // ---------------- chạy nền: việc có thể chậm thì để hàng đợi làm, SpringBoard không phải đứng chờ ----------------
 let hangDoi = null;
@@ -76,23 +76,6 @@ function hoiTroi() {
 }
 const hinhTroi = t => t.ma <= 1 ? (t.ngay ? "sun.max.fill" : "moon.stars.fill") : t.ma === 2 ? (t.ngay ? "cloud.sun.fill" : "cloud.moon.fill") : t.ma === 3 ? "cloud.fill" : t.ma === 45 || t.ma === 48 ? "cloud.fog.fill" : t.ma >= 95 ? "cloud.bolt.rain.fill" : t.ma >= 71 && t.ma <= 77 || t.ma === 85 || t.ma === 86 ? "cloud.snow.fill" : "cloud.rain.fill";
 
-// ---------------- sóng SIM thứ hai ----------------
-// Thanh trạng thái của iOS 27 giữ sẵn dữ liệu cả hai SIM: cellularEntry là SIM đang hiện, secondaryCellularEntry là SIM kia. Không có thì hỏi SBTelephonyManager.
-let song = null;                                              // số vạch 0-4, null là không có SIM thứ hai
-function docSong() {
-  let moi = null, tin = ""; const muc_ = e => e ? Number(e.displayValue()) + (coHam(e, "isEnabled") && !e.isEnabled() ? " (tắt)" : "") + (coHam(e, "status") ? "/" + Number(e.status()) : "") : "không";
-  for (const fg of thanh.allObjects()) {
-    let d = null; for (let v = fg, i = 0; v && i < 5 && !d; v = v.superview(), i++) for (const h of ["currentAggregatedData", "currentData"]) if (!d && coHam(v, h)) { const k = v.call(h); if (k && coHam(k, "secondaryCellularEntry")) d = k; }
-    if (!d) continue; const e = d.secondaryCellularEntry(); tin = "SIM đang hiện " + muc_(coHam(d, "cellularEntry") ? d.cellularEntry() : null) + ", SIM kia " + muc_(e); if (e && coHam(e, "displayValue") && !(coHam(e, "isEnabled") && !e.isEnabled())) { moi = Number(e.displayValue()); break; }
-  }
-  if (moi === null) try {
-    const K = cls("SBTelephonyManager"), q = K ? K.sharedTelephonyManager() : null; for (const o of [q, coHam(q, "telephonyStateProvider") ? q.telephonyStateProvider() : null]) { if (!coHam(o, "slot1SubscriptionInfo") || !coHam(o, "slot2SubscriptionInfo")) continue;
-      const a = o.slot1SubscriptionInfo(), b = o.slot2SubscriptionInfo(), co2 = k => k && coHam(k, "signalStrengthBars") && String(coHam(k, "operatorName") && k.operatorName() || "") !== ""; if (co2(a) && co2(b)) { const phu = coHam(a, "isPreferredForDataConnections") && !a.isPreferredForDataConnections() ? a : b; moi = Number(phu.signalStrengthBars()); tin += "; hỏi tổng đài: " + moi; } break; }
-  } catch (e) { tin += "; " + e; }
-  moi = moi === null || !Number.isFinite(moi) ? null : Math.max(0, Math.min(4, Math.round(moi))); tinh.song = tin || "thanh trạng thái không có dữ liệu SIM"; if (moi !== song) { song = moi; ve(); }
-}
-const songLai = () => { if (co("hienSong")) try { docSong(); } catch (e) { tinh.song = "lỗi: " + e; ghi("sóng: " + e); } };
-
 // ---------------- vẽ ----------------
 const NHAN = "STUIStatusBarStringView", LOP = 730600, MUC = ["Troi", "Bao", "W", "Do"];
 const mau = hex => cls("UIColor").colorWithRed_green_blue_alpha_(parseInt(hex.slice(0, 2), 16) / 255, parseInt(hex.slice(2, 4), 16) / 255, parseInt(hex.slice(4, 6), 16) / 255, 1), CAM = mau("FF9F0A"), LUC = mau("30C552"), DO = mau("FF453A");
@@ -108,7 +91,7 @@ function noiDung() {                                          // mỗi mục: [h
 function tam(nd, W) { const t = W * 0.716, p = W * 0.924, hang = (a, b) => a && b ? [26, 41] : [33.5, 33.5], [y0, y1] = hang(nd[0], nd[1]), [y2, y3] = hang(nd[2], nd[3]); return [[t, y0], [t, y1], [p, y2], [p, y3]]; }
 function veVao(fg, nd, m) {
   let lop = fg.viewWithTag_(LOP); const b = fg.bounds(), W = b[2]; if (!bat || W < 300 || huong() !== 1) { if (lop) lop.setHidden_(true); return; }
-  if (!lop) { if (!m) return; lop = cls("UIView").alloc().initWithFrame_([0, 0, W, 60]); lop.setTag_(LOP); lop.setUserInteractionEnabled_(false); for (let i = 0; i < 4; i++) { const h = cls("UIImageView").alloc().init(), l = cls("UILabel").alloc().init(); h.setTag_(LOP + 10 + i); h.setContentMode_(1); l.setTag_(LOP + 20 + i); lop.addSubview_(h); lop.addSubview_(l); } for (let i = 0; i < 4; i++) { const c = cls("UIView").alloc().init(); c.setTag_(LOP + 30 + i); c.setHidden_(true); lop.addSubview_(c); } fg.addSubview_(lop); ghi("đã gắn vào thanh trạng thái rộng " + W); }
+  if (!lop) { if (!m) return; lop = cls("UIView").alloc().initWithFrame_([0, 0, W, 60]); lop.setTag_(LOP); lop.setUserInteractionEnabled_(false); for (let i = 0; i < 4; i++) { const h = cls("UIImageView").alloc().init(), l = cls("UILabel").alloc().init(); h.setTag_(LOP + 10 + i); h.setContentMode_(1); l.setTag_(LOP + 20 + i); lop.addSubview_(h); lop.addSubview_(l); } fg.addSubview_(lop); ghi("đã gắn vào thanh trạng thái rộng " + W); }
   lop.setHidden_(false); const to = so("co", 11), phong = cls("UIFont").systemFontOfSize_weight_(to, 0.3), cho = tam(nd, W), dao = khungDao();
   nd.forEach((x, i) => {
     const h = lop.viewWithTag_(LOP + 10 + i), l = lop.viewWithTag_(LOP + 20 + i); if (m) l.setTextColor_(m); let an = !x; if (x) {       // tô cả mục đang ẩn, lát nữa hiện ra là đúng màu
@@ -118,12 +101,6 @@ function veVao(fg, nd, m) {
       const mh = x[2] || l.textColor(); if (mh) h.setTintColor_(mh);
     } h.setHidden_(an); l.setHidden_(an);
   });
-  veSong(lop, W, m, dao);
-}
-const CHAM = [[-7.7, 0], [-2.55, 2.1], [2.55, 2.1], [7.7, 0]];       // bốn chấm nằm theo vòng cung, ngay trên bốn chấm của DuoBar (đo từ ảnh chụp máy 440 điểm)
-function veSong(lop, W, m, dao) {
-  const c0 = so("coSong", 2.5), x0 = W - 74.2 + so("xSong", 0), y0 = 42.9 + so("ySong", 0), an = !co("hienSong") || song === null || dao.some(d => x0 - 9 < d[0] + d[2] && x0 + 9 > d[0] && y0 < d[1] + d[3] && y0 > d[1]), tl = c0 / 2.5;
-  CHAM.forEach(([x, y], i) => { const c = lop.viewWithTag_(LOP + 30 + i); c.setHidden_(an); if (m) c.setBackgroundColor_(m); if (an) return; c.setFrame_([x0 + x * Math.max(1, tl * 0.85) - c0 / 2, y0 + y - c0 / 2, c0, c0]); c.layer().setCornerRadius_(c0 / 2); c.setAlpha_(i < song ? 1 : 0.32); });
 }
 let veHen = false;
 function ve() { if (veHen) return; veHen = true; after(0.03, () => { veHen = false; thu("vẽ", () => { const nd = noiDung(); for (const fg of thanh.allObjects()) veVao(fg, nd, null); }); }); }
@@ -156,7 +133,7 @@ function bao(chu) {
   const c = may().windowSceneManager().activeDisplayWindowScene(); if (!c) return; if (!tb) { tb = cls("UIWindow").alloc().initWithWindowScene_(c); tb.setWindowLevel_(1103); tb.setUserInteractionEnabled_(false); tb.setBackgroundColor_(mau("23252C")); tb.layer().setCornerRadius_(18); tb.setClipsToBounds_(true); tbChu = cls("UILabel").alloc().init(); tbChu.setNumberOfLines_(0); tbChu.setFont_(cls("UIFont").systemFontOfSize_weight_(14, 0)); tbChu.setTextColor_(mau("FFFFFF")); tb.addSubview_(tbChu); } else if (!c.isEqual_(tb.windowScene())) tb.setWindowScene_(c);
   const W = c.screen().bounds()[2], w = Math.min(W - 40, 380), lan = ++lanBao; tbChu.setText_(chu); const s = tbChu.sizeThatFits_([w - 32, 500]), h = Math.ceil(s[1]); tb.setFrame_([(W - w) / 2, 72, w, h + 26]); tbChu.setFrame_([16, 13, w - 32, h]); tb.setHidden_(false); after(12, () => { if (lan === lanBao) tb.setHidden_(true); });
 }
-function kiemTra() { pinLai(); songLai(); if (!viTri && !noiGhi()) thu("định vị", () => dinhVi(true)); const doi = !troi && !noiGhi(); after(doi ? 3 : 0.02, () => thu("kiểm tra", () => { const d = khungDao(); bao("0xInfo 0.1\nThời tiết: " + tinh.troi + "\nBáo thức: " + tinh.bao + "\nPin: " + tinh.pin + "\nSóng SIM 2: " + tinh.song + "\nThanh trạng thái: " + thanh.allObjects().length + ", đảo: " + (d.map(r => r.map(Math.round).join(" ")).join(" | ") || "không thấy")); })); }
+function kiemTra() { pinLai(); if (!viTri && !noiGhi()) thu("định vị", () => dinhVi(true)); const doi = !troi && !noiGhi(); after(doi ? 3 : 0.02, () => thu("kiểm tra", () => { const d = khungDao(); bao("0xInfo 0.2\nThời tiết: " + tinh.troi + "\nBáo thức: " + tinh.bao + "\nPin: " + tinh.pin + "\nThanh trạng thái: " + thanh.allObjects().length + ", đảo: " + (d.map(r => r.map(Math.round).join(" ")).join(" | ") || "không thấy")); })); }
 
 // ---------------- chạy ----------------
 const Dich = newClass("OxInfoTarget", "UIView", {
@@ -166,11 +143,11 @@ const Dich = newClass("OxInfoTarget", "UIView", {
 const dich = Dich.alloc().init();
 function pinLai() { try { docPin(); } catch (e) { tinh.pin = "lỗi: " + e; ghi("pin: " + e); } ve(); }
 let nhip = 0;
-every(5, () => { if (!bat) return; nhip++; songLai(); if (pin.sac || nhip % 3 === 0) pinLai(); if (Date.now() - baoLuc > 60000) { try { docBao(); } catch (e) { baoLuc = Date.now(); tinh.bao = "lỗi: " + e; ghi("báo thức: " + e); } } if (nhip % 6 === 0) thu("thời tiết", hoiTroi); if (nhip % 12 === 0) quet(); });
+every(5, () => { if (!bat) return; nhip++; if (pin.sac || nhip % 3 === 0) pinLai(); if (Date.now() - baoLuc > 60000) { try { docBao(); } catch (e) { baoLuc = Date.now(); tinh.bao = "lỗi: " + e; ghi("báo thức: " + e); } } if (nhip % 6 === 0) thu("thời tiết", hoiTroi); if (nhip % 12 === 0) quet(); });
 for (const t of ["com.apple.system.powersources.attach", "com.apple.system.powersources.source"]) onPost(t, () => { if (bat) after(1, pinLai); });       // cắm, rút sạc: đổi ngay
 hook("SpringBoard", "frontDisplayDidChange:", (self, orig) => { orig(); if (bat && Date.now() - baoLuc > 1500) after(0.5, () => { try { docBao(); } catch (e) { tinh.bao = "lỗi: " + e; } }); });       // vừa rời app Đồng hồ: báo thức có thể đã đổi
 let ktCu = pref("kiemTra"), noiCu = noiGhi();
-onPrefs(() => { const k = pref("kiemTra"); if (k !== ktCu) { ktCu = k; after(0.3, () => thu("kiểm tra", kiemTra)); } const n = noiGhi(); if (n !== noiCu) { noiCu = n; noi = null; troiLuc = 0; hongLuc = 0; after(1.5, () => { if (noiGhi() === n) thu("thời tiết", hoiTroi); }); } thu("báo thức", docBao); thu("thời tiết", hoiTroi); songLai(); ve(); });
-onSwitch(on => { bat = !!on; if (on) { pinLai(); quet(); songLai(); } else thu("tắt", () => { for (const fg of thanh.allObjects()) { const l = fg.viewWithTag_(LOP); if (l) l.removeFromSuperview(); } if (tb) tb.setHidden_(true); }); });
-pinLai(); quet(); songLai(); after(1, () => { try { docBao(); } catch (e) { tinh.bao = "lỗi: " + e; ghi("báo thức: " + e); } thu("thời tiết", hoiTroi); });
-log("0xInfo 0.1: đã chạy");
+onPrefs(() => { const k = pref("kiemTra"); if (k !== ktCu) { ktCu = k; after(0.3, () => thu("kiểm tra", kiemTra)); } const n = noiGhi(); if (n !== noiCu) { noiCu = n; noi = null; troiLuc = 0; hongLuc = 0; after(1.5, () => { if (noiGhi() === n) thu("thời tiết", hoiTroi); }); } thu("báo thức", docBao); thu("thời tiết", hoiTroi); ve(); });
+onSwitch(on => { bat = !!on; if (on) { pinLai(); quet(); } else thu("tắt", () => { for (const fg of thanh.allObjects()) { const l = fg.viewWithTag_(LOP); if (l) l.removeFromSuperview(); } if (tb) tb.setHidden_(true); }); });
+pinLai(); quet(); after(1, () => { try { docBao(); } catch (e) { tinh.bao = "lỗi: " + e; ghi("báo thức: " + e); } thu("thời tiết", hoiTroi); });
+log("0xInfo 0.2: đã chạy");

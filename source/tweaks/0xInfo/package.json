@@ -1,10 +1,10 @@
 {
   "id": "vn.thinh.0xinfo",
   "name": "0xInfo",
-  "version": "0.1",
+  "version": "0.2",
   "author": "Thinh Dao",
   "section": "Status Bar",
-  "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết theo định vị\n- Báo thức kế tiếp\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Sóng SIM 2: bốn chấm nhỏ, đặt sẵn ngay trên bốn chấm của DuoBar\n- Từng mục bật tắt và dời chỗ riêng được\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, next alarm, battery temperature, charging watts and second SIM signal in the empty part of the status bar. Each item can be moved or turned off. Test version.",
+  "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết theo định vị\n- Báo thức kế tiếp\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Từng mục bật tắt và dời chỗ riêng được\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, next alarm, battery temperature and charging watts in the empty part of the status bar. Each item can be moved or turned off. Test version.",
   "prefs": [
     {
       "kind": "note",
@@ -107,39 +107,6 @@
       "default": 0
     },
     {
-      "key": "hienSong",
-      "title": "Sóng SIM 2\nSecond SIM signal",
-      "kind": "switch",
-      "default": true
-    },
-    {
-      "key": "xSong",
-      "title": "Sóng SIM 2: trái (−) / phải (+)\nLeft (−) / right (+)",
-      "kind": "slider",
-      "min": -40,
-      "max": 40,
-      "step": 0.5,
-      "default": 0
-    },
-    {
-      "key": "ySong",
-      "title": "Sóng SIM 2: lên (−) / xuống (+)\nUp (−) / down (+)",
-      "kind": "slider",
-      "min": -30,
-      "max": 30,
-      "step": 0.5,
-      "default": 0
-    },
-    {
-      "key": "coSong",
-      "title": "Sóng SIM 2: cỡ chấm\nDot size",
-      "kind": "slider",
-      "min": 1.5,
-      "max": 5,
-      "step": 0.5,
-      "default": 2.5
-    },
-    {
       "kind": "note",
       "title": "CHUNG\nGENERAL"
     },
@@ -180,6 +147,16 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.2",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Sóng SIM 2 chuyển sang tweak riêng 0xRing"
+      ],
+      "en": [
+        "Second SIM signal moved to its own tweak, 0xRing"
+      ]
+    },
     {
       "v": "0.1",
       "ngay": "2/1/2027",
