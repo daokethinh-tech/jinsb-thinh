@@ -25,6 +25,16 @@
    "icon": "icons/vn.thinh.0xclip.png"
   },
   {
+   "id": "vn.thinh.0xinfo",
+   "name": "0xInfo",
+   "version": "0.1",
+   "author": "Thinh Dao",
+   "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết theo định vị\n- Báo thức kế tiếp\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Sóng SIM 2: bốn chấm nhỏ, đặt sẵn ngay trên bốn chấm của DuoBar\n- Từng mục bật tắt và dời chỗ riêng được\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, next alarm, battery temperature, charging watts and second SIM signal in the empty part of the status bar. Each item can be moved or turned off. Test version.\n\nMới ở bản 0.1 (2/1/2027)\n- Bản thử đầu tiên\n\nEN\n- First test version",
+   "section": "Status Bar",
+   "file": "packages/vn.thinh.0xinfo-0.1-5d0df446.json",
+   "sha256": "5d0df4462b6a6a1f91562e4c6b5c908357e81b0c1b92e79c0d8b5cccd590d3cf"
+  },
+  {
    "id": "vn.thinh.0xkeys",
    "name": "0xKeys",
    "version": "0.9",

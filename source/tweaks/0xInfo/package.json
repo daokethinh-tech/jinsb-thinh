@@ -1,0 +1,194 @@
+{
+  "id": "vn.thinh.0xinfo",
+  "name": "0xInfo",
+  "version": "0.1",
+  "author": "Thinh Dao",
+  "section": "Status Bar",
+  "description": "Thêm thông tin vào chỗ trống trên thanh trạng thái. Bản thử.\n\n- Thời tiết theo định vị\n- Báo thức kế tiếp\n- Nhiệt độ pin, cắm sạc thì hiện thêm số W\n- Sóng SIM 2: bốn chấm nhỏ, đặt sẵn ngay trên bốn chấm của DuoBar\n- Từng mục bật tắt và dời chỗ riêng được\n- Chữ đổi màu theo nền, tự ẩn khi đảo nở ra\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Weather, next alarm, battery temperature, charging watts and second SIM signal in the empty part of the status bar. Each item can be moved or turned off. Test version.",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Kéo thanh trượt là mục đó dời ngay trên thanh trạng thái, nhìn lên là thấy.\nMove a slider and the item moves in the status bar right away."
+    },
+    {
+      "key": "hienTroi",
+      "title": "Thời tiết\nWeather",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "xTroi",
+      "title": "Thời tiết: trái (−) / phải (+)\nLeft (−) / right (+)",
+      "kind": "slider",
+      "min": -150,
+      "max": 150,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "key": "yTroi",
+      "title": "Thời tiết: lên (−) / xuống (+)\nUp (−) / down (+)",
+      "kind": "slider",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "key": "hienBao",
+      "title": "Báo thức kế tiếp\nNext alarm",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "xBao",
+      "title": "Báo thức kế tiếp: trái (−) / phải (+)\nLeft (−) / right (+)",
+      "kind": "slider",
+      "min": -150,
+      "max": 150,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "key": "yBao",
+      "title": "Báo thức kế tiếp: lên (−) / xuống (+)\nUp (−) / down (+)",
+      "kind": "slider",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "key": "hienDo",
+      "title": "Nhiệt độ pin\nBattery temperature",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "xDo",
+      "title": "Nhiệt độ pin: trái (−) / phải (+)\nLeft (−) / right (+)",
+      "kind": "slider",
+      "min": -150,
+      "max": 150,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "key": "yDo",
+      "title": "Nhiệt độ pin: lên (−) / xuống (+)\nUp (−) / down (+)",
+      "kind": "slider",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "key": "hienW",
+      "title": "Số W khi sạc\nWatts while charging",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "xW",
+      "title": "Số W khi sạc: trái (−) / phải (+)\nLeft (−) / right (+)",
+      "kind": "slider",
+      "min": -150,
+      "max": 150,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "key": "yW",
+      "title": "Số W khi sạc: lên (−) / xuống (+)\nUp (−) / down (+)",
+      "kind": "slider",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "key": "hienSong",
+      "title": "Sóng SIM 2\nSecond SIM signal",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "xSong",
+      "title": "Sóng SIM 2: trái (−) / phải (+)\nLeft (−) / right (+)",
+      "kind": "slider",
+      "min": -40,
+      "max": 40,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "key": "ySong",
+      "title": "Sóng SIM 2: lên (−) / xuống (+)\nUp (−) / down (+)",
+      "kind": "slider",
+      "min": -30,
+      "max": 30,
+      "step": 0.5,
+      "default": 0
+    },
+    {
+      "key": "coSong",
+      "title": "Sóng SIM 2: cỡ chấm\nDot size",
+      "kind": "slider",
+      "min": 1.5,
+      "max": 5,
+      "step": 0.5,
+      "default": 2.5
+    },
+    {
+      "kind": "note",
+      "title": "CHUNG\nGENERAL"
+    },
+    {
+      "key": "co",
+      "title": "Cỡ chữ\nText size",
+      "kind": "slider",
+      "min": 8,
+      "max": 16,
+      "step": 0.5,
+      "default": 11
+    },
+    {
+      "key": "mauIcon",
+      "title": "Icon có màu\nColored icons",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "noiO",
+      "title": "Nơi xem thời tiết (để trống: theo định vị)\nPlace for the weather (empty: your location)",
+      "kind": "text",
+      "default": ""
+    },
+    {
+      "kind": "note",
+      "title": "Theo định vị: dùng quyền vị trí bạn đã cho app Thời tiết của Apple. Tọa độ làm tròn khoảng 10 km rồi mới gửi tới Open-Meteo.com để hỏi thời tiết. Không muốn thì ghi tên nơi ở vào ô trên.\nYour location is read with the permission of Apple's Weather app, rounded to about 10 km and sent to Open-Meteo.com. Type a place above to avoid that."
+    },
+    {
+      "kind": "note",
+      "title": "Báo thức chỉ hiện khi còn dưới 24 giờ là reo. Pin từ 38° icon đổi cam, từ 42° đổi đỏ. Đảo nở ra che mục nào thì mục đó tự ẩn.\nThe alarm shows when it is less than 24 hours away. The thermometer turns orange at 38° and red at 42°. An item hides while the Dynamic Island covers it."
+    },
+    {
+      "key": "kiemTra",
+      "title": "Kiểm tra (gạt để xem tình trạng)\nCheck (flip to see the status)",
+      "kind": "switch",
+      "default": false
+    }
+  ],
+  "changes": [
+    {
+      "v": "0.1",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Bản thử đầu tiên"
+      ],
+      "en": [
+        "First test version"
+      ]
+    }
+  ]
+}

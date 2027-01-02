@@ -44,6 +44,13 @@
 
 - Bản đầu tiên
 
+## 0xInfo
+
+**0.1** (2/1/2027)
+
+- Bản thử đầu tiên
+- EN: First test version
+
 ## 0xKeys
 
 **0.9** (1/1/2027)
