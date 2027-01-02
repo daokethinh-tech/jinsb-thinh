@@ -1,4 +1,4 @@
-// 0xClip 1.3 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, thẻ đã ghim, thẻ yêu thích, xóa tất cả. GPLv3.
+// 0xClip 1.3.1 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, thẻ đã ghim, thẻ yêu thích, xóa tất cả. GPLv3.
 // Sống trong SpringBoard nên đọc được thứ vừa copy ở mọi app. Cách đọc clipboard, bắt cú vuốt trên bàn phím và gửi Command-V
 // là học theo ClipLog của 34306 (https://github.com/34306/jinsb).
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xClip cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
@@ -151,7 +151,14 @@ function anhNho(e) {
 // ---------------- bảng danh sách ----------------
 // Ghim hoặc gắn sao là rời Lịch sử, sang thẻ riêng; cả hai thì có mặt ở cả hai thẻ. Chữ, Link, Ảnh là bộ lọc của Lịch sử nên cũng không có mục đã ghim và yêu thích.
 const thuong = e => !e.ghim && !e.sao;
-const THE = [["tat", null, thuong], ["ghim", "pin", e => !!e.ghim], ["sao", "star", e => !!e.sao], ["chu", "text.alignleft", e => thuong(e) && e.loai === "chu"], ["link", "link", e => thuong(e) && (e.loai === "link" || e.loai === "chu" && coLink(e.text))], ["anh", "photo", e => thuong(e) && e.loai === "anh"]], laThe = k => THE[the][0] === k;
+const THE = [["tat", null, thuong], ["ghim", "pin", e => !!e.ghim], ["sao", "star", e => !!e.sao], ["anh", "photo", e => thuong(e) && e.loai === "anh"], ["chu", "text.alignleft", e => thuong(e) && e.loai === "chu"], ["link", "link", e => thuong(e) && (e.loai === "link" || e.loai === "chu" && coLink(e.text))]], laThe = k => THE[the][0] === k;
+// Thứ tự thẻ: nhấn giữ một thẻ rồi kéo sang chỗ khác, lưu thành tệp riêng. Lịch sử luôn đứng đầu. Trong cài đặt có thể quay về thứ tự mặc định mà không mất thứ tự đã kéo.
+const TT = KHO + "/the.plist", GOC_THE = THE.map((_, i) => i), tuKeo = () => !/^Mặc định/.test(String(pref("thuTu") || "")); let xepThe = GOC_THE, keoThe = null;
+const xepLai = ten => { const ds0 = ten.map(t => THE.findIndex(x => x[0] === t)).filter((i, k, m) => i > 0 && m.indexOf(i) === k); return [0, ...ds0, ...GOC_THE.filter(i => i > 0 && !ds0.includes(i))]; };       // tên lạ thì bỏ, thiếu thẻ nào thì thêm vào cuối
+let daKeo = thu("đọc thứ tự thẻ", () => { const d = cls("NSDictionary").dictionaryWithContentsOfFile_(TT); return d && typeof d.the === "string" ? xepLai(d.the.split(",")) : GOC_THE; }, GOC_THE);
+function luuThuTu() {
+  daKeo = xepThe.slice(); const d = cls("NSPropertyListSerialization").dataWithPropertyList_format_options_error_({ the: daKeo.map(i => THE[i][0]).join(",") }, 200, 0, null); if (!d || !d.writeToFile_atomically_(TT, true)) log("0xClip: không ghi được thứ tự thẻ");
+}
 let cua = null, phong = null, tam = null, bangDs = null, trong = null, nutXoa = null, nutDong = null, thanh = null, tieuDe = null, nutThe = [], cuon = null;
 let dangMo = false, the = 0, khuc = [], man = [0, 0], xoay = 1, dungCanh = null, lanXoa = 0, choXoa = false;
 const gonLai = () => /^Gọn/.test(String(pref("kieu"))), coNd = () => Math.min(26, Math.max(13, Number(pref("coChu")) || 17)), soDong = () => Math.min(10, Math.max(1, Number(pref("soDong")) || 3));
@@ -174,11 +181,27 @@ function bamXoa() {                                           // chạm hai lầ
   after(hoi ? 3 : 1.5, () => { if (lan === lanXoa) thoiXoa(); });
 }
 function datThe() {
-  let x = 14; nutThe.forEach((b, i) => {
-    const chon = i === the, c = chon ? M.chonChu : M.nutChu; b.setTitle_forState_((THE[i][1] ? " " : "") + N[THE[i][0]], 0); b.setBackgroundColor_(chon ? M.chon : M.nut); b.setTitleColor_forState_(c, 0); b.setTintColor_(c);
-    const r = Math.ceil(b.intrinsicContentSize()[0]) + 24; b.setFrame_([x, 4, r, 32]); x += r + 7;
-  });
+  if (!keoThe) xepThe = tuKeo() ? daKeo : GOC_THE; let x = 14;
+  for (const i of xepThe) {
+    const b = nutThe[i], chon = i === the, c = chon ? M.chonChu : M.nutChu; b.setTitle_forState_((THE[i][1] ? " " : "") + N[THE[i][0]], 0); b.setBackgroundColor_(chon ? M.chon : M.nut); b.setTitleColor_forState_(c, 0); b.setTintColor_(c);
+    const r = Math.ceil(b.intrinsicContentSize()[0]) + 24; if (!keoThe || keoThe.i !== i) b.setFrame_([x, 4, r, 32]); x += r + 7;
+  }
   cuon.setContentSize_([x + 7, 40]);
+}
+const emThe = viec => { const V = cls("UIView"); V.beginAnimations_context_(null, null); V.setAnimationDuration_(0.18); viec(); V.commitAnimations(); };
+function keoMotThe(g) {
+  const t = Number(g.state()), b = g.view(), i = Number(b.tag());
+  if (t === 1) { if (!i || !tuKeo()) return; const f = b.frame(), x = g.locationInView_(cuon)[0]; keoThe = { i, b, lech: x - f[0], rong: f[2] }; xepThe = xepThe.slice(); rung(); cuon.bringSubviewToFront_(b); emThe(() => b.setAlpha_(0.85)); return; }
+  if (!keoThe || keoThe.i !== i) return;
+  if (t === 2) {
+    const dau = nutThe[0].frame(), het = cuon.contentSize()[0], x = Math.max(dau[0] + dau[2] + 7, Math.min(het - keoThe.rong - 14, g.locationInView_(cuon)[0] - keoThe.lech)); b.setFrame_([x, 4, keoThe.rong, 32]);
+    const khac = xepThe.filter(k => k !== i), o0 = xepThe.indexOf(i), cho = khac.filter((k, n) => { const f = nutThe[k].frame(), giua = f[0] + f[2] / 2; return !k || (n < o0 ? giua < x : giua < x + keoThe.rong); }).length,       // mép trước của thẻ đang kéo qua giữa thẻ kia thì đổi chỗ, thẻ rộng hẹp gì cũng tới được hai đầu
+       moi = [...khac.slice(0, cho), i, ...khac.slice(cho)];
+    if (moi.join() !== xepThe.join()) { xepThe = moi; rung(); emThe(datThe); }
+    const o = cuon.contentOffset()[0], W = cuon.bounds()[2], toi = x < o + 24 ? o - 10 : x + keoThe.rong > o + W - 24 ? o + 10 : o; if (toi !== o) cuon.setContentOffset_animated_([Math.max(0, Math.min(Math.max(0, het - W), toi)), 0], false);       // kéo tới mép thì hàng thẻ cuộn theo
+    return;
+  }
+  keoThe = null; luuThuTu(); emThe(() => { b.setAlpha_(1); datThe(); });
 }
 function toMau() {
   cua.setOverrideUserInterfaceStyle_(boMau === "toi" ? 2 : 1); tam.setBackgroundColor_(M.nen); thanh.setBackgroundColor_(M.thanh); tieuDe.setTextColor_(M.chu); trong.setTextColor_(M.phu);
@@ -327,6 +350,7 @@ function dongNoi() { if (!noiE) return; noiE = null; noiKeo = null; if (dungNoi)
 const hanh = fn => ["v24@0:8@16", (self, orig, x) => { thu("bấm", () => fn(x)); }];
 const Bang = newClass("OxClipPanel", "UIView", {
   "ox_dong:": hanh(() => dong()), "ox_mo:": hanh(() => mo()), "ox_xoa:": hanh(bamXoa), "ox_sao:": hanh(b => doi(b, e => { e.sao = !e.sao; })), "ox_ghim:": hanh(b => doi(b, e => { e.ghim = e.ghim ? 0 : Date.now(); })),
+  "ox_keothe:": hanh(keoMotThe),
   "ox_the:": hanh(b => { the = Number(b.tag()); datThe(); const f = b.frame(); cuon.scrollRectToVisible_animated_([f[0] - 14, 0, f[2] + 28, 40], true); thoiXoa(); ve(); if (khuc.length) bangDs.setContentOffset_animated_([0, 0], false); }),
   "numberOfSectionsInTableView:": ["q24@0:8@16", () => khuc.length],
   "tableView:numberOfRowsInSection:": ["q32@0:8@16q24", (self, orig, t, k) => khuc[k] ? khuc[k][1].length : 0],
@@ -380,7 +404,7 @@ function dung(canh) {
   nutXoa = nutChu("trash", N.xtat, "ox_xoa:"); nutXoa.setAutoresizingMask_(1); dau.addSubview_(nutXoa);
   const xuong = cls("UISwipeGestureRecognizer").alloc().initWithTarget_action_(tam, "ox_dong:"); xuong.setDirection_(8); dau.addGestureRecognizer_(xuong);
   cuon = cls("UIScrollView").alloc().initWithFrame_([0, 58, W, 42]); cuon.setAutoresizingMask_(2); cuon.setShowsHorizontalScrollIndicator_(false); tam.addSubview_(cuon);
-  nutThe = THE.map(([k, ten], i) => { const b = nutChu(ten, N[k], "ox_the:"); b.setTag_(i); cuon.addSubview_(b); return b; });
+  nutThe = THE.map(([k, ten], i) => { const b = nutChu(ten, N[k], "ox_the:"); b.setTag_(i); cuon.addSubview_(b); const g = cls("UILongPressGestureRecognizer").alloc().initWithTarget_action_(tam, "ox_keothe:"); g.setMinimumPressDuration_(0.3); b.addGestureRecognizer_(g); return b; });
   bangDs = cls("UITableView").alloc().initWithFrame_style_([0, 102, W, H - 102], 2); bangDs.setAutoresizingMask_(18); bangDs.setBackgroundColor_(M.trong); bangDs.setLayoutMargins_([0, 14, 0, 14]);
   bangDs.setSectionHeaderHeight_(30); bangDs.setSectionFooterHeight_(6); bangDs.setSectionHeaderTopPadding_(0); bangDs.setContentInset_([0, 0, 24, 0]); bangDs.setEstimatedRowHeight_(96); bangDs.setDataSource_(tam); bangDs.setDelegate_(tam); tam.addSubview_(bangDs);
   const giu = cls("UILongPressGestureRecognizer").alloc().initWithTarget_action_(tam, "ox_giu:"); giu.setMinimumPressDuration_(0.35); bangDs.addGestureRecognizer_(giu);
@@ -469,4 +493,4 @@ hook("UIAlertController", "viewDidAppear:", (hop, orig) => {
 after(1.5, () => { if (dem < 0) thu("clipboard", () => { dem = bang().changeCount(); }); if (bat) xepCachMo(true); });
 onPrefs(() => { if (bat) xepCachMo(true); if (!cua) return; chonTieng(); if (chonMau()) toMau(); if (noiE) { veNoi(); datNoi(false); } if (dangMo) { datThe(); thoiXoa(); ve(); if (xemE && !dangSua) moXem(xemE); } });
 onSwitch(on => { bat = !!on; if (on) thu("clipboard", () => { dem = bang().changeCount(); }); else { dong(true); dongNoi(); } xepCachMo(bat); });
-log("0xClip 1.3: có", ds.length, "mục, lưu ở", KHO);
+log("0xClip 1.3.1: có", ds.length, "mục, lưu ở", KHO);

@@ -16,6 +16,13 @@
 
 ## 0xClip
 
+**1.3.1** (2/1/2027)
+
+- Thẻ Ảnh đứng trước Chữ và Link
+- Nhấn giữ một thẻ rồi kéo để đổi chỗ, 0xClip nhớ thứ tự. Trong cài đặt có thể quay về mặc định
+- EN: Images now comes before Text and Links
+- EN: Hold a tab and drag it to change the order. Settings can switch back to the default order
+
 **1.3** (2/1/2027)
 
 - Thêm thẻ Đã ghim: ghim thì mục đó tự chuyển sang đây

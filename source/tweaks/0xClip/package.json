@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xclip",
   "name": "0xClip",
-  "version": "1.3",
+  "version": "1.3.1",
   "author": "Thinh Dao",
   "section": "System",
   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Thẻ riêng cho mục đã ghim và yêu thích, xóa từng mục hoặc xóa hết lịch sử\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.",
@@ -16,6 +16,16 @@
         "English"
       ],
       "default": "Theo máy / Auto"
+    },
+    {
+      "key": "thuTu",
+      "title": "Thứ tự thẻ (nhấn giữ thẻ rồi kéo để đổi chỗ)\nTab order (hold a tab and drag to move it)",
+      "kind": "choice",
+      "options": [
+        "Theo tôi kéo / My order",
+        "Mặc định / Default"
+      ],
+      "default": "Theo tôi kéo / My order"
     },
     {
       "key": "mo",
@@ -136,6 +146,18 @@
     }
   ],
   "changes": [
+    {
+      "v": "1.3.1",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Thẻ Ảnh đứng trước Chữ và Link",
+        "Nhấn giữ một thẻ rồi kéo để đổi chỗ, 0xClip nhớ thứ tự. Trong cài đặt có thể quay về mặc định"
+      ],
+      "en": [
+        "Images now comes before Text and Links",
+        "Hold a tab and drag it to change the order. Settings can switch back to the default order"
+      ]
+    },
     {
       "v": "1.3",
       "ngay": "2/1/2027",

@@ -16,12 +16,12 @@
   {
    "id": "vn.thinh.0xclip",
    "name": "0xClip",
-   "version": "1.3",
+   "version": "1.3.1",
    "author": "Thinh Dao",
-   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Thẻ riêng cho mục đã ghim và yêu thích, xóa từng mục hoặc xóa hết lịch sử\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.\n\nMới ở bản 1.3 (2/1/2027)\n- Thêm thẻ Đã ghim: ghim thì mục đó tự chuyển sang đây\n- Thẻ đầu đổi tên thành Lịch sử, chỉ còn mục chưa ghim và chưa yêu thích. Chữ, Link, Ảnh cũng vậy\n- Copy lại thứ đã ghim hoặc yêu thích thì nó vẫn nằm ở thẻ của nó, không lặp trong Lịch sử\n\nEN\n- New Pinned tab: pinned items move there\n- The first tab is now History and holds only items without a pin or a star. So do Text, Links and Images\n- Copying a pinned or favorite item again leaves it in its own tab",
+   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Thẻ riêng cho mục đã ghim và yêu thích, xóa từng mục hoặc xóa hết lịch sử\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.\n\nMới ở bản 1.3.1 (2/1/2027)\n- Thẻ Ảnh đứng trước Chữ và Link\n- Nhấn giữ một thẻ rồi kéo để đổi chỗ, 0xClip nhớ thứ tự. Trong cài đặt có thể quay về mặc định\n\nEN\n- Images now comes before Text and Links\n- Hold a tab and drag it to change the order. Settings can switch back to the default order",
    "section": "System",
-   "file": "packages/vn.thinh.0xclip-1.3-3f5a7bb2.json",
-   "sha256": "3f5a7bb2fd01601fb048cdc950130fd5d1ee568aab2d3dfe5bbbf381bcdcf5d0",
+   "file": "packages/vn.thinh.0xclip-1.3.1-bfb42c2c.json",
+   "sha256": "bfb42c2c1b20e8d861fe8fc113fa775a1e4cd765bf3a3218c07f63fafb477ff9",
    "icon": "icons/vn.thinh.0xclip.png"
   },
   {
